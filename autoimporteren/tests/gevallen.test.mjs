@@ -121,3 +121,18 @@ test('bronnen: elk databestand heeft een status en officiële bronlinks', () => 
   assert.equal(data.jaren[2027].status, 'niet-gepubliceerd');
   assert.match(data.landen.bron.url, /^https:\/\/europa\.eu\//);
 });
+
+test('zonder land geen stille Duitsland-default: transport onbekend, geen Ausfuhr-bedrag', () => {
+  const r = bereken({ buyer: 'private', country: '', seller: 'private', price: 10000, firstReg: '2019-06-01', co2: 120, odometer: 80000, importDate: '2026-12-02', toCity: 'rotterdam', transportMode: 'open' }, data);
+  assert.equal(r.land, null);
+  assert.equal(r.transport.bekend, false);
+  assert.ok(r.meldingen.some((m) => /Kies het land van aankoop/.test(m.tekst)));
+  assert.ok(!r.regels.some((x) => /Ausfuhr|Kurzzeit/.test(x.label)));
+  assert.ok(r.bpm.bekend, 'BPM hangt niet van het herkomstland af');
+});
+test('zelf rijden: Ausfuhrkennzeichen alleen bij Duitsland, niet bij België', () => {
+  const de = bereken({ ...basis, country: 'DE', fromCity: 'duesseldorf', transportMode: 'self', seller: 'private', price: 9000, firstReg: '2019-02-01', co2: 130, odometer: 120000, includeExportPlates: true, exportPlateDays: 30 }, data);
+  const be = bereken({ ...basis, country: 'BE', fromCity: 'antwerpen', transportMode: 'self', seller: 'private', price: 9000, firstReg: '2019-02-01', co2: 130, odometer: 120000, includeExportPlates: true, exportPlateCost: 0 }, data);
+  assert.ok(de.regels.some((x) => /Ausfuhrkennzeichen/.test(x.label)));
+  assert.ok(!be.regels.some((x) => /Ausfuhr|Kurzzeit/.test(x.label)));
+});

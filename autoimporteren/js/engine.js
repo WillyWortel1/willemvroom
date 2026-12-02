@@ -176,18 +176,20 @@ export function nieuwVoorBtw(e, regels) {
 }
 
 export function berekenBtw(e, data, land) {
-  const jd = jaarVoor(e.importDate, data), r = jd.cijfers.btw, nl = r.nl / 100, lb = land.btw / 100;
+  const jd = jaarVoor(e.importDate, data), r = jd.cijfers.btw, nl = r.nl / 100, lb = (land?.btw ?? 0) / 100;
   const prijs = nul(e.price), zakelijk = e.buyer === 'business', aftrekPct = Math.min(100, Math.max(0, isGetal(e.vatDeductPct) ? e.vatDeductPct : 100));
   const nv = nieuwVoorBtw(e, r.nieuwVervoermiddel);
   const netto = e.dePriceVat === 'excl' ? prijs : prijs / (1 + lb);
-  const res = { nieuw: nv.nieuw, nieuwInfo: nv, zakelijk, aftrekPct, landBtwPct: land.btw, aankoop: prijs, aankoopLabel: `Koopprijs (${land.naam})`, landBtw: 0, nlBtw: 0, verlegd: false, aftrekbaar: 0, route: '', uitleg: '', tips: [] };
+  const res = { nieuw: nv.nieuw, nieuwInfo: nv, zakelijk, aftrekPct, landBtwPct: land?.btw ?? null, aankoop: prijs, aankoopLabel: land ? `Koopprijs (${land.naam})` : 'Koopprijs', landBtw: 0, nlBtw: 0, verlegd: false, aftrekbaar: 0, route: '', uitleg: '', tips: [] };
   const nieuwTekst = `Niet langer dan 6 maanden in gebruik of niet meer dan 6.000 km (${nv.redenen.join(' en ')}).`;
 
   if (!zakelijk) {
     if (!nv.nieuw) {
       res.route = 'particulier-gebruikt';
       if (e.seller === 'dealer-vat' && e.dePriceVat === 'excl') res.landBtw = Math.round(prijs * lb * 100) / 100;
-      res.uitleg = `Gebruikte auto: je betaalt geen Nederlandse btw. Bij een dealer betaal je de ${land.naam.toLowerCase() === 'duitsland' ? 'Duitse' : 'buitenlandse'} btw (${land.btw}%) of koop je onder de margeregeling; die btw krijg je als particulier niet terug.`;
+      res.uitleg = land
+        ? `Gebruikte auto: je betaalt geen Nederlandse btw. Bij een dealer betaal je de ${land.code === 'DE' ? 'Duitse' : 'buitenlandse'} btw (${land.btw}%) of koop je onder de margeregeling; die btw krijg je als particulier niet terug.`
+        : 'Gebruikte auto: je betaalt geen Nederlandse btw. Kies het land van aankoop om de buitenlandse btw te bepalen.';
       if (e.seller !== 'private') res.tips.push('Heb je een btw-nummer en koop je zakelijk? Kies dan bovenaan ‘Ondernemer met btw-nummer’: bij een btw-auto factureert de dealer 0% en geef je de btw in Nederland aan.');
       if (nv.kmOnbekend) res.tips.push('Vul de kilometerstand in: onder de 6.000 km geldt de auto als nieuw voor de btw.');
       return res;
@@ -195,7 +197,7 @@ export function berekenBtw(e, data, land) {
     res.route = 'particulier-nieuw';
     res.uitleg = `${nieuwTekst} Je betaalt 21% Nederlandse btw, ook als particulier, met het formulier ‘Aangifte omzetbelasting intracommunautaire levering en verwerving van nieuwe en bijna nieuwe vervoermiddelen’.`;
     if (e.seller === 'dealer-vat') {
-      res.aankoop = netto; res.aankoopLabel = `Koopprijs zonder ${land.naam === 'Duitsland' ? 'Duitse' : 'buitenlandse'} btw (factuur 0%)`;
+      res.aankoop = netto; res.aankoopLabel = `Koopprijs zonder ${land?.code === 'DE' ? 'Duitse' : 'buitenlandse'} btw (factuur 0%)`;
       res.nlBtw = netto * nl;
       res.tips.push('Meld de dealer vóór de koop dat de auto naar Nederland gaat. Dan factureert hij 0% btw en betaal je de 21% in Nederland.');
     } else if (e.seller === 'dealer-margin') {
@@ -241,6 +243,7 @@ export function berekenBtw(e, data, land) {
 /* ---------- transport ---------- */
 export function route(e, land, data) {
   if (isGetal(e.customKm) && e.customKm > 0) return { km: e.customKm, geschat: false, bekend: true };
+  if (!land) return { km: 0, geschat: true, bekend: false };
   const van = land.steden.find((s) => s.id === e.fromCity) ?? land.steden.find((s) => s.id === land.standaardStad) ?? land.steden[0];
   const naar = data.landen.nl.find((s) => s.id === e.toCity) ?? data.landen.nl.find((s) => s.id === data.landen.standaardNl);
   if (land.overzee) return { km: 0, geschat: true, bekend: false, van, naar };
@@ -259,7 +262,7 @@ export function berekenTransport(e, km, land, data, geschat, bekend) {
     if (!bekend && !(isGetal(e.customKm) && e.customKm > 0)) {
       // overzee zonder eigen afstand: geen brandstofschatting
     } else regels.push({ label: `Brandstof (~€ ${ind.brandstofPerKm.toLocaleString('nl-NL')} per km, ${Math.round(km)} km${routeTekst})`, bedrag: km * ind.brandstofPerKm, soort: 'indicatie', hint: Y });
-    if (land.code === 'DE') {
+    if (land?.code === 'DE') {
       const lang = e.exportPlateDays !== 5, d = ind.duitsland;
       regels.push({ label: 'WA-verzekering bij exportkenteken', bedrag: lang ? d.verzekeringLang : d.verzekeringKort, soort: 'indicatie', hint: Y });
       if (e.includeExportPlates)
@@ -267,7 +270,7 @@ export function berekenTransport(e, km, land, data, geschat, bekend) {
           ? { label: 'Ausfuhrkennzeichen (geldig zolang de verzekering loopt, max. 1 jaar)', bedrag: d.ausfuhr, soort: 'indicatie', hint: Y }
           : { label: 'Kurzzeitkennzeichen (5 dagen, gele rand)', bedrag: d.kurzzeit, soort: 'indicatie', hint: `Alleen voor ritten binnen Duitsland. ${Y}` });
     } else if (e.includeExportPlates && nul(e.exportPlateCost) > 0) {
-      regels.push({ label: `Tijdelijk exportkenteken en verzekering (${land.naam}, eigen bedrag)`, bedrag: e.exportPlateCost, soort: 'eigen' });
+      regels.push({ label: `Tijdelijk exportkenteken en verzekering (${land?.naam ?? 'eigen invoer'}, eigen bedrag)`, bedrag: e.exportPlateCost, soort: 'eigen' });
     }
     if (tol) regels.push({ label: 'Tol en veerboot', bedrag: tol, soort: 'eigen' });
     const s = regels.reduce((a, b) => a + b.bedrag, 0);
@@ -329,7 +332,7 @@ export function berekenEendags(e, data) {
 /* ---------- totaal ---------- */
 export function bereken(invoer, data) {
   const e = { ...STANDAARD, ...invoer };
-  const land = data.landen.landen.find((l) => l.code === e.country) ?? data.landen.landen[0];
+  const land = data.landen.landen.find((l) => l.code === e.country) || null;
   const jd = jaarVoor(e.importDate, data), ind = jd.cijfers.indicaties;
   const rt = route(e, land, data);
   const bpm = berekenBpm(e, data);
@@ -357,8 +360,9 @@ export function bereken(invoer, data) {
   if (jd.jaar >= 2027 && jd.status.rdw?.tekst) meldingen.push({ soort: 'info', tekst: jd.status.rdw.tekst });
   if (!bpm.bekend) meldingen.push({ soort: bpm.reden === '2027' ? '2027' : 'let-op', tekst: bpm.tekst });
   for (const w of bpm.waarschuwingen ?? []) meldingen.push({ soort: 'info', tekst: w });
-  if (!transport.bekend) meldingen.push({ soort: 'let-op', tekst: `Voor ${land.naam} schat de rekenhulp geen transport over de weg (overzee). Vul een eigen transportbedrag of afstand in.` });
-  if (e.transportMode === 'self' && land.code !== 'DE' && e.includeExportPlates && !(nul(e.exportPlateCost) > 0))
+  if (!e.country) meldingen.push({ soort: 'let-op', tekst: 'Kies het land van aankoop. Zonder land kunnen we de buitenlandse btw en het transport niet berekenen. Een geplakte advertentielink vult het land zelf in.' });
+  else if (!transport.bekend) meldingen.push({ soort: 'let-op', tekst: `Voor ${land.naam} schat de rekenhulp geen transport over de weg (overzee). Vul een eigen transportbedrag of afstand in.` });
+  if (e.transportMode === 'self' && land && land.code !== 'DE' && e.includeExportPlates && !(nul(e.exportPlateCost) > 0))
     meldingen.push({ soort: 'let-op', tekst: `Zelf rijden vanuit ${land.naam}: de RDW geeft geen kenteken voor de rit naar Nederland. Regel een tijdelijk exportkenteken in ${land.naam} en vul de kosten in.` });
   if (btw.zakelijk) meldingen.push({ soort: 'info', tekst: 'Op naam van een bedrijf zetten kan bij de RDW alleen voor een rechtspersoon die in Nederland is gevestigd en bij de KVK staat ingeschreven (geen eenmanszaak). Een eenmanszaak zet de auto op de eigen naam.' });
 

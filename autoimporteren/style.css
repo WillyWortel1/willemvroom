@@ -262,3 +262,6 @@ html.dark .label-indicatie{color:#ffcf5a}
 .plan a{font-size:.875rem}
 .wa-rij .schakel{grid-column:1/-1}
 .bron-status{margin-left:6px}
+
+#inventaris .landkeuze{margin:12px 0 4px}
+#inventaris .landkeuze select{width:100%}

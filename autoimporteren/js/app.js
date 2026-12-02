@@ -30,9 +30,15 @@ const toonGetal = (n) => (n == null || n === '' ? '' : Number(n).toLocaleString(
 function laad() {
   try {
     const o = JSON.parse(localStorage.getItem(OPSLAG) || 'null');
-    if (o && o.v === 2) { s = { ...STANDAARD, ...o.s }; inv = new Set(o.inv || []); return; }
+    if (o && o.v === 2) {
+      s = { ...STANDAARD, country: '', ...o.s };
+      inv = new Set((o.inv || []).filter((x) => x !== 'eu'));
+      // Oude opslag zonder landkeuze rekende stilzwijgend met Duitsland.
+      if (!s.country) s.country = (o.inv || []).includes('eu') ? '' : (o.s?.country || 'DE');
+      return;
+    }
   } catch {}
-  s = { ...STANDAARD };
+  s = { ...STANDAARD, country: '', importDate: vandaag() };
 }
 let bewaarTimer;
 function bewaar() { clearTimeout(bewaarTimer); bewaarTimer = setTimeout(() => { try { localStorage.setItem(OPSLAG, JSON.stringify({ v: 2, s, inv: [...inv] })); } catch {} }, 250); }
@@ -41,7 +47,7 @@ function bewaar() { clearTimeout(bewaarTimer); bewaarTimer = setTimeout(() => { 
 function invoer(x = s, iv = inv) {
   return {
     ...x,
-    country: iv.has('eu') ? x.country : 'DE',
+    country: x.country || '',
     transportMode: iv.has('zelfrijden') ? 'self' : (x.transportMode === 'self' ? 'open' : x.transportMode),
     customTransportCost: iv.has('zelfrijden') ? null : x.customTransportCost,
     includeEendagskenteken: iv.has('eendags'),
@@ -52,18 +58,26 @@ function invoer(x = s, iv = inv) {
     nlComparePrice: iv.has('vergelijk') ? x.nlComparePrice : 0,
   };
 }
-const land = () => data.landen.landen.find((l) => l.code === (inv.has('eu') ? s.country : 'DE')) ?? data.landen.landen[0];
+const land = () => data.landen.landen.find((l) => l.code === s.country) || null;
 
 /* ---------- formulier ---------- */
 function vulSelects() {
   const c = $('#f-country');
-  c.replaceChildren(...data.landen.landen.map((l) => el('option', { value: l.code, text: `${l.naam} (btw ${String(l.btw).replace('.', ',')}%)` })));
+  c.replaceChildren(el('option', { value: '', text: 'Kies het EU-land' }), ...data.landen.landen.map((l) => el('option', { value: l.code, text: `${l.naam} (btw ${String(l.btw).replace('.', ',')}%)` })));
   $('#f-toCity').replaceChildren(...data.landen.nl.map((x) => el('option', { value: x.id, text: x.naam })));
   vulSteden();
 }
 function vulSteden() {
   const l = land();
-  $('#f-fromCity').replaceChildren(...l.steden.map((x) => el('option', { value: x.id, text: x.naam })));
+  const sel = $('#f-fromCity');
+  if (!l) {
+    sel.replaceChildren(el('option', { value: '', text: 'Eerst een land kiezen' }));
+    sel.disabled = true;
+    s.fromCity = '';
+    return;
+  }
+  sel.disabled = false;
+  sel.replaceChildren(...l.steden.map((x) => el('option', { value: x.id, text: x.naam })));
   if (!l.steden.some((x) => x.id === s.fromCity)) s.fromCity = l.standaardStad || l.steden[0].id;
 }
 function naarFormulier() {
@@ -94,7 +108,7 @@ function zichtbaarheid() {
   for (const x of $$('[data-inv]')) {
     const k = x.dataset.inv, neg = k.startsWith('!'), aan = inv.has(neg ? k.slice(1) : k);
     let tonen = neg ? !aan : aan;
-    if (tonen && x.dataset.land) { const lk = x.dataset.land, ln = lk.startsWith('!'); tonen = ln ? l.code !== lk.slice(1) : l.code === lk; }
+    if (tonen && x.dataset.land) { const lk = x.dataset.land, ln = lk.startsWith('!'), code = l?.code; tonen = ln ? !!code && code !== lk.slice(1) : code === lk; }
     x.hidden = !tonen;
   }
   for (const x of $$('[data-bpm]')) x.hidden = s.bpmMethod !== x.dataset.bpm;
@@ -205,13 +219,13 @@ const BRON = {
 function renderPlan(r) {
   const p = [], l = r.land, e = r.invoer;
   const stap = (titel, tekst, link) => p.push(el('li', {}, el('strong', { text: titel }), el('p', { text: tekst }), link ? el('a', { href: link[1], target: '_blank', rel: 'noopener', text: link[0] }) : null));
-  stap('Auto en papieren controleren', `Vergelijk het chassisnummer (VIN) met het kentekenbewijs, vraag het complete kentekenbewijs${l.code === 'DE' ? ' (Teil I en Teil II)' : ''} en, als het er is, het CvO (COC): de CO₂-waarde daarop bepaalt de BPM.`);
+  stap('Auto en papieren controleren', `Vergelijk het chassisnummer (VIN) met het kentekenbewijs, vraag het complete kentekenbewijs${l?.code === 'DE' ? ' (Teil I en Teil II)' : ''} en, als het er is, het CvO (COC): de CO₂-waarde daarop bepaalt de BPM.`);
   const rt = r.btw.route;
   if (rt === 'particulier-nieuw') stap('Btw regelen (nieuwe auto)', 'Meld vóór de koop dat de auto naar Nederland gaat. Na aankomst betaal je 21% btw met het formulier ‘Aangifte omzetbelasting intracommunautaire levering en verwerving van nieuwe en bijna nieuwe vervoermiddelen’.', ['Belastingdienst: nieuwe vervoermiddelen uit de EU', data.jaren[2026].btw.bronnen[1].url]);
   else if (rt.startsWith('zakelijk-icv') || rt === 'zakelijk-particulier-nieuw') stap('Btw regelen (zakelijk)', rt === 'zakelijk-particulier-nieuw' ? 'Vraag een factuur. Geef de 21% btw aan in je gewone btw-aangifte en trek die af voor zover je de auto gebruikt voor belaste omzet.' : 'Geef de verkoper je btw-identificatienummer, naam en adres exact zoals bij de KVK. Hij factureert 0%. Jij geeft de btw aan in rubriek 4b en trekt die af in rubriek 5b.', ['Belastingdienst: intracommunautaire verwerving', data.jaren[2026].btw.bronnen[2].url]);
   else if (rt === 'zakelijk-marge') stap('Btw: margeauto', 'Geen btw op de factuur en niets aan te geven. Wil je aftrek? Vraag om een factuur met btw; dan wordt het een intracommunautaire verwerving.', ['Belastingdienst: margegoederen uit de EU', data.jaren[2026].btw.bronnen[3].url]);
-  if (e.transportMode === 'self') stap('Zelf naar Nederland rijden', l.code === 'DE' ? 'Regel een Duits exportkenteken (Ausfuhrkennzeichen) met verzekering. De RDW geeft geen kenteken voor de rit vanuit het buitenland.' : `Regel een tijdelijk exportkenteken in ${l.naam}. De RDW geeft geen kenteken voor de rit vanuit het buitenland.`, ['RDW: rijden met een voertuig dat u wilt invoeren', BRON.rdw]);
-  else stap('Transport regelen', `Vraag offertes voor ${e.transportMode === 'enclosed' ? 'gesloten' : 'open'} transport van ${r.route.van?.naam ?? l.naam} naar ${r.route.naar?.naam ?? 'huis'}. De rekenhulp gebruikt een schatting zolang je geen offerte invult.`);
+  if (e.transportMode === 'self') stap('Zelf naar Nederland rijden', l?.code === 'DE' ? 'Regel een Duits exportkenteken (Ausfuhrkennzeichen) met verzekering. De RDW geeft geen kenteken voor de rit vanuit het buitenland.' : `Regel een tijdelijk exportkenteken in ${l?.naam ?? 'het land van aankoop'}. De RDW geeft geen kenteken voor de rit vanuit het buitenland.`, ['RDW: rijden met een voertuig dat u wilt invoeren', BRON.rdw]);
+  else stap('Transport regelen', `Vraag offertes voor ${e.transportMode === 'enclosed' ? 'gesloten' : 'open'} transport van ${r.route.van?.naam ?? l?.naam ?? 'het land van aankoop'} naar ${r.route.naar?.naam ?? 'huis'}. De rekenhulp gebruikt een schatting zolang je geen offerte invult.`);
   stap('Afspraak RDW-keuring', `Maak online een afspraak (${r.btw.zakelijk ? 'DigiD of eHerkenning' : 'DigiD'}) en betaal ${euroC(r.rdw.regels.filter((x) => x.soort === 'officieel').reduce((a, b) => a + b.bedrag, 0))}. Neem het complete buitenlandse kentekenbewijs, je ID en het CvO mee. De keuring duurt 25 tot 55 minuten.${e.includeEendagskenteken ? ' Voeg bij de afspraak het gratis eendagskenteken toe.' : ''}`, ['RDW: voertuig invoeren vanuit een Europees land', BRON.rdw]);
   stap('BPM-aangifte doen', r.bpm.bekend ? `Na de keuring doe je aangifte bij de Belastingdienst. Verwachte rest-BPM: ${euroC(r.bpm.rest)} (${r.bpm.methode}). ${r.bpm.methode === 'forfaitair' ? 'Dat kan online.' : 'Met koerslijst of taxatie gaat de aangifte op papier.'}` : 'Na de keuring doe je aangifte bij de Belastingdienst. Het bedrag kan de rekenhulp nog niet berekenen (zie de melding bij de uitkomst).', ['Belastingdienst: bpm', BRON.bpm]);
   stap('Kenteken, platen en verzekering', 'Na akkoord van de RDW én de Belastingdienst stuurt de RDW binnen 5 werkdagen het kentekenbewijs. Laat gele platen maken bij een erkende fabrikant en sluit een WA-verzekering af. De motorrijtuigenbelasting komt vanzelf.' + (e.includeApk ? ' Geen geldige buitenlandse APK? Laat direct een APK doen.' : ''));
@@ -253,6 +267,19 @@ const statusBox = $('#link-status');
 function status(soort, ...kids) { statusBox.dataset.soort = soort; statusBox.replaceChildren(...kids.filter((k) => k != null && k !== "")); }
 const VELD = { price: 'price', firstReg: 'firstReg', odometer: 'odometer', fuel: 'fuel', co2: 'co2', make: 'make', model: 'model' };
 const SITE = { autoscout24: 'AutoScout24', kleinanzeigen: 'Kleinanzeigen', 'mobile.de': 'mobile.de' };
+const AS_LAND = { de: 'DE', nl: 'NL', be: 'BE', at: 'AT', fr: 'FR', it: 'IT', es: 'ES', lu: 'LU', pl: 'PL', cz: 'CZ', hu: 'HU', ro: 'RO', bg: 'BG', se: 'SE', hr: 'HR' };
+const linkWaarde = () => ($('#link')?.value || '').trim();
+function landVanLink(url, site, listingCountry) {
+  if (site === 'kleinanzeigen' || site === 'mobile.de') return 'DE';
+  if (site === 'autoscout24') {
+    try {
+      const tld = new URL(url).hostname.toLowerCase().match(/autoscout24\.([a-z]{2,3})$/)?.[1];
+      if (tld && AS_LAND[tld]) return AS_LAND[tld];
+    } catch {}
+  }
+  const code = listingCountry === 'GR' ? 'EL' : listingCountry;
+  return data.landen.landen.some((x) => x.code === code) ? code : '';
+}
 let bezig = false, laatsteUrl = '';
 async function ophalen(tekst) {
   const url = String(tekst || '').trim();
@@ -292,9 +319,8 @@ function toepassen(j) {
   if (!L.firstReg) ontbreekt.delete('firstReg');
   if (L.seller) { s.seller = L.seller; vanAdvertentie.add('seller'); }
   if (L.priceVat) s.dePriceVat = L.priceVat;
-  const code = L.country === 'GR' ? 'EL' : L.country;
-  if (code && code !== 'DE' && data.landen.landen.some((x) => x.code === code)) { inv.add('eu'); s.country = code; }
-  else if (code === 'DE') { s.country = 'DE'; }
+  s.country = landVanLink(j.url || linkWaarde(), j.site, L.country);
+  if (s.country) vanAdvertentie.add('country');
   vulSteden();
   if (L.lat != null && L.lon != null) {
     const l = land();
@@ -335,7 +361,7 @@ function koppel() {
       $('#wa-korting').value = 0; $('#wa-later').value = 0; $('#wa-rijden').checked = false;
       naarFormulier(); render();
     }
-    if (act === 'wissen') { localStorage.removeItem(OPSLAG); s = { ...STANDAARD, importDate: vandaag() }; inv = new Set(); vanAdvertentie.clear(); ontbreekt.clear(); link.value = ''; status('', ''); vulSteden(); naarFormulier(); render(); }
+    if (act === 'wissen') { localStorage.removeItem(OPSLAG); s = { ...STANDAARD, country: '', importDate: vandaag() }; inv = new Set(); vanAdvertentie.clear(); ontbreekt.clear(); link.value = ''; status('', ''); vulSteden(); naarFormulier(); render(); }
   });
   for (const id of ['wa-korting', 'wa-later', 'wa-rijden']) $(`#${id}`).addEventListener('input', renderWatAls);
   if (navigator.clipboard?.readText) $('[data-actie=klembord]').hidden = false;
