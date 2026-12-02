@@ -270,15 +270,15 @@ const SITE = { autoscout24: 'AutoScout24', kleinanzeigen: 'Kleinanzeigen', 'mobi
 const AS_LAND = { de: 'DE', nl: 'NL', be: 'BE', at: 'AT', fr: 'FR', it: 'IT', es: 'ES', lu: 'LU', pl: 'PL', cz: 'CZ', hu: 'HU', ro: 'RO', bg: 'BG', se: 'SE', hr: 'HR' };
 const linkWaarde = () => ($('#link')?.value || '').trim();
 function landVanLink(url, site, listingCountry) {
-  if (site === 'kleinanzeigen' || site === 'mobile.de') return 'DE';
+  const bekend = (c) => (data.landen.landen.some((x) => x.code === c) ? c : '');
+  if (site === 'kleinanzeigen' || site === 'mobile.de') return bekend('DE');
   if (site === 'autoscout24') {
     try {
       const tld = new URL(url).hostname.toLowerCase().match(/autoscout24\.([a-z]{2,3})$/)?.[1];
-      if (tld && AS_LAND[tld]) return AS_LAND[tld];
+      if (tld && AS_LAND[tld]) return bekend(AS_LAND[tld]);
     } catch {}
   }
-  const code = listingCountry === 'GR' ? 'EL' : listingCountry;
-  return data.landen.landen.some((x) => x.code === code) ? code : '';
+  return bekend(listingCountry === 'GR' ? 'EL' : listingCountry);
 }
 let bezig = false, laatsteUrl = '';
 async function ophalen(tekst) {
@@ -322,8 +322,8 @@ function toepassen(j) {
   s.country = landVanLink(j.url || linkWaarde(), j.site, L.country);
   if (s.country) vanAdvertentie.add('country');
   vulSteden();
-  if (L.lat != null && L.lon != null) {
-    const l = land();
+  const l = land();
+  if (l && L.lat != null && L.lon != null) {
     let best = l.steden[0], bd = Infinity;
     for (const c of l.steden) { const d = afstandHemelsbreed({ lat: L.lat, lon: L.lon }, c); if (d < bd) { bd = d; best = c; } }
     s.fromCity = best.id;
@@ -333,7 +333,8 @@ function toepassen(j) {
   const feiten = [L.price ? euro(L.price) : null, L.odometer != null ? `${L.odometer.toLocaleString('nl-NL')} km` : null, L.firstReg ? L.firstReg.slice(5, 7) + '/' + L.firstReg.slice(0, 4) : 'nieuw', L.fuel ? BRANDSTOFFEN[L.fuel] : L.fuelLabel, L.co2 ? `${L.co2} g/km CO₂` : null, L.city].filter(Boolean);
   const mis = (j.missing || []).filter((m) => m !== 'datum eerste toelating' || L.firstReg);
   status('ok', el('strong', { text: `Overgenomen uit ${SITE[j.site] || j.site}: ${L.title || `${L.make ?? ''} ${L.model ?? ''}`}` }), el('ul', { class: 'feiten' }, ...feiten.map((f) => el('li', { text: f }))),
-    mis.length ? el('p', { class: 'ontbreekt', text: `Niet in de advertentie, vul zelf in: ${mis.join(', ')}.` }) : null);
+    mis.length ? el('p', { class: 'ontbreekt', text: `Niet in de advertentie, vul zelf in: ${mis.join(', ')}.` }) : null,
+    s.country ? null : el('p', { class: 'ontbreekt', text: 'Het land van aankoop staat niet in de advertentie of is Nederland (geen invoer). Kies het EU-land zelf.' }));
   if (ontbreekt.has('co2')) setTimeout(() => $('#f-co2').focus({ preventScroll: true }), 50);
 }
 
