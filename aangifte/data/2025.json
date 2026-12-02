@@ -1,0 +1,509 @@
+{
+ "jaar": 2025,
+ "stand": "2026-11-12",
+ "status": "vastgesteld",
+ "label": "Vastgestelde tarieven 2025",
+ "voorlopig": [],
+ "bronnen": [
+  {
+   "titel": "Belastingdienst — Box 1: uitleg en tarieven",
+   "url": "https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/prive/inkomstenbelasting/heffingskortingen_boxen_tarieven/boxen_en_tarieven/box_1/box_1"
+  },
+  {
+   "titel": "Belastingdienst — Heffingskortingen",
+   "url": "https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/prive/inkomstenbelasting/heffingskortingen_boxen_tarieven/heffingskortingen/"
+  },
+  {
+   "titel": "Belastingdienst — Box 3",
+   "url": "https://www.belastingdienst.nl/wps/wcm/connect/nl/box-3/box-3"
+  },
+  {
+   "titel": "Belastingdienst — Toeslagen",
+   "url": "https://www.belastingdienst.nl/wps/wcm/connect/nl/toeslagen/toeslagen"
+  },
+  {
+   "titel": "Wet inkomstenbelasting 2001 (o.a. art. 2.17 partner, art. 7.8 kwalificerend buitenlands belastingplichtige)",
+   "url": "https://wetten.overheid.nl/BWBR0011353"
+  }
+ ],
+ "inkomstenbelasting": {
+  "aowLeeftijd": "67 jaar",
+  "box1": {
+   "b1": 38441,
+   "r1": 0.3582,
+   "r1Aow": 0.1792,
+   "b2": 76817,
+   "r2": 0.3748,
+   "r3": 0.495,
+   "b1BornBefore1946": 40502
+  },
+  "volks": {
+   "aow": 0.179,
+   "anw": 0.001,
+   "wlz": 0.0965
+  },
+  "ahk": {
+   "max": 3068,
+   "maxAow": 1536,
+   "start": 28406,
+   "pct": 0.06337,
+   "pctAow": 0.0317,
+   "zero": 76817
+  },
+  "ak": {
+   "t1": 12169,
+   "p1": 0.08053,
+   "a1": 980,
+   "t2": 26288,
+   "p2": 0.3003,
+   "a2": 5220,
+   "t3": 43071,
+   "p3": 0.02258,
+   "max": 5599,
+   "pDown": 0.0651,
+   "zero": 129078,
+   "p1Aow": 0.04029,
+   "a1Aow": 491,
+   "p2Aow": 0.15023,
+   "a2Aow": 2612,
+   "p3Aow": 0.0113,
+   "maxAow": 2802,
+   "pDownAow": 0.03257
+  },
+  "iack": {
+   "start": 6145,
+   "pct": 0.1145,
+   "max": 2986
+  },
+  "ouderenkorting": {
+   "max": 2035,
+   "start": 45308,
+   "pct": 0.15,
+   "zero": 58875
+  },
+  "alleenstaandeOuderenkorting": 531,
+  "jonggehandicapten": 909,
+  "box2": {
+   "b1": 67804,
+   "r1": 0.245,
+   "r2": 0.31
+  },
+  "box3": {
+   "hfv": 57684,
+   "rate": 0.36,
+   "bank": 0.0137,
+   "overige": 0.0588,
+   "schulden": 0.027,
+   "schuldendrempel": 3800,
+   "groenVrij": 26312,
+   "contantVrij": 661,
+   "groenKortingPct": 0.001,
+   "eigenGebruikPct": 0,
+   "bankVoorlopig": false,
+   "schuldenVoorlopig": false
+  },
+  "onderneming": {
+   "zelfstandigenaftrek": 2470,
+   "startersaftrek": 2123,
+   "mkb": 0.127
+  },
+  "woning": {
+   "ewfBands": [
+    {
+     "upTo": 12500,
+     "pct": 0
+    },
+    {
+     "upTo": 25000,
+     "pct": 0.001
+    },
+    {
+     "upTo": 50000,
+     "pct": 0.002
+    },
+    {
+     "upTo": 75000,
+     "pct": 0.0025
+    },
+    {
+     "upTo": 1330000,
+     "pct": 0.0035
+    }
+   ],
+   "ewfCap": 1330000,
+   "ewfCapBase": 4655,
+   "ewfCapPct": 0.0235,
+   "hillen": 0.76667,
+   "aftrekMaxRate": 0.3748
+  },
+  "zorg": {
+   "minDrempel": 153,
+   "pct": 0.0165
+  },
+  "zvw": {
+   "pct": 0.0526,
+   "max": 75864
+  },
+  "giften": {
+   "minDrempel": 60,
+   "pct": 0.01,
+   "maxPct": 0.1
+  }
+ },
+ "aowMaandtarieven": [
+  0.1792,
+  0.1941,
+  0.209,
+  0.2239,
+  0.2388,
+  0.2537,
+  0.2687,
+  0.2836,
+  0.2985,
+  0.3134,
+  0.3283,
+  0.3432
+ ],
+ "toeslagen": {
+  "zorgInk": [
+   39719,
+   50206
+  ],
+  "zorgVerm": [
+   141896,
+   179429
+  ],
+  "zorgMax": [
+   1573,
+   3010
+  ],
+  "zorgDrempel": 28406,
+  "zorgAfbouw": 0.137,
+  "zorgNormPct": [
+   0.01896,
+   0.04273
+  ],
+  "zorgStandaard": 2112,
+  "kgbVerm": [
+   141896,
+   179429
+  ],
+  "kgbStart": [
+   28406,
+   37545
+  ],
+  "kgbKind": 2511,
+  "kgb12": 703,
+  "kgb16": 936,
+  "kgbAlo": 3389,
+  "kgbAfbouw": 0.071,
+  "huurVerm": 37395,
+  "huurBasis": [
+   199.05,
+   197.24
+  ],
+  "huurKwal": 477.2,
+  "huurAftop": [
+   682.96,
+   731.93
+  ],
+  "huurMax": 900.07,
+  "huurMaxJong": 477.2,
+  "huurIjk": [
+   22700,
+   30450
+  ],
+  "huurAfbouw": [
+   0.27,
+   0.22
+  ],
+  "huurA": [
+   4.38698e-7,
+   2.98184e-7
+  ],
+  "huurB": [
+   0.000446392665,
+   -0.001382497146
+  ],
+  "huurTaak": -37.14,
+  "huurServiceMax": 48,
+  "kotUur": {
+   "dag": 10.71,
+   "bso": 9.52,
+   "gastouder": 8.1
+  },
+  "kotUrenMaand": 230
+ },
+ "kinderopvangTabel": [
+  [
+   47403,
+   0.96,
+   0.96
+  ],
+  [
+   49108,
+   0.953,
+   0.956
+  ],
+  [
+   50811,
+   0.946,
+   0.952
+  ],
+  [
+   52519,
+   0.937,
+   0.948
+  ],
+  [
+   54221,
+   0.931,
+   0.945
+  ],
+  [
+   55925,
+   0.923,
+   0.945
+  ],
+  [
+   57629,
+   0.916,
+   0.945
+  ],
+  [
+   59492,
+   0.907,
+   0.945
+  ],
+  [
+   63144,
+   0.892,
+   0.945
+  ],
+  [
+   66794,
+   0.884,
+   0.941
+  ],
+  [
+   70446,
+   0.873,
+   0.935
+  ],
+  [
+   74100,
+   0.85,
+   0.931
+  ],
+  [
+   77750,
+   0.827,
+   0.928
+  ],
+  [
+   81404,
+   0.805,
+   0.921
+  ],
+  [
+   85055,
+   0.78,
+   0.916
+  ],
+  [
+   88707,
+   0.757,
+   0.911
+  ],
+  [
+   92360,
+   0.735,
+   0.904
+  ],
+  [
+   96010,
+   0.711,
+   0.898
+  ],
+  [
+   99667,
+   0.689,
+   0.894
+  ],
+  [
+   103318,
+   0.664,
+   0.891
+  ],
+  [
+   106968,
+   0.641,
+   0.884
+  ],
+  [
+   110621,
+   0.619,
+   0.88
+  ],
+  [
+   114344,
+   0.595,
+   0.875
+  ],
+  [
+   118086,
+   0.574,
+   0.868
+  ],
+  [
+   121825,
+   0.553,
+   0.863
+  ],
+  [
+   125565,
+   0.532,
+   0.859
+  ],
+  [
+   129303,
+   0.51,
+   0.856
+  ],
+  [
+   133045,
+   0.491,
+   0.849
+  ],
+  [
+   136786,
+   0.472,
+   0.843
+  ],
+  [
+   140528,
+   0.453,
+   0.839
+  ],
+  [
+   144264,
+   0.433,
+   0.833
+  ],
+  [
+   148003,
+   0.413,
+   0.829
+  ],
+  [
+   151746,
+   0.393,
+   0.822
+  ],
+  [
+   155484,
+   0.373,
+   0.816
+  ],
+  [
+   159224,
+   0.353,
+   0.806
+  ],
+  [
+   162963,
+   0.333,
+   0.803
+  ],
+  [
+   166705,
+   0.333,
+   0.795
+  ],
+  [
+   170449,
+   0.333,
+   0.786
+  ],
+  [
+   174186,
+   0.333,
+   0.78
+  ],
+  [
+   177926,
+   0.333,
+   0.771
+  ],
+  [
+   181663,
+   0.333,
+   0.766
+  ],
+  [
+   185406,
+   0.333,
+   0.758
+  ],
+  [
+   189147,
+   0.333,
+   0.751
+  ],
+  [
+   192888,
+   0.333,
+   0.744
+  ],
+  [
+   196627,
+   0.333,
+   0.734
+  ],
+  [
+   200363,
+   0.333,
+   0.729
+  ],
+  [
+   204107,
+   0.333,
+   0.722
+  ],
+  [
+   207845,
+   0.333,
+   0.714
+  ],
+  [
+   211586,
+   0.333,
+   0.707
+  ],
+  [
+   215327,
+   0.333,
+   0.701
+  ],
+  [
+   219065,
+   0.333,
+   0.693
+  ],
+  [
+   222806,
+   0.333,
+   0.685
+  ],
+  [
+   226545,
+   0.333,
+   0.68
+  ],
+  [
+   null,
+   0.333,
+   0.671
+  ]
+ ]
+}
