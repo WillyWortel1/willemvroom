@@ -1198,9 +1198,39 @@
     </article>`;
   }
 
-  function clearPage() {
+  function vraagBevestiging({ titel, tekst, actie = "Ja, wis alles" }) {
+    return new Promise((resolve) => {
+      let d = document.getElementById("wis-bevestiging");
+      if (!d) {
+        d = document.createElement("dialog");
+        d.id = "wis-bevestiging";
+        d.setAttribute("aria-labelledby", "wis-titel");
+        d.setAttribute("aria-describedby", "wis-tekst");
+        d.innerHTML = '<h1 id="wis-titel"></h1><p id="wis-tekst"></p><form method="dialog"><button type="submit" value="annuleren" autofocus>Annuleren</button><button type="submit" value="ok" class="wis"></button></form>';
+        document.body.appendChild(d);
+        d.addEventListener("close", () => {
+          const v = d.returnValue;
+          d.returnValue = "";
+          const cb = d._resolve;
+          d._resolve = null;
+          if (cb) cb(v === "ok");
+        });
+      }
+      d.querySelector("#wis-titel").textContent = titel;
+      d.querySelector("#wis-tekst").textContent = tekst;
+      d.querySelector('button[value="ok"]').textContent = actie;
+      d._resolve = resolve;
+      d.showModal();
+    });
+  }
+
+  async function clearPage() {
     const labels = { dossier: "het dossier", plan: "deze pagina", lijst: "de afvinklijst", mail: "deze pagina", fiscaal: "het fiscale scherm", sociaal: "mensen", tijd: "deze pagina", reactie: "de reactie" };
-    const ok = window.confirm(`Alleen ${labels[state.tab] || "deze pagina"} wissen? De rest blijft staan.`);
+    const ok = await vraagBevestiging({
+      titel: "Deze pagina wissen?",
+      tekst: `Alleen ${labels[state.tab] || "deze pagina"} wissen? De rest blijft staan.`,
+      actie: "Ja, wis dit",
+    });
     if (!ok) return;
     if (state.tab === "dossier") {
       const flags = state.profile.flags;
@@ -1769,8 +1799,12 @@
   function initReset() {
     const btn = document.getElementById("reset-data");
     if (!btn) return;
-    btn.onclick = () => {
-      const ok = window.confirm("Alles wissen? Dossier, taken, mensen, fiscaal en reactie gaan weg. Dit kan niet ongedaan.");
+    btn.onclick = async () => {
+      const ok = await vraagBevestiging({
+        titel: "Alles wissen?",
+        tekst: "Dossier, taken, mensen, fiscaal en reactie gaan weg. Dit kan niet ongedaan worden gemaakt.",
+        actie: "Ja, wis alles",
+      });
       if (!ok) return;
       try {
         localStorage.removeItem(STORAGE);

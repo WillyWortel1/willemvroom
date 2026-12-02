@@ -1055,3 +1055,65 @@ details > summary::after {
   flex-shrink: 0;
 }
 .phase::after { content: none; }
+
+#wis-bevestiging:modal {
+  width: min(28rem, calc(100vw - 32px));
+  margin: auto;
+  padding: 22px 20px 18px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--fg);
+  box-shadow: var(--shadow);
+  overscroll-behavior: contain;
+}
+#wis-bevestiging::backdrop {
+  overflow: hidden;
+  overscroll-behavior: contain;
+  background: color-mix(in srgb, var(--fg) 40%, transparent);
+}
+html.dark #wis-bevestiging::backdrop {
+  background: color-mix(in srgb, #000 62%, transparent);
+}
+#wis-bevestiging h1 {
+  font-size: 1.25rem;
+  font-weight: 900;
+  letter-spacing: -0.03em;
+  line-height: 1.2;
+  margin: 0 0 10px;
+}
+#wis-bevestiging p {
+  margin: 0 0 18px;
+  color: var(--fg-muted);
+  font-size: 0.9375rem;
+}
+#wis-bevestiging form {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 8px;
+}
+#wis-bevestiging button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 8px 16px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface-2);
+  color: var(--fg);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+#wis-bevestiging button.wis {
+  background: #d62828;
+  border-color: #d62828;
+  color: #fff;
+}
+#wis-bevestiging button:focus-visible {
+  outline: 3px solid var(--ring);
+  outline-offset: 3px;
+}

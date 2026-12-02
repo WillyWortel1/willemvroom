@@ -5,7 +5,7 @@
 <meta property="og:type" content="website"><meta property="og:url" content="https://willemvroom.nl/aangifte/"><meta property="og:title" content="Aangifte inkomstenbelasting berekenen — rekenhulp"><meta property="og:description" content="Vink aan wat voor jou geldt en zie direct wat je terugkrijgt of bijbetaalt. Met 2026/2027-vergelijking en wat-als."><meta property="og:image" content="https://willemvroom.nl/aangifte/og.jpg"><meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="/aangifte/favicon.svg"><link rel="apple-touch-icon" href="/aangifte/icon-180.png"><link rel="manifest" href="/aangifte/manifest.webmanifest">
-<link rel="stylesheet" href="/styles.css?v=20261115-nofonts"><link rel="stylesheet" href="/site.css?v=20261115-a11y"><link rel="stylesheet" href="/aangifte/style.css?v=20261202-footer4">
+<link rel="stylesheet" href="/styles.css?v=20261115-nofonts"><link rel="stylesheet" href="/site.css?v=20261115-a11y"><link rel="stylesheet" href="/aangifte/style.css?v=20261203-wissen">
 <link rel="modulepreload" href="/aangifte/js/engine.js"><link rel="modulepreload" href="/aangifte/js/velden.js">
 <link rel="preload" href="/aangifte/data/2026.json" as="fetch" crossorigin><link rel="preload" href="/aangifte/data/2027.json" as="fetch" crossorigin>
 <script>try{if(localStorage.getItem("wv-theme")==="dark"||(!localStorage.getItem("wv-theme")&&matchMedia("(prefers-color-scheme: dark)").matches))document.documentElement.classList.add("dark")}catch(e){}</script><script src="/textsize.js?v=3" defer></script><script src="/site.js?v=20261020-n2" defer></script><script defer src="https://willem-preview.tail3d2af.ts.net/script.js" data-website-id="04403a6c-5acf-41b8-9b38-d108069d4ccd" data-domains="willemvroom.nl,www.willemvroom.nl"></script>
@@ -19,7 +19,7 @@
   <p class="lead">Vink aan wat voor jou geldt, vul alleen die bedragen in en zie direct of je geld terugkrijgt of moet bijbetalen.</p>
   <div class="jaar-blok"><fieldset><legend>Belastingjaar</legend><div class="segs" id="jaar"><label class="seg"><input type="radio" name="jaar" value="2025"><span>2025</span></label><label class="seg"><input type="radio" name="jaar" value="2026" checked><span>2026</span></label><label class="seg"><input type="radio" name="jaar" value="2027"><span>2027</span></label></div></fieldset><div id="jaar-status" class="jaar-status"><span class="pill">Vastgestelde tarieven 2026</span></div></div>
   <p class="local"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg> Zonder account. Alles blijft op dit apparaat.</p>
-  <p id="melding" class="melding" role="status" hidden></p>
+  <p id="melding" class="melding" role="status" aria-live="polite" hidden></p>
 </section>
 
 <section id="inventaris" class="blok" aria-labelledby="inv-t">
@@ -67,8 +67,16 @@
 </section>
 </div>
 <footer><div class="footer-rij"><span>Een rekenhulp, geen belastingadvies.</span><a href="/aangifte/oud/">Oude versie</a></div><a href="https://willemvroom.nl/" class="home">willemvroom.nl</a></footer>
+<dialog id="wis-bevestiging" aria-labelledby="wis-titel" aria-describedby="wis-tekst">
+  <h1 id="wis-titel">Gegevens wissen?</h1>
+  <p id="wis-tekst">Alle ingevulde gegevens op dit apparaat worden gewist. Dit kan niet ongedaan worden gemaakt.</p>
+  <form method="dialog" class="knoppen">
+    <button type="submit" value="annuleren" autofocus>Annuleren</button>
+    <button type="submit" value="wis" class="wis">Ja, wis alles</button>
+  </form>
+</dialog>
 </main>
 <a href="#uitkomst" class="balk" data-saldo-soort="leeg" aria-label="Naar je uitkomst"><span class="balk-label" data-saldo-label>Nog geen bedragen</span><span class="balk-bedrag" data-saldo>—</span></a>
 <noscript><p class="wrap">Deze rekenhulp heeft JavaScript nodig.</p></noscript>
-<script type="module" src="/aangifte/js/app.js"></script>
+<script type="module" src="/aangifte/js/app.js?v=20261203-wissen"></script>
 </body></html>

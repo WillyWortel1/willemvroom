@@ -198,3 +198,27 @@ html.dark .wrap footer a.home{color:#fff}
 .wrap .rij dt,.wrap .balk-rij dt{text-transform:none;letter-spacing:0;font-weight:400;font-size:.875rem!important}
 .wrap .rij.sterk dt{font-weight:650}
 .balken+.note{margin-top:16px!important}
+
+/* Bevestigingsdialog voor Alles wissen — native <dialog>, licht en donker */
+#wis-bevestiging:modal{
+  width:min(28rem,calc(100vw - 32px));
+  margin:auto;
+  padding:22px 20px 18px;
+  border:1px solid var(--color-line);
+  border-radius:16px;
+  background:var(--card);
+  color:var(--color-fg);
+  box-shadow:0 16px 40px rgba(0,0,0,.18);
+  overscroll-behavior:contain;
+}
+#wis-bevestiging::backdrop{
+  overflow:hidden;
+  overscroll-behavior:contain;
+  background:color-mix(in srgb,var(--color-fg) 40%,transparent);
+}
+html.dark #wis-bevestiging::backdrop{background:color-mix(in srgb,#000 62%,transparent)}
+#wis-bevestiging h1{font-size:1.25rem;font-weight:800;letter-spacing:-.03em;line-height:1.2;margin:0 0 10px}
+#wis-bevestiging p{margin:0 0 18px;color:var(--color-muted);font-size:.9375rem}
+#wis-bevestiging form{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px}
+#wis-bevestiging button.wis{background:#d62828;border-color:#d62828;color:#fff}
+#wis-bevestiging button.wis:hover:not(:disabled){background:color-mix(in srgb,#d62828 85%,#000);border-color:color-mix(in srgb,#d62828 85%,#000);color:#fff}
