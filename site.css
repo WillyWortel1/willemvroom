@@ -53,7 +53,7 @@ html.dark #thm,html.dark #thm:hover,html.dark #thm:active,html.dark #thm:focus,h
 #werk .werk-nr,html.dark #werk .werk-nr{background:#d62828;color:#fff}
 
 h1 .dot{color:#d62828}
-dl.rise dt{color:#d62828!important}
+
 html{scroll-behavior:smooth}#werk{scroll-margin-top:8px}.to-werk{grid-column:1/-1;justify-self:center;display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;margin-top:8px;color:#d62828;-webkit-tap-highlight-color:transparent;animation:tw 2s ease-in-out infinite}@keyframes tw{0%,100%{transform:translateY(0)}50%{transform:translateY(5px)}}@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.to-werk{animation:none}}
 .to-werk{margin-top:-16px;height:30px;width:44px}.to-werk svg{width:24px;height:24px}@keyframes tw{0%,100%{transform:translateY(0)}50%{transform:translateY(3px)}}
 .pdfpages{margin-top:28px;display:flex;flex-direction:column;gap:12px}
@@ -68,4 +68,4 @@ a.dl.hs-btn.solid svg{color:#fff!important}
 /* Text-size control (#ts) is in the HTML; its CSS lives here so the header does not shift on load (same rules textsize.js injects as fallback) */
 body{font-size:.9375rem}#top>header.wv-head{font-size:14.4px}#ts{display:inline-flex;align-items:center;margin-right:12px;gap:0}#ts button{background:none;border:0;color:#111;font-weight:700;cursor:pointer;line-height:1.5;padding:0 1px;min-width:0;min-height:0;position:relative;display:inline-flex;align-items:center;justify-content:center}#ts button::after{content:"";position:absolute;inset:-12px -6px}#ts .ts-s{font-size:11px}#ts .ts-l{font-size:15px}#ts .ts-sep{padding:0 4px;color:#111;font-size:14.4px}html.dark #ts button,html.dark #ts .ts-sep{color:#fff}#ts button:disabled{opacity:.35;cursor:default}#ts button:focus-visible{outline:3px solid #ff2a3a;outline-offset:2px;border-radius:8px}#top>header.wv-head,#top>header.wv-head *{white-space:nowrap}
 /* WCAG AA in dark mode: slightly lighter red for small text (same value as willemvroom.com) */
-html.dark{--accent:#e64545}html.dark .wv-head nav a{color:#e64545}html.dark dl.rise dt{color:#e64545!important}html.dark a.dl,html.dark a.dl svg{color:#e64545!important}
+html.dark{--accent:#e64545}html.dark .wv-head nav a{color:#e64545}html.dark a.dl,html.dark a.dl svg{color:#e64545!important}

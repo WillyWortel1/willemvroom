@@ -26,10 +26,10 @@
 .ag20{margin-top:-8px}
 .ag20-card{display:grid;gap:28px;align-items:center;padding:22px 22px 24px;border:1px solid var(--color-line);border-radius:16px;background:var(--card,var(--color-bg));box-shadow:0 1px 2px rgba(0,0,0,.04);color:inherit;text-decoration:none}
 @media(min-width:768px){.ag20-card{grid-template-columns:minmax(0,1fr) auto;gap:36px;padding:28px 32px}}
-.ag20-kicker{margin:0 0 8px;font-size:.75rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#d62828}
+.ag20-kicker,.ag20-card .ag20-kicker{margin:0 0 8px;font-size:.75rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#d62828}
 .ag20-card h2{margin:0;font-size:clamp(1.8rem,1.3rem + 1.6vw,2.4rem);line-height:1.1}
 .ag20-card p{margin:12px 0 18px;max-width:36rem;color:var(--color-muted)}
-.ag20-cta{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-size:.875rem;font-weight:500;color:var(--color-fg)}
+.ag20-links{display:flex;flex-direction:column;align-items:flex-start;gap:0}.ag20-cta,.ag20-cta2{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-size:.875rem;font-weight:500}.ag20-cta{color:var(--color-fg)}.ag20-cta2{color:var(--color-muted)}
 .ag20-phone{position:relative;width:min(240px,72vw);aspect-ratio:390/844;margin:0 auto;border-radius:28px;overflow:hidden;border:1px solid var(--color-line);background:var(--color-bg);box-shadow:0 10px 28px rgba(0,0,0,.08)}
 @media(min-width:768px){.ag20-phone{width:240px;margin:0}}
 .ag20-phone picture,.ag20-phone img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top center}
@@ -37,34 +37,32 @@
 .ag20-dark{display:none}
 html.dark .ag20-light{display:none!important}
 html.dark .ag20-dark{display:block}
-html.dark .ag20-kicker{color:#e64545}
+html.dark .ag20-kicker,html.dark .ag20-card .ag20-kicker{color:#e64545}
 html.dark .ag20-phone{box-shadow:0 10px 28px rgba(0,0,0,.4)}
 @media (prefers-reduced-motion:reduce){.ag20-card{transition:none}}
-</style><style>@media(min-width:640px){.nl24l{align-items:flex-end!important}}</style><script defer src="https://willem-preview.tail3d2af.ts.net/script.js" data-website-id="04403a6c-5acf-41b8-9b38-d108069d4ccd" data-domains="willemvroom.nl,www.willemvroom.nl"></script></head>
+</style><script defer src="https://willem-preview.tail3d2af.ts.net/script.js" data-website-id="04403a6c-5acf-41b8-9b38-d108069d4ccd" data-domains="willemvroom.nl,www.willemvroom.nl"></script></head>
 <body>
 <div id="top" class="bg-bg text-fg">
 <a class="skip" href="#inhoud">Naar inhoud</a>
 <header class="wv-head"><a href="/" class="home">willemvroom.nl</a><nav><span id="ts" role="group" aria-label="Tekstgrootte"><button type="button" data-d="-1" aria-label="Kleinere tekst" class="ts-s">A</button><span class="ts-sep" aria-hidden="true">|</span><button type="button" data-d="1" aria-label="Grotere tekst" class="ts-l">A</button></span><b>NL</b> | <a href="/en/">EN</a> <button id="thm" type="button" aria-label=""><svg class="moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button></nav></header>
 <main id="inhoud">
-<section class="mx-auto grid max-w-6xl gap-12 px-5 pt-16 pb-8 sm:px-8 sm:pt-24 lg:grid-cols-12 lg:gap-8 lg:pt-28">
-<div class="lg:col-span-8">
+<section class="mx-auto grid max-w-6xl px-5 pt-16 pb-4 sm:px-8 sm:pt-24 lg:pt-28">
+<div>
 <h1 class="rise max-w-xl font-display text-2xl leading-snug text-fg">Oefenen en leren met <span class="dot ai-glow">AI</span>.</h1>
-<p class="rise rise-4 mt-5 max-w-xl text-base text-muted">AI ontwikkelt zich snel. Ik probeer die ontwikkelingen in de praktijk uit en doe zo ervaring op. Dat levert kleine, concrete dingen op: hulpmiddelen, gidsen, spellen en kalenders. Rustig vormgegeven: zwart-wit met rode accenten, zonder ruis. Eerst om zelf te gebruiken. Daarna om te delen.</p>
+<p class="rise rise-4 mt-5 max-w-xl text-base text-muted">AI ontwikkelt zich snel. Ik probeer die ontwikkelingen in de praktijk uit en doe zo ervaring op. Dat levert kleine, concrete dingen op: hulpmiddelen, gidsen, spellen en kalenders. Rustig vormgegeven: zwart-wit met rode accenten. Eerst om zelf te gebruiken. Daarna om te delen.</p>
 </div>
-<dl class="rise rise-4 grid content-end gap-6 lg:col-span-4 lg:pb-2">
-<div class="border-t border-line pt-4"><dt class="text-sm text-subtle">Stijl</dt><dd class="mt-1 text-base">Minimalistisch, zwart-wit met rode accenten &amp; rustig.</dd></div>
-<div class="border-t border-line pt-4"><dt class="text-sm text-subtle">Werk</dt><dd class="mt-1 text-base">Handige apps, rekenhulpen, praktische gidsen, vintage spellen &amp; kalenders.</dd></div>
-<div class="border-t border-line pt-4"><dt class="text-sm text-subtle">Delen</dt><dd class="mt-1 text-base">Eerst zelf gebruiken, daarna publiceren.</dd></div>
-</dl>
 <a href="#werk" class="to-werk" aria-label="Naar Werk"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></a>
 </section>
 <section class="ag20 mx-auto max-w-6xl px-5 pt-6 pb-4 sm:px-8" aria-labelledby="ag20-t">
-<a href="/aangifte/" class="ag20-card press">
+<article class="ag20-card">
 <div>
 <p class="ag20-kicker">Nieuw</p>
 <h2 id="ag20-t" class="font-display font-medium tracking-tight">Aangifte 2.0</h2>
 <p class="text-base">Kies eerst wat voor jou geldt, vul alleen die vragen in en zie direct de uitkomst. Vergelijk 2026 met 2027, probeer wat-als, en reken sneller.</p>
-<span class="ag20-cta link-line">Open de rekenhulp <svg class="size-4 shrink-0" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="16" height="16"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></span>
+<div class="ag20-links">
+<a href="/aangifte/" class="ag20-cta link-line press">Open de rekenhulp <svg class="size-4 shrink-0" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="16" height="16"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a>
+<a href="/aangifte/oud/" class="ag20-cta2 link-line press">Bekijk versie 1.0</a>
+</div>
 </div>
 <div class="ag20-phone" aria-hidden="true">
 <picture class="ag20-light">
@@ -76,7 +74,7 @@ html.dark .ag20-phone{box-shadow:0 10px 28px rgba(0,0,0,.4)}
 <img src="/aangifte/promo/aangifte-20-dark.webp" width="520" height="1125" alt="" decoding="async">
 </picture>
 </div>
-</a>
+</article>
 </section>
 <section id="werk" class="mx-auto max-w-6xl px-5 pt-16 pb-8 sm:px-8 sm:pt-24">
 <div class="flex items-baseline justify-between gap-4 border-b border-line pb-4">
@@ -89,7 +87,7 @@ html.dark .ag20-phone{box-shadow:0 10px 28px rgba(0,0,0,.4)}
 <div class="sm:col-span-7"><h3 class="font-display text-3xl leading-tight font-medium tracking-tight">Aangifte</h3>
 <p class="mt-3 max-w-xl text-base text-muted">Versie 2.0 van de rekenhulp voor de aangifte inkomstenbelasting. Kies eerst wat voor jou geldt, vul alleen die vragen in en zie direct de uitkomst. Vergelijk 2026 met 2027, probeer wat-als, en reken sneller. Je gegevens blijven op dit apparaat.</p>
 <p class="mt-3 max-w-xl text-sm text-subtle">Werk in uitvoering. Geen vervanging van de aangifte bij de Belastingdienst.</p></div>
-<div class="sm:col-span-3 sm:text-right"><a href="/aangifte/" target="_blank" rel="noreferrer noopener" aria-label="Aangifte: Open de app" class="link-line press inline-flex min-h-11 items-center gap-2 text-sm font-medium">Open de app<svg class="size-4 shrink-0" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a></div>
+<div class="sm:col-span-3 sm:text-right"><div class="inline-flex flex-col items-start sm:items-end"><a href="/aangifte/" target="_blank" rel="noreferrer noopener" aria-label="Aangifte versie 2.0" class="link-line press inline-flex min-h-11 items-center gap-2 text-sm font-medium">Versie 2.0<svg class="size-4 shrink-0" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a><a href="/aangifte/oud/" target="_blank" rel="noreferrer noopener" aria-label="Aangifte versie 1.0" class="link-line press inline-flex min-h-11 items-center gap-2 text-sm font-medium">Versie 1.0<svg class="size-4 shrink-0" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a></div></div>
 </article><article class="grid gap-4 border-b border-line py-8 sm:grid-cols-12 sm:gap-6 sm:py-10">
 <div class="flex items-baseline justify-between sm:col-span-2 sm:block"><p class="werk-nr font-display text-2xl leading-none">02</p><p class="mt-2 text-sm text-subtle">2026</p></div>
 <div class="sm:col-span-7"><h3 class="font-display text-3xl leading-tight font-medium tracking-tight">Auto importeren</h3>
