@@ -5,7 +5,7 @@
 <meta property="og:type" content="website"><meta property="og:url" content="https://willemvroom.nl/autoimporteren/"><meta property="og:title" content="Auto importeren — wat kost je importauto echt?"><meta property="og:description" content="Plak de advertentielink uit een EU-land, vink aan wat voor jou geldt en zie direct het totaal in Nederland: rest-BPM, btw, RDW en transport."><meta property="og:image" content="https://willemvroom.nl/autoimporteren/og.jpg"><meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="/autoimporteren/favicon.svg"><link rel="apple-touch-icon" href="/autoimporteren/icon-180.png"><link rel="manifest" href="/autoimporteren/manifest.webmanifest">
-<link rel="stylesheet" href="/styles.css?v=20261115-nofonts"><link rel="stylesheet" href="/site.css?v=20261115-a11y"><link rel="stylesheet" href="/autoimporteren/style.css?v=20261202-footer-ruimte">
+<link rel="stylesheet" href="/styles.css?v=20261115-nofonts"><link rel="stylesheet" href="/site.css?v=20261115-a11y"><link rel="stylesheet" href="/autoimporteren/style.css?v=20261202-geen-hint">
 <link rel="modulepreload" href="/autoimporteren/js/engine.js">
 <link rel="preload" href="/autoimporteren/data/bpm.json" as="fetch" crossorigin><link rel="preload" href="/autoimporteren/data/2026.json" as="fetch" crossorigin><link rel="preload" href="/autoimporteren/data/landen.json" as="fetch" crossorigin>
 <script>try{if(localStorage.getItem("wv-theme")==="dark"||(!localStorage.getItem("wv-theme")&&matchMedia("(prefers-color-scheme: dark)").matches))document.documentElement.classList.add("dark")}catch(e){}</script><script src="/textsize.js?v=3" defer></script><script src="/site.js?v=20261020-n2" defer></script><script defer src="https://willem-preview.tail3d2af.ts.net/script.js" data-website-id="04403a6c-5acf-41b8-9b38-d108069d4ccd" data-domains="willemvroom.nl,www.willemvroom.nl"></script>
@@ -19,8 +19,8 @@
   <p class="lead">Plak de link van de advertentie uit een EU-land, vink aan wat voor jou geldt en zie direct het totaal als de auto in Nederland op kenteken staat.</p>
   <div class="plak kaart">
     <label for="link">Link van de advertentie</label>
-    <div class="plak-rij"><input id="link" name="link" type="url" inputmode="url" placeholder="https://www.autoscout24.nl/aanbod/…" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="go" aria-describedby="link-hulp link-status"><button type="button" class="primary" data-actie="ophalen">Ophalen</button></div>
-    <p id="link-hulp" class="hint">AutoScout24, Kleinanzeigen of mobile.de. Plakken is genoeg: de gegevens komen er vanzelf in. <button type="button" class="tekstknop" data-actie="klembord" hidden>Plak uit klembord</button></p>
+    <div class="plak-rij"><input id="link" name="link" type="url" inputmode="url" placeholder="https://www.autoscout24.nl/aanbod/…" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="go" aria-describedby="link-status"><button type="button" class="primary" data-actie="ophalen">Ophalen</button></div>
+    <button type="button" class="tekstknop" data-actie="klembord" hidden>Plak uit klembord</button>
     <div id="link-status" class="plak-status" role="status" aria-live="polite"></div>
   </div>
   <p class="local"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg> Zonder account. Je invoer blijft op dit apparaat.</p>

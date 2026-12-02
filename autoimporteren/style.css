@@ -203,6 +203,7 @@ html.dark .wrap footer a.home{color:#fff}
 .plak-rij input{flex:1;min-width:0}
 .plak-rij button{flex:0 0 auto;min-height:48px}
 .wrap button.tekstknop{display:inline;min-height:0;padding:0;border:0;border-radius:0;font-size:inherit;font-weight:600;color:var(--accent);text-decoration:underline;text-underline-offset:2px}
+.wrap .plak [data-actie=klembord]{display:block;margin-top:6px}
 .plak-status:empty{display:none}
 .plak-status{margin-top:12px;border-radius:12px;padding:12px 14px;background:var(--zacht);font-size:.9rem;animation:in .25s var(--rustig)}
 .plak-status[data-soort=ok]{background:var(--goed-bg)}
