@@ -1,0 +1,835 @@
+{
+ "status": "vastgesteld",
+ "omschrijving": "BPM-tarieven personenauto 2015 t/m 2026, overgenomen uit het officiële overzicht Bpm-tarieven (vanaf 1993) van de Belastingdienst. Elke tabel is automatisch vergeleken met de PDF (tests/bronnen.test.mjs).",
+ "bron": {
+  "titel": "Belastingdienst – Bpm-tarieven (vanaf 1993), PDF",
+  "url": "https://download.belastingdienst.nl/belastingdienst/docs/bpm_tarieven_bpm0651z16fd.pdf"
+ },
+ "wltpVanaf": "2020-07-01",
+ "vroegsteTabel": "2015-01-01",
+ "forfait": {
+  "bron": {
+   "titel": "Belastingdienst – Afschrijving bij gebruikte auto (forfaitaire tabel)",
+   "url": "https://www.belastingdienst.nl/wps/wcm/connect/nl/bpm/content/bpm-afschrijving-koerslijst-taxatierapport-forfaitaire-tabel"
+  },
+  "volledigNaMaanden": 214,
+  "tabel": [
+   {
+    "van": 0,
+    "tot": 1,
+    "basis": 0,
+    "perMaand": 12
+   },
+   {
+    "van": 1,
+    "tot": 3,
+    "basis": 12,
+    "perMaand": 4
+   },
+   {
+    "van": 3,
+    "tot": 5,
+    "basis": 20,
+    "perMaand": 3.5
+   },
+   {
+    "van": 5,
+    "tot": 9,
+    "basis": 27,
+    "perMaand": 1.5
+   },
+   {
+    "van": 9,
+    "tot": 18,
+    "basis": 33,
+    "perMaand": 1
+   },
+   {
+    "van": 18,
+    "tot": 30,
+    "basis": 42,
+    "perMaand": 0.75
+   },
+   {
+    "van": 30,
+    "tot": 42,
+    "basis": 51,
+    "perMaand": 0.5
+   },
+   {
+    "van": 42,
+    "tot": 54,
+    "basis": 57,
+    "perMaand": 0.42
+   },
+   {
+    "van": 54,
+    "tot": 66,
+    "basis": 62,
+    "perMaand": 0.42
+   },
+   {
+    "van": 66,
+    "tot": 78,
+    "basis": 67,
+    "perMaand": 0.42
+   },
+   {
+    "van": 78,
+    "tot": 90,
+    "basis": 72,
+    "perMaand": 0.25
+   },
+   {
+    "van": 90,
+    "tot": 102,
+    "basis": 75,
+    "perMaand": 0.25
+   },
+   {
+    "van": 102,
+    "tot": 114,
+    "basis": 78,
+    "perMaand": 0.25
+   },
+   {
+    "van": 114,
+    "tot": null,
+    "basis": 81,
+    "perMaand": 0.19
+   }
+  ]
+ },
+ "tabellen": [
+  {
+   "id": "2015-01",
+   "label": "2015",
+   "van": "2015-01-01",
+   "tot": "2015-12-31",
+   "wltp": false,
+   "evVrijgesteld": true,
+   "schijven": [
+    {
+     "from": 0,
+     "to": 82,
+     "base": 175,
+     "perGram": 6
+    },
+    {
+     "from": 82,
+     "to": 110,
+     "base": 667,
+     "perGram": 69
+    },
+    {
+     "from": 110,
+     "to": 160,
+     "base": 2599,
+     "perGram": 112
+    },
+    {
+     "from": 160,
+     "to": 180,
+     "base": 8199,
+     "perGram": 217
+    },
+    {
+     "from": 180,
+     "to": null,
+     "base": 12539,
+     "perGram": 434
+    }
+   ],
+   "phevSchijven": null,
+   "dieselDrempel": 70,
+   "dieselPerGram": 86
+  },
+  {
+   "id": "2016-01",
+   "label": "2016",
+   "van": "2016-01-01",
+   "tot": "2016-12-31",
+   "wltp": false,
+   "evVrijgesteld": true,
+   "schijven": [
+    {
+     "from": 0,
+     "to": 79,
+     "base": 175,
+     "perGram": 6
+    },
+    {
+     "from": 79,
+     "to": 106,
+     "base": 649,
+     "perGram": 69
+    },
+    {
+     "from": 106,
+     "to": 155,
+     "base": 2512,
+     "perGram": 124
+    },
+    {
+     "from": 155,
+     "to": 174,
+     "base": 8588,
+     "perGram": 239
+    },
+    {
+     "from": 174,
+     "to": null,
+     "base": 13129,
+     "perGram": 478
+    }
+   ],
+   "phevSchijven": null,
+   "dieselDrempel": 67,
+   "dieselPerGram": 86.43
+  },
+  {
+   "id": "2017-01",
+   "label": "2017",
+   "van": "2017-01-01",
+   "tot": "2017-12-31",
+   "wltp": false,
+   "evVrijgesteld": true,
+   "schijven": [
+    {
+     "from": 0,
+     "to": 76,
+     "base": 353,
+     "perGram": 2
+    },
+    {
+     "from": 76,
+     "to": 102,
+     "base": 505,
+     "perGram": 66
+    },
+    {
+     "from": 102,
+     "to": 150,
+     "base": 2221,
+     "perGram": 145
+    },
+    {
+     "from": 150,
+     "to": 168,
+     "base": 9181,
+     "perGram": 238
+    },
+    {
+     "from": 168,
+     "to": null,
+     "base": 13465,
+     "perGram": 475
+    }
+   ],
+   "phevSchijven": [
+    {
+     "from": 0,
+     "to": 30,
+     "base": 0,
+     "perGram": 20
+    },
+    {
+     "from": 30,
+     "to": 50,
+     "base": 600,
+     "perGram": 90
+    },
+    {
+     "from": 50,
+     "to": null,
+     "base": 2400,
+     "perGram": 300
+    }
+   ],
+   "dieselDrempel": 65,
+   "dieselPerGram": 86.69
+  },
+  {
+   "id": "2018-01",
+   "label": "2018",
+   "van": "2018-01-01",
+   "tot": "2018-12-31",
+   "wltp": false,
+   "evVrijgesteld": true,
+   "schijven": [
+    {
+     "from": 0,
+     "to": 73,
+     "base": 356,
+     "perGram": 2
+    },
+    {
+     "from": 73,
+     "to": 98,
+     "base": 502,
+     "perGram": 63
+    },
+    {
+     "from": 98,
+     "to": 144,
+     "base": 2077,
+     "perGram": 139
+    },
+    {
+     "from": 144,
+     "to": 162,
+     "base": 8471,
+     "perGram": 229
+    },
+    {
+     "from": 162,
+     "to": null,
+     "base": 12593,
+     "perGram": 458
+    }
+   ],
+   "phevSchijven": [
+    {
+     "from": 0,
+     "to": 30,
+     "base": 0,
+     "perGram": 19
+    },
+    {
+     "from": 30,
+     "to": 50,
+     "base": 570,
+     "perGram": 87
+    },
+    {
+     "from": 50,
+     "to": null,
+     "base": 2310,
+     "perGram": 289
+    }
+   ],
+   "dieselDrempel": 63,
+   "dieselPerGram": 87.38
+  },
+  {
+   "id": "2019-01",
+   "label": "2019",
+   "van": "2019-01-01",
+   "tot": "2019-12-31",
+   "wltp": false,
+   "evVrijgesteld": true,
+   "schijven": [
+    {
+     "from": 0,
+     "to": 71,
+     "base": 360,
+     "perGram": 2
+    },
+    {
+     "from": 71,
+     "to": 95,
+     "base": 502,
+     "perGram": 60
+    },
+    {
+     "from": 95,
+     "to": 139,
+     "base": 1942,
+     "perGram": 131
+    },
+    {
+     "from": 139,
+     "to": 156,
+     "base": 7706,
+     "perGram": 215
+    },
+    {
+     "from": 156,
+     "to": null,
+     "base": 11361,
+     "perGram": 429
+    }
+   ],
+   "phevSchijven": [
+    {
+     "from": 0,
+     "to": 30,
+     "base": 0,
+     "perGram": 27
+    },
+    {
+     "from": 30,
+     "to": 50,
+     "base": 810,
+     "perGram": 113
+    },
+    {
+     "from": 50,
+     "to": null,
+     "base": 3070,
+     "perGram": 271
+    }
+   ],
+   "dieselDrempel": 61,
+   "dieselPerGram": 88.43
+  },
+  {
+   "id": "2020-01",
+   "label": "jan–jun 2020",
+   "van": "2020-01-01",
+   "tot": "2020-06-30",
+   "wltp": false,
+   "evVrijgesteld": true,
+   "schijven": [
+    {
+     "from": 0,
+     "to": 68,
+     "base": 366,
+     "perGram": 2
+    },
+    {
+     "from": 68,
+     "to": 91,
+     "base": 502,
+     "perGram": 59
+    },
+    {
+     "from": 91,
+     "to": 133,
+     "base": 1859,
+     "perGram": 129
+    },
+    {
+     "from": 133,
+     "to": 150,
+     "base": 7277,
+     "perGram": 212
+    },
+    {
+     "from": 150,
+     "to": null,
+     "base": 10881,
+     "perGram": 424
+    }
+   ],
+   "phevSchijven": [
+    {
+     "from": 0,
+     "to": 30,
+     "base": 0,
+     "perGram": 27
+    },
+    {
+     "from": 30,
+     "to": 50,
+     "base": 810,
+     "perGram": 111
+    },
+    {
+     "from": 50,
+     "to": null,
+     "base": 3030,
+     "perGram": 267
+    }
+   ],
+   "dieselDrempel": 59,
+   "dieselPerGram": 89.85
+  },
+  {
+   "id": "2020-07",
+   "label": "jul–dec 2020",
+   "van": "2020-07-01",
+   "tot": "2020-12-31",
+   "wltp": true,
+   "evVrijgesteld": true,
+   "schijven": [
+    {
+     "from": 0,
+     "to": 90,
+     "base": 366,
+     "perGram": 1
+    },
+    {
+     "from": 90,
+     "to": 116,
+     "base": 456,
+     "perGram": 57
+    },
+    {
+     "from": 116,
+     "to": 162,
+     "base": 1938,
+     "perGram": 124
+    },
+    {
+     "from": 162,
+     "to": 180,
+     "base": 7642,
+     "perGram": 204
+    },
+    {
+     "from": 180,
+     "to": null,
+     "base": 11314,
+     "perGram": 408
+    }
+   ],
+   "phevSchijven": [
+    {
+     "from": 0,
+     "to": 34,
+     "base": 0,
+     "perGram": 24
+    },
+    {
+     "from": 34,
+     "to": 60,
+     "base": 816,
+     "perGram": 83
+    },
+    {
+     "from": 60,
+     "to": null,
+     "base": 2974,
+     "perGram": 199
+    }
+   ],
+   "dieselDrempel": 80,
+   "dieselPerGram": 78.82
+  },
+  {
+   "id": "2021-01",
+   "label": "2021",
+   "van": "2021-01-01",
+   "tot": "2021-12-31",
+   "wltp": true,
+   "evVrijgesteld": true,
+   "schijven": [
+    {
+     "from": 0,
+     "to": 86,
+     "base": 372,
+     "perGram": 1
+    },
+    {
+     "from": 86,
+     "to": 111,
+     "base": 458,
+     "perGram": 60
+    },
+    {
+     "from": 111,
+     "to": 155,
+     "base": 1958,
+     "perGram": 132
+    },
+    {
+     "from": 155,
+     "to": 172,
+     "base": 7766,
+     "perGram": 216
+    },
+    {
+     "from": 172,
+     "to": null,
+     "base": 11438,
+     "perGram": 432
+    }
+   ],
+   "phevSchijven": [
+    {
+     "from": 0,
+     "to": 34,
+     "base": 0,
+     "perGram": 24
+    },
+    {
+     "from": 34,
+     "to": 60,
+     "base": 816,
+     "perGram": 84
+    },
+    {
+     "from": 60,
+     "to": null,
+     "base": 3000,
+     "perGram": 202
+    }
+   ],
+   "dieselDrempel": 77,
+   "dieselPerGram": 83.59
+  },
+  {
+   "id": "2022-01",
+   "label": "2022",
+   "van": "2022-01-01",
+   "tot": "2022-12-31",
+   "wltp": true,
+   "evVrijgesteld": true,
+   "schijven": [
+    {
+     "from": 0,
+     "to": 84,
+     "base": 376,
+     "perGram": 1
+    },
+    {
+     "from": 84,
+     "to": 109,
+     "base": 460,
+     "perGram": 62
+    },
+    {
+     "from": 109,
+     "to": 152,
+     "base": 2010,
+     "perGram": 137
+    },
+    {
+     "from": 152,
+     "to": 168,
+     "base": 7901,
+     "perGram": 224
+    },
+    {
+     "from": 168,
+     "to": null,
+     "base": 11485,
+     "perGram": 448
+    }
+   ],
+   "phevSchijven": [
+    {
+     "from": 0,
+     "to": 34,
+     "base": 0,
+     "perGram": 24
+    },
+    {
+     "from": 34,
+     "to": 60,
+     "base": 816,
+     "perGram": 85
+    },
+    {
+     "from": 60,
+     "to": null,
+     "base": 3026,
+     "perGram": 204
+    }
+   ],
+   "dieselDrempel": 75,
+   "dieselPerGram": 86.67
+  },
+  {
+   "id": "2023-01",
+   "label": "2023",
+   "van": "2023-01-01",
+   "tot": "2023-12-31",
+   "wltp": true,
+   "evVrijgesteld": true,
+   "schijven": [
+    {
+     "from": 0,
+     "to": 82,
+     "base": 400,
+     "perGram": 2
+    },
+    {
+     "from": 82,
+     "to": 106,
+     "base": 564,
+     "perGram": 68
+    },
+    {
+     "from": 106,
+     "to": 148,
+     "base": 2196,
+     "perGram": 149
+    },
+    {
+     "from": 148,
+     "to": 165,
+     "base": 8454,
+     "perGram": 244
+    },
+    {
+     "from": 165,
+     "to": null,
+     "base": 12602,
+     "perGram": 488
+    }
+   ],
+   "phevSchijven": [
+    {
+     "from": 0,
+     "to": 34,
+     "base": 0,
+     "perGram": 26
+    },
+    {
+     "from": 34,
+     "to": 60,
+     "base": 884,
+     "perGram": 91
+    },
+    {
+     "from": 60,
+     "to": null,
+     "base": 3250,
+     "perGram": 217
+    }
+   ],
+   "dieselDrempel": 73,
+   "dieselPerGram": 94.3
+  },
+  {
+   "id": "2024-01",
+   "label": "2024",
+   "van": "2024-01-01",
+   "tot": "2024-12-31",
+   "wltp": true,
+   "evVrijgesteld": true,
+   "schijven": [
+    {
+     "from": 0,
+     "to": 80,
+     "base": 440,
+     "perGram": 2
+    },
+    {
+     "from": 80,
+     "to": 104,
+     "base": 600,
+     "perGram": 76
+    },
+    {
+     "from": 104,
+     "to": 145,
+     "base": 2424,
+     "perGram": 167
+    },
+    {
+     "from": 145,
+     "to": 161,
+     "base": 9271,
+     "perGram": 274
+    },
+    {
+     "from": 161,
+     "to": null,
+     "base": 13655,
+     "perGram": 549
+    }
+   ],
+   "phevSchijven": [
+    {
+     "from": 0,
+     "to": 34,
+     "base": 0,
+     "perGram": 28
+    },
+    {
+     "from": 34,
+     "to": 60,
+     "base": 952,
+     "perGram": 100
+    },
+    {
+     "from": 60,
+     "to": null,
+     "base": 3552,
+     "perGram": 239
+    }
+   ],
+   "dieselDrempel": 71,
+   "dieselPerGram": 106.07
+  },
+  {
+   "id": "2025-01",
+   "label": "2025",
+   "van": "2025-01-01",
+   "tot": "2025-12-31",
+   "wltp": true,
+   "evVrijgesteld": false,
+   "schijven": [
+    {
+     "from": 0,
+     "to": 79,
+     "base": 667,
+     "perGram": 2
+    },
+    {
+     "from": 79,
+     "to": 101,
+     "base": 825,
+     "perGram": 79
+    },
+    {
+     "from": 101,
+     "to": 141,
+     "base": 2563,
+     "perGram": 173
+    },
+    {
+     "from": 141,
+     "to": 157,
+     "base": 9483,
+     "perGram": 284
+    },
+    {
+     "from": 157,
+     "to": null,
+     "base": 14027,
+     "perGram": 568
+    }
+   ],
+   "phevSchijven": null,
+   "dieselDrempel": 70,
+   "dieselPerGram": 109.87
+  },
+  {
+   "id": "2026-01",
+   "label": "2026",
+   "van": "2026-01-01",
+   "tot": "2026-12-31",
+   "wltp": true,
+   "evVrijgesteld": false,
+   "schijven": [
+    {
+     "from": 0,
+     "to": 77,
+     "base": 687,
+     "perGram": 2
+    },
+    {
+     "from": 77,
+     "to": 100,
+     "base": 841,
+     "perGram": 82
+    },
+    {
+     "from": 100,
+     "to": 139,
+     "base": 2727,
+     "perGram": 181
+    },
+    {
+     "from": 139,
+     "to": 155,
+     "base": 9786,
+     "perGram": 297
+    },
+    {
+     "from": 155,
+     "to": null,
+     "base": 14538,
+     "perGram": 594
+    }
+   ],
+   "phevSchijven": null,
+   "dieselDrempel": 69,
+   "dieselPerGram": 114.83
+  }
+ ]
+}
