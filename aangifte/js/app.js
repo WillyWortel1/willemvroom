@@ -2,12 +2,10 @@
 import * as E from './engine.js';
 import { STAPPEN, LIJSTEN, TARIEVEN_2027, veldenVan, sleutelsVan, migratieZonderHeelJaar } from './velden.js';
 import { inventarisHtml, svg } from './weergave.js';
+import { OPSLAG, OUD, OUD_2027, wisOpslag } from './opslag.js?v=20261203-wissen';
 
 const JAREN = [2025, 2026, 2027];
 const STANDAARD_JAAR = 2026;
-const OPSLAG = 'wv-aangifte-v1';
-const OUD = 'aangifte-tool-v16';
-const OUD_2027 = 'aangifte-2027-instellingen-v5';
 const rustig = matchMedia('(prefers-reduced-motion: reduce)');
 const $ = (s, el = document) => el.querySelector(s);
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -406,7 +404,7 @@ function opKlik(e) {
   }
   if (a === 'pas-toe') { const o = JSON.parse(b.dataset.o); zet({ shareWoning: o.woning, shareBox2: o.box2, shareBox3: o.box3, sharePga: o.pga }); renderStap('partner', true); herreken(); return; }
   if (a === 't27-reset') { S.tarieven2027 = null; bewaar(); renderInfo(); herreken(); return; }
-  if (a === 'wissen') { if (!confirm('Alle ingevulde gegevens op dit apparaat wissen?')) return; S = leeg(); scenario = []; try { localStorage.removeItem(OPSLAG); } catch {} alles(); return; }
+  if (a === 'wissen') { $('#wis-bevestiging').showModal(); return; }
   if (a === 'rekencheck') {
     b.disabled = true;
     import('../tests/cases.mjs').then(({ controleer }) => { const r = controleer(); const ok = r.filter((x) => x.ok).length; $('#rekencheck-uit').innerHTML = `<p><strong>${ok}/${r.length} rekencontroles kloppen.</strong></p><ul class="note">${r.map((x) => `<li>${x.ok ? '✓' : '✗'} ${esc(x.id)}. ${esc(x.label)}</li>`).join('')}</ul>`; b.disabled = false; });
@@ -440,6 +438,35 @@ function opVerlaat(e) {
   if (t.matches('input[inputmode=decimal]') && !t.dataset.wa && !t.dataset.t27) { const n = leesBedrag(t.value); t.value = n === null ? '' : toonBedrag(n); }
 }
 
+// ---------- wissen ----------
+function wisGegevens() {
+  clearTimeout(bewaarTimer);
+  S = leeg();
+  scenario = [];
+  wisOpslag();
+  alles();
+  const meld = $('#melding');
+  meld.hidden = false;
+  meld.textContent = 'Alles gewist';
+  meld.tabIndex = -1;
+  const naarBoven = () => {
+    meld.focus({ preventScroll: true });
+    window.scrollTo({ top: 0, behavior: rustig.matches ? 'auto' : 'smooth' });
+  };
+  naarBoven();
+  // De browser zet na sluiten van de dialog de focus terug op ‘Alles wissen’ (onderaan);
+  // daarna nog eens naar de melding en naar boven, anders blijft de pagina onderaan hangen.
+  requestAnimationFrame(() => requestAnimationFrame(naarBoven));
+}
+function koppelWisDialog() {
+  const d = $('#wis-bevestiging');
+  d.addEventListener('close', () => {
+    const v = d.returnValue;
+    d.returnValue = '';
+    if (v === 'wis') wisGegevens();
+  });
+}
+
 // ---------- start ----------
 async function start() {
   const jaren = [2025, 2026, 2027, 2028];
@@ -451,6 +478,7 @@ async function start() {
   alles();
   if (S.gemigreerd) { $('#melding').hidden = false; $('#melding').textContent = 'Je eerder ingevulde gegevens zijn overgenomen uit de vorige versie van de app.'; delete S.gemigreerd; bewaar(); }
   const app = $('#app');
+  koppelWisDialog();
   app.addEventListener('input', opInvoer);
   app.addEventListener('change', opInvoer);
   app.addEventListener('click', opKlik);
