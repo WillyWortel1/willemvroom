@@ -99,7 +99,7 @@
     });
   }
   function foot() {
-    var a = document.querySelector('a[href="https://www.willemvroom.nl"]');
+    var a = document.querySelector('a[href="https://willemvroom.nl/"]');
     if (!a || document.querySelector(".wv-copy")) return;
     var p = document.createElement("p"); p.className = "wv-copy"; p.textContent = "© 2026";
     (a.parentElement || a).insertAdjacentElement("afterend", p);

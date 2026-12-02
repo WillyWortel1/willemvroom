@@ -7,7 +7,7 @@ summary.text-sm:not(.list-none)::before{content:"";display:inline-block;width:0;
 details[open]>summary.text-sm:not(.list-none)::before{rotate:90deg}
 @media (prefers-reduced-motion:reduce){svg.lucide-chevron-down,svg.lucide-chevrons-up-down,svg.lucide-arrow-down-right,svg.lucide-arrow-up-right,summary.text-sm::before{animation:none!important}}
 svg.lucide-chevron-down{width:26px!important;height:26px!important;stroke-width:2.4}
-a[href="https://www.willemvroom.nl"]{color:#d62828!important;font-weight:600}
+a[href="https://willemvroom.nl/"]{color:#d62828!important;font-weight:600}
 /* n.v.t.-schakelaar */
 .wv-nvt-btn{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 4px;margin-left:auto;cursor:pointer;flex-shrink:0;-webkit-tap-highlight-color:transparent;font-size:12px;color:var(--color-fg-muted,#71717a);user-select:none}
 .wv-nvt-track{position:relative;box-sizing:border-box;width:48px;height:28px;border-radius:999px;border:2px solid transparent;background:#e4e4e7;box-shadow:0 0 0 1px rgba(10,10,10,.08),0 1px 2px -1px rgba(10,10,10,.04),0 2px 6px rgba(10,10,10,.03);transition:background .2s}
