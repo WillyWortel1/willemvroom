@@ -1,16 +1,180 @@
-<!doctype html>
-<html lang="nl"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="robots" content="noindex">
-<title>Auto importeren – Willem Vroom</title>
-<link rel="icon" href="https://brush-quiet-coral-opal.grok.me/favicon.svg" type="image/svg+xml">
+<!doctype html><html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Auto importeren: wat kost je importauto echt? — rekenhulp | willemvroom.nl</title>
+<meta name="description" content="Bereken wat een auto uit een EU-land kost als hij in Nederland op kenteken staat: rest-BPM, btw, RDW, transport en kentekenplaten. Plak de link van AutoScout24, Kleinanzeigen of mobile.de. Voor particulieren én ondernemers met een btw-nummer. Gratis, zonder account.">
 <link rel="canonical" href="https://willemvroom.nl/autoimporteren/">
-<style>html,body{margin:0;height:100%;overflow:hidden;background:#fff}
-body{display:flex;flex-direction:column;height:100dvh;padding:env(safe-area-inset-top) env(safe-area-inset-right) 0 env(safe-area-inset-left);box-sizing:border-box}
-iframe{border:0;display:block;width:100%;flex:1 1 auto;min-height:0}
-.bar{flex:0 0 auto;height:28px;padding-bottom:env(safe-area-inset-bottom);display:flex;align-items:center;justify-content:center;border-top:1px solid #e5e5e5;background:#fafafa}
-.bar a{font:12px/1 system-ui,sans-serif;color:#666;text-decoration:none}.bar a:hover{text-decoration:underline}</style>
-<script defer src="https://willem-preview.tail3d2af.ts.net/script.js" data-website-id="04403a6c-5acf-41b8-9b38-d108069d4ccd" data-domains="willemvroom.nl,www.willemvroom.nl"></script></head><body>
-<iframe src="https://brush-quiet-coral-opal.grok.me/" title="Auto importeren" allow="clipboard-read; clipboard-write"></iframe>
-<div class="bar"><a href="https://brush-quiet-coral-opal.grok.me/" target="_blank" rel="noopener">Open de app los</a></div>
+<meta property="og:type" content="website"><meta property="og:url" content="https://willemvroom.nl/autoimporteren/"><meta property="og:title" content="Auto importeren — wat kost je importauto echt?"><meta property="og:description" content="Plak de advertentielink uit een EU-land, vink aan wat voor jou geldt en zie direct het totaal in Nederland: rest-BPM, btw, RDW en transport."><meta property="og:image" content="https://willemvroom.nl/autoimporteren/og.jpg"><meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/autoimporteren/favicon.svg"><link rel="apple-touch-icon" href="/autoimporteren/icon-180.png"><link rel="manifest" href="/autoimporteren/manifest.webmanifest">
+<link rel="stylesheet" href="/styles.css?v=20261115-nofonts"><link rel="stylesheet" href="/site.css?v=20261115-a11y"><link rel="stylesheet" href="/autoimporteren/style.css?v=20261202-geen-hint">
+<link rel="modulepreload" href="/autoimporteren/js/engine.js">
+<link rel="preload" href="/autoimporteren/data/bpm.json" as="fetch" crossorigin><link rel="preload" href="/autoimporteren/data/2026.json" as="fetch" crossorigin><link rel="preload" href="/autoimporteren/data/landen.json" as="fetch" crossorigin>
+<script>try{if(localStorage.getItem("wv-theme")==="dark"||(!localStorage.getItem("wv-theme")&&matchMedia("(prefers-color-scheme: dark)").matches))document.documentElement.classList.add("dark")}catch(e){}</script><script src="/textsize.js?v=3" defer></script><script src="/site.js?v=20261020-n2" defer></script><script defer src="https://willem-preview.tail3d2af.ts.net/script.js" data-website-id="04403a6c-5acf-41b8-9b38-d108069d4ccd" data-domains="willemvroom.nl,www.willemvroom.nl"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Auto importeren — rekenhulp","url":"https://willemvroom.nl/autoimporteren/","applicationCategory":"FinanceApplication","operatingSystem":"Web","inLanguage":"nl","offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"description":"Indicatieve berekening van de kosten van een importauto uit de EU: rest-BPM, btw, RDW, transport en kentekenplaten."}</script>
+</head><body>
+<div id="top" class="bg-bg text-fg"><a class="skip" href="#inhoud">Naar inhoud</a><header class="wv-head"><a href="/" class="home">willemvroom.nl</a><nav><span id="ts" role="group" aria-label="Tekstgrootte"><button type="button" data-d="-1" aria-label="Kleinere tekst" class="ts-s">A</button><span class="ts-sep" aria-hidden="true">|</span><button type="button" data-d="1" aria-label="Grotere tekst" class="ts-l">A</button></span><b data-current-language>NL</b><button id="thm" type="button" aria-label="Thema wisselen"><svg class="moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 0 1 11.21 3 7 7 0 1 0 21 12.79z"/></svg><svg class="sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l2 2m10 10 2 2M5 19l2-2M17 7l2-2"/></svg></button></nav></header></div>
+<main class="wrap" id="inhoud"><form id="app" novalidate>
+<section class="intro" aria-labelledby="titel">
+  <p class="eyebrow">Auto importeren · rekenhulp</p>
+  <h1 id="titel">Wat kost je importauto echt?</h1>
+  <p class="lead">Plak de link van de advertentie uit een EU-land, vink aan wat voor jou geldt en zie direct het totaal als de auto in Nederland op kenteken staat.</p>
+  <div class="plak kaart">
+    <label for="link">Link van de advertentie</label>
+    <div class="plak-rij"><input id="link" name="link" type="url" inputmode="url" placeholder="https://www.autoscout24.nl/aanbod/…" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="go" aria-describedby="link-status"><button type="button" class="primary" data-actie="ophalen">Ophalen</button></div>
+    <button type="button" class="tekstknop" data-actie="klembord" hidden>Plak uit klembord</button>
+    <div id="link-status" class="plak-status" role="status" aria-live="polite"></div>
+  </div>
+  <p class="local"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg> Zonder account. Je invoer blijft op dit apparaat.</p>
+</section>
+
+<section id="inventaris" class="blok" aria-labelledby="inv-t">
+  <div class="blok-kop"><div><p class="eyebrow">Stap 1</p><h2 id="inv-t">Wat geldt voor jou?</h2></div><span id="inventaris-telling" class="teller" aria-live="polite">Basis: transport naar huis</span></div>
+  <fieldset class="koper"><legend>Je koopt als</legend><div class="segs"><label class="seg"><input type="radio" name="buyer" value="private" checked><span>Particulier</span></label><label class="seg"><input type="radio" name="buyer" value="business"><span>Ondernemer met btw-nummer</span></label></div></fieldset>
+  <div class="veld breed landkeuze"><label for="f-country">Land van aankoop</label><select autocomplete="off" id="f-country" name="country" required><option value="">Kies het EU-land</option></select><small>Waar de auto nu staat. Een geplakte advertentielink vult dit zelf in.</small></div><p class="note">Tik aan wat bij je past. De rest laat de rekenhulp weg; je kunt het later altijd nog aanzetten.</p>
+  <fieldset class="inv-veld"><legend class="sr-only">Situaties die voor jou gelden</legend><div id="inventaris-lijst" class="inv-lijst"><label class="inv"><input type="checkbox" name="inv" value="zelfrijden"><span class="inv-ico"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 17h14l-1.5-5.5A2 2 0 0 0 15.6 10H8.4a2 2 0 0 0-1.9 1.5z"/><circle cx="7.5" cy="17.5" r="1.5"/><circle cx="16.5" cy="17.5" r="1.5"/></svg></span><span class="inv-tekst"><strong>Ik rijd hem zelf naar huis</strong><small>Met een tijdelijk exportkenteken in plaats van transport</small></span><span class="inv-vink" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg></span></label><label class="inv"><input type="checkbox" name="inv" value="eendags"><span class="inv-ico"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="8" rx="1.5"/><path d="M7 12h10"/></svg></span><span class="inv-tekst"><strong>Rijdend naar de RDW-keuring</strong><small>Met een gratis eendagskenteken, witte platen en verzekering</small></span><span class="inv-vink" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg></span></label><label class="inv"><input type="checkbox" name="inv" value="bpmmethode"><span class="inv-ico"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19h16"/><path d="M7 16V9"/><path d="M12 16V5"/><path d="M17 16v-4"/></svg></span><span class="inv-tekst"><strong>BPM via koerslijst of taxatie</strong><small>In plaats van de forfaitaire tabel</small></span><span class="inv-vink" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg></span></label><label class="inv"><input type="checkbox" name="inv" value="historisch"><span class="inv-ico"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><span class="inv-tekst"><strong>Oudere auto of bekende bruto-BPM</strong><small>Eerste toelating vóór 2015, of je kent de bruto-BPM al</small></span><span class="inv-vink" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg></span></label><label class="inv"><input type="checkbox" name="inv" value="extras"><span class="inv-ico"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg></span><span class="inv-tekst"><strong>Extra’s</strong><small>APK, controlekeuring, BPM-adviseur of fietsendragerplaat</small></span><span class="inv-vink" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg></span></label><label class="inv"><input type="checkbox" name="inv" value="vergelijk"><span class="inv-ico"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 7h12l-3-3"/><path d="M16 17H4l3 3"/></svg></span><span class="inv-tekst"><strong>Vergelijken met een Nederlandse occasion</strong><small>Zie wat importeren scheelt</small></span><span class="inv-vink" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg></span></label></div></fieldset>
+  <button type="button" class="primary verder" data-actie="naar-stappen">Verder naar je auto <span aria-hidden="true">↓</span></button>
+</section>
+
+<section id="stappen" class="blok" aria-labelledby="stappen-t">
+  <div class="blok-kop"><div><p class="eyebrow">Stap 2</p><h2 id="stappen-t">Je auto en je route</h2></div></div>
+  <nav id="stappen-nav" class="chips-nav" aria-label="Naar onderdeel"></nav>
+  <div class="stappen-lijst">
+
+  <section class="stap kaart" id="s-auto" data-titel="Auto" aria-labelledby="s-auto-t">
+    <div class="stap-kop"><span class="nr">01</span><h3 id="s-auto-t">De auto</h3></div>
+    <div class="velden">
+      <div class="veld"><label for="f-make">Merk</label><input id="f-make" name="make" type="text" autocomplete="off" placeholder="Volkswagen"></div>
+      <div class="veld"><label for="f-model">Model</label><input id="f-model" name="model" type="text" autocomplete="off" placeholder="Golf"></div>
+      <div class="veld"><label for="f-firstReg">Datum eerste toelating</label><input id="f-firstReg" name="firstReg" type="date" autocomplete="off" min="1950-01-01" max="2030-12-31"><small>Staat op het kentekenbewijs (veld B). Leeg = nieuwe auto.</small></div>
+      <div class="veld"><label for="f-odometer">Kilometerstand</label><div class="bedrag eenheid"><input id="f-odometer" name="odometer" data-soort="getal" type="text" inputmode="numeric" autocomplete="off" placeholder="70.000"><span>km</span></div></div>
+      <div class="veld"><label for="f-fuel">Brandstof</label><select autocomplete="off" id="f-fuel" name="fuel"><option value="benzine">Benzine</option><option value="diesel">Diesel</option><option value="hybrid">Hybride (geen stekker)</option><option value="phev">Plug-in hybride</option><option value="electric">Elektrisch</option><option value="lpg">LPG</option><option value="hydrogen">Waterstof</option></select></div>
+      <div class="veld" id="veld-co2"><label for="f-co2">CO₂-uitstoot</label><div class="bedrag eenheid"><input id="f-co2" name="co2" data-soort="getal" type="text" inputmode="numeric" autocomplete="off" placeholder="120" aria-describedby="co2-hulp"><span>g/km</span></div><small id="co2-hulp">Van het CvO (COC) of kentekenbewijs (V.7). Eerste toelating vóór 1 juli 2020: de NEDC-waarde.</small></div>
+      <div class="veld breed"><label for="f-importDate">Datum RDW-keuring (invoer)</label><input id="f-importDate" name="importDate" type="date" autocomplete="off" min="2024-01-01" max="2030-12-31"><small>Bepaalt de afschrijving van de BPM en welk tariefjaar geldt.</small></div>
+    </div>
+  </section>
+
+  <section class="stap kaart" id="s-aankoop" data-titel="Aankoop" aria-labelledby="s-aankoop-t">
+    <div class="stap-kop"><span class="nr">02</span><h3 id="s-aankoop-t">De aankoop</h3></div>
+    <div class="velden">
+      
+      <fieldset class="veld breed keuze"><legend>Verkoper</legend><div class="segs"><label class="seg"><input type="radio" name="seller" value="private" checked><span>Particulier</span></label><label class="seg"><input type="radio" name="seller" value="dealer-vat"><span>Dealer met btw</span></label><label class="seg"><input type="radio" name="seller" value="dealer-margin"><span>Dealer, margeregeling</span></label></div><small>Margeregeling: op de factuur staat geen btw (Differenzbesteuerung, régime de la marge).</small></fieldset>
+      <div class="veld"><label for="f-price">Koopprijs</label><div class="bedrag"><span>€</span><input id="f-price" name="price" data-soort="getal" type="text" inputmode="decimal" autocomplete="off" placeholder="14.750"></div></div>
+      <fieldset class="veld keuze" id="veld-prijsbtw" hidden><legend>Prijs in de advertentie</legend><div class="segs"><label class="seg"><input type="radio" name="dePriceVat" value="incl" checked><span>Incl. btw</span></label><label class="seg"><input type="radio" name="dePriceVat" value="excl"><span>Excl. btw</span></label></div></fieldset>
+      <div class="veld" id="veld-aftrek" hidden><label for="f-vatDeductPct">Aftrekbaar deel btw <output class="uitvoer" for="f-vatDeductPct" data-uit="vatDeductPct">100%</output></label><input id="f-vatDeductPct" name="vatDeductPct" data-soort="getal" type="range" min="0" max="100" step="5" value="100"><small>Het deel dat je gebruikt voor belaste omzet. Gebruik je de auto ook privé, kies dan een lager percentage.</small></div>
+      <div id="btw-uitleg" class="breed kaart-in" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <section class="stap kaart" id="s-route" data-titel="Naar NL" aria-labelledby="s-route-t">
+    <div class="stap-kop"><span class="nr">03</span><h3 id="s-route-t">Naar Nederland</h3></div>
+    <div class="velden">
+      <fieldset class="veld breed keuze" data-inv="!zelfrijden"><legend>Transport</legend><div class="segs"><label class="seg"><input type="radio" name="transportMode" value="open" checked><span>Open autotransporter</span></label><label class="seg"><input type="radio" name="transportMode" value="enclosed"><span>Gesloten transport</span></label></div></fieldset>
+      <div class="veld"><label for="f-fromCity">Ophalen in</label><select autocomplete="off" id="f-fromCity" name="fromCity"></select></div>
+      <div class="veld"><label for="f-toCity">Naar</label><select autocomplete="off" id="f-toCity" name="toCity"></select></div>
+      <div class="veld"><label for="f-customKm">Eigen afstand <span class="licht">(optioneel)</span></label><div class="bedrag eenheid"><input id="f-customKm" name="customKm" data-soort="getal" type="text" inputmode="numeric" autocomplete="off" placeholder="schatting"><span>km</span></div><small id="km-hulp">Zonder afstand schatten we de wegroute.</small></div>
+      <div class="veld" data-inv="!zelfrijden"><label for="f-customTransportCost">Offerte transport <span class="licht">(optioneel)</span></label><div class="bedrag"><span>€</span><input id="f-customTransportCost" name="customTransportCost" data-soort="getal" type="text" inputmode="decimal" autocomplete="off" placeholder="schatting"></div><small>Heb je een offerte? Die vervangt de schatting.</small></div>
+      <label class="schakel veld breed" data-inv="!zelfrijden"><span class="schakel-tekst">Btw over transport (21%)</span><input type="checkbox" name="includeTransportVat" checked><span class="schakel-baan" aria-hidden="true"></span></label>
+      <fieldset class="veld breed keuze" data-inv="zelfrijden" data-land="DE" hidden><legend>Duits exportkenteken</legend><div class="segs"><label class="seg"><input type="radio" name="exportPlateDays" value="30" checked><span>Ausfuhrkennzeichen</span></label><label class="seg"><input type="radio" name="exportPlateDays" value="5"><span>Kurzzeitkennzeichen (5 dagen)</span></label></div><small>Kurzzeitkennzeichen geldt alleen voor ritten binnen Duitsland.</small></fieldset>
+      <label class="schakel veld breed" data-inv="zelfrijden" hidden><span class="schakel-tekst">Exportkenteken nog kopen</span><input type="checkbox" name="includeExportPlates" checked><span class="schakel-baan" aria-hidden="true"></span></label>
+      <div class="veld" data-inv="zelfrijden" data-land="!DE" hidden><label for="f-exportPlateCost">Exportkenteken en verzekering</label><div class="bedrag"><span>€</span><input id="f-exportPlateCost" name="exportPlateCost" data-soort="getal" type="text" inputmode="decimal" autocomplete="off" placeholder="0"></div><small>Verschilt per land. De RDW geeft geen kenteken voor de rit naar Nederland.</small></div>
+      <div class="veld"><label for="f-tollEuro">Tol en veerboot <span class="licht">(optioneel)</span></label><div class="bedrag"><span>€</span><input id="f-tollEuro" name="tollEuro" data-soort="getal" type="text" inputmode="decimal" autocomplete="off" placeholder="0"></div></div>
+    </div>
+  </section>
+
+  <section class="stap kaart" id="s-eendags" data-titel="Eendagskenteken" data-inv="eendags" hidden aria-labelledby="s-eendags-t">
+    <div class="stap-kop"><span class="nr">04</span><h3 id="s-eendags-t">Eendagskenteken</h3></div>
+    <p class="note">Na de keuring mag je niet meer met de buitenlandse platen rijden. Het eendagskenteken is gratis bij de RDW; je hebt witte platen en een verzekering voor die dag nodig.</p>
+    <div class="velden">
+      <fieldset class="veld breed keuze"><legend>Witte platen</legend><div class="segs"><label class="seg"><input type="radio" name="eendagsPlateMode" value="koop" checked><span>Kopen</span></label><label class="seg"><input type="radio" name="eendagsPlateMode" value="diy"><span>Zelf maken (karton)</span></label></div></fieldset>
+      <label class="schakel veld breed"><span class="schakel-tekst">Verzekering voor de dag</span><input type="checkbox" name="includeEendagsInsurance" checked><span class="schakel-baan" aria-hidden="true"></span></label>
+    </div>
+  </section>
+
+  <section class="stap kaart" id="s-platen" data-titel="Platen" aria-labelledby="s-platen-t">
+    <div class="stap-kop"><span class="nr">05</span><h3 id="s-platen-t">RDW en kentekenplaten</h3></div>
+    <p class="note">De RDW-kosten (identificatie, kentekenbewijs, tenaamstelling, recyclingbijdrage) tellen altijd mee.</p>
+    <div class="velden">
+      <label class="schakel veld breed"><span class="schakel-tekst">Gele kentekenplaten laten maken</span><input type="checkbox" name="includePlates" checked><span class="schakel-baan" aria-hidden="true"></span></label>
+      <fieldset class="veld breed keuze"><legend>Soort plaat</legend><div class="segs"><label class="seg"><input type="radio" name="plateStyle" value="standaard" checked><span>Standaard</span></label><label class="seg"><input type="radio" name="plateStyle" value="luxe"><span>Luxe / 3D</span></label></div></fieldset>
+    </div>
+  </section>
+
+  <section class="stap kaart" id="s-bpm" data-titel="BPM-methode" data-inv="bpmmethode" hidden aria-labelledby="s-bpm-t">
+    <div class="stap-kop"><span class="nr">06</span><h3 id="s-bpm-t">BPM-methode</h3></div>
+    <div class="velden">
+      <fieldset class="veld breed keuze"><legend>Afschrijving</legend><div class="segs"><label class="seg"><input type="radio" name="bpmMethod" value="forfaitair" checked><span>Forfaitaire tabel</span></label><label class="seg"><input type="radio" name="bpmMethod" value="koerslijst"><span>Koerslijst</span></label><label class="seg"><input type="radio" name="bpmMethod" value="taxatie"><span>Taxatierapport</span></label></div><small>Online aangifte kan alleen met de forfaitaire tabel; koerslijst en taxatie gaan op papier.</small></fieldset>
+      <div class="veld" data-bpm="koerslijst" hidden><label for="f-marketValue">Handelsinkoopwaarde (NL koerslijst)</label><div class="bedrag"><span>€</span><input id="f-marketValue" name="marketValue" data-soort="getal" type="text" inputmode="decimal" autocomplete="off"></div></div>
+      <div class="veld" data-bpm="koerslijst" hidden><label for="f-originalNetCatalog">Historische nieuwprijs (incl. btw en BPM)</label><div class="bedrag"><span>€</span><input id="f-originalNetCatalog" name="originalNetCatalog" data-soort="getal" type="text" inputmode="decimal" autocomplete="off"></div></div>
+      <div class="veld breed" data-bpm="taxatie" hidden><label for="f-taxatieBpm">Rest-BPM volgens taxatierapport</label><div class="bedrag"><span>€</span><input id="f-taxatieBpm" name="taxatieBpm" data-soort="getal" type="text" inputmode="decimal" autocomplete="off"></div></div>
+    </div>
+  </section>
+
+  <section class="stap kaart" id="s-historisch" data-titel="Bruto-BPM" data-inv="historisch" hidden aria-labelledby="s-historisch-t">
+    <div class="stap-kop"><span class="nr">07</span><h3 id="s-historisch-t">Bekende bruto-BPM</h3></div>
+    <p class="note">Voor een eerste toelating vóór 2015 heeft de rekenhulp geen tabel. Vul de bruto-BPM in die gold bij de eerste toelating (Belastingdienst of een BPM-specialist).</p>
+    <div class="velden"><div class="veld breed"><label for="f-knownBrutoBpm">Bruto-BPM</label><div class="bedrag"><span>€</span><input id="f-knownBrutoBpm" name="knownBrutoBpm" data-soort="getal" type="text" inputmode="decimal" autocomplete="off"></div></div></div>
+  </section>
+
+  <section class="stap kaart" id="s-extras" data-titel="Extra’s" data-inv="extras" hidden aria-labelledby="s-extras-t">
+    <div class="stap-kop"><span class="nr">08</span><h3 id="s-extras-t">Extra’s</h3></div>
+    <div class="velden">
+      <label class="schakel veld breed"><span class="schakel-tekst">APK nodig (geen geldige buitenlandse APK)</span><input type="checkbox" name="includeApk"><span class="schakel-baan" aria-hidden="true"></span></label>
+      <label class="schakel veld breed"><span class="schakel-tekst">Controlekeuring RDW</span><input type="checkbox" name="includeControlekeuring"><span class="schakel-baan" aria-hidden="true"></span></label>
+      <label class="schakel veld breed"><span class="schakel-tekst">BPM-aangifte door een adviseur</span><input type="checkbox" name="includeBpmService"><span class="schakel-baan" aria-hidden="true"></span></label>
+      <label class="schakel veld breed"><span class="schakel-tekst">Fietsendragerplaat</span><input type="checkbox" name="includeBikeCarrierPlate"><span class="schakel-baan" aria-hidden="true"></span></label>
+    </div>
+  </section>
+
+  <section class="stap kaart" id="s-vergelijk" data-titel="Vergelijk" data-inv="vergelijk" hidden aria-labelledby="s-vergelijk-t">
+    <div class="stap-kop"><span class="nr">09</span><h3 id="s-vergelijk-t">Vergelijk met Nederland</h3></div>
+    <div class="velden"><div class="veld breed"><label for="f-nlComparePrice">Prijs van een vergelijkbare Nederlandse occasion</label><div class="bedrag"><span>€</span><input id="f-nlComparePrice" name="nlComparePrice" data-soort="getal" type="text" inputmode="decimal" autocomplete="off"></div></div></div>
+  </section>
+  </div>
+</section>
+
+<section id="uitkomst" class="blok" aria-labelledby="uitkomst-t">
+  <div class="blok-kop"><div><p class="eyebrow">Stap 3</p><h2 id="uitkomst-t">Je uitkomst</h2></div><span id="jaar-status" class="pill">Tarieven 2026</span></div>
+  <div class="uitkomst kaart" data-soort="leeg">
+    <p class="uk-label" data-totaal-label>Vul prijs en auto in</p>
+    <p class="uk-bedrag" data-totaal>—</p>
+    <p class="uk-sub" data-totaal-sub></p>
+    <div class="opbouw" id="opbouw" aria-hidden="true"></div>
+    <ul class="legenda" id="legenda"></ul>
+    <div id="meldingen" class="meldingen"></div>
+    <dl id="uitkomst-kort" class="rijen"></dl>
+    <details class="groep"><summary>Alle posten en bronnen</summary><div id="uitkomst-detail"></div></details>
+    <details class="groep" id="bpm-detail-blok"><summary>Zo is de BPM berekend</summary><div id="bpm-detail"></div></details>
+    <p class="disclaimer"><strong>Indicatie, geen officiële berekening.</strong> Officiële tarieven komen van de Belastingdienst en de RDW; transport, platen en verzekering zijn schattingen (gemarkeerd als <em>indicatie</em>). De BPM stelt de Belastingdienst vast na je aangifte. Aan deze uitkomst kun je geen rechten ontlenen.</p>
+  </div>
+  <p id="sr-uitkomst" class="sr-only" aria-live="polite"></p>
+</section>
+
+<section id="watals" class="blok" aria-labelledby="watals-t">
+  <div class="blok-kop"><div><p class="eyebrow">Probeer</p><h2 id="watals-t">Wat als…?</h2></div></div>
+  <div class="kaart">
+    <div class="wa-rij">
+      <div class="veld"><label for="wa-korting">Afgedongen <output class="uitvoer" for="wa-korting" data-wa-uit="korting">0%</output></label><input id="wa-korting" type="range" min="0" max="20" step="1" value="0"></div>
+      <div class="veld"><label for="wa-later">Later naar de RDW <output class="uitvoer" for="wa-later" data-wa-uit="later">0 maanden</output></label><input id="wa-later" type="range" min="0" max="12" step="1" value="0"></div>
+      <label class="schakel veld breed"><span class="schakel-tekst" data-wa-tekst="rijden">Zelf rijden in plaats van transport</span><input type="checkbox" id="wa-rijden"><span class="schakel-baan" aria-hidden="true"></span></label>
+    </div>
+    <div class="wa-uitkomst"><div><small>Nu</small><strong data-wa="nu">—</strong></div><svg class="pijl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg><div><small>Wat als</small><strong data-wa="na">—</strong></div><p class="wa-verschil" data-wa="verschil" aria-live="polite"></p></div>
+    <button type="button" data-actie="wa-overnemen" disabled>Neem over</button>
+  </div>
+</section>
+
+<section id="plan" class="blok" aria-labelledby="plan-t">
+  <div class="blok-kop"><div><p class="eyebrow">Zo doe je het</p><h2 id="plan-t">Jouw stappenplan</h2></div></div>
+  <ol id="stappenplan" class="plan"></ol>
+</section>
+
+<section id="info" class="blok" aria-labelledby="info-t">
+  <div class="blok-kop"><div><p class="eyebrow">Achtergrond</p><h2 id="info-t">Bronnen en status</h2></div></div>
+  <div class="kaart"><ul id="bronnen" class="bronnen"></ul></div>
+  <details class="groep kaart"><summary>Privacy en je gegevens</summary><p class="note">Je invoer wordt alleen in deze browser bewaard (localStorage). Plak je een link, dan haalt mijn eigen server die ene advertentie op en geeft alleen de autogegevens terug; de link wordt niet bewaard. Bezoekers worden anoniem geteld met Umami op mijn eigen server, zonder cookies.</p><button type="button" data-actie="wissen">Alles wissen</button></details>
+</section>
+</form>
+<footer><div class="footer-rij"><span>Een rekenhulp, geen belasting- of importadvies.</span><a href="/autoimporteren/oud/">Oude versie</a></div><a href="https://willemvroom.nl/" class="home">willemvroom.nl</a></footer>
+</main>
+<a href="#uitkomst" class="balk" data-soort="leeg" aria-label="Naar je uitkomst"><span class="balk-label" data-totaal-label>Totaal in Nederland</span><span class="balk-bedrag" data-totaal>—</span></a>
+<noscript><p class="wrap">Deze rekenhulp heeft JavaScript nodig.</p></noscript>
+<script type="module" src="/autoimporteren/js/app.js?v=20261202-nl"></script>
 </body></html>

@@ -1,0 +1,44 @@
+{
+ "jaar": 2026,
+ "status": "vastgesteld",
+ "statusLabel": "Tarieven 2026 vastgesteld",
+ "bpmTabel": "2026-01",
+ "btw": {
+  "nl": 21,
+  "nieuwVervoermiddel": { "maxMaanden": 6, "maxKm": 6000 },
+  "bronnen": [
+   { "titel": "Belastingdienst – Wat zijn nieuwe of bijna nieuwe vervoermiddelen?", "url": "https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/zakelijk/btw/administratie_bijhouden/facturen_maken/factuureisen/aangepaste_regels_facturen/u-levert-nieuwe-of-bijna-nieuwe-vervoermiddelen/wat-zijn-nieuwe-of-bijna-nieuwe-vervoermiddelen" },
+   { "titel": "Belastingdienst – Aankoop van nieuwe en bijna nieuwe vervoermiddelen uit EU-landen", "url": "https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/zakelijk/btw/zakendoen_met_het_buitenland/goederen_en_diensten_afnemen_uit_andere_eu_landen/import_specifieke_goederensoorten/import_nieuwe_en_bijna_nieuwe_vervoermiddelen_uit_eu_landen" },
+   { "titel": "Belastingdienst – Intracommunautaire verwerving (ondernemer: rubriek 4b en 5b)", "url": "https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/zakelijk/btw/zakendoen_met_het_buitenland/goederen_en_diensten_afnemen_uit_andere_eu_landen/btw_berekenen_over_goederen_en_diensten/intracommunautaire_verwerving/intracommunautaire_verwerving" },
+   { "titel": "Belastingdienst – Aankoop margegoederen uit EU-landen", "url": "https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/zakelijk/btw/zakendoen_met_het_buitenland/goederen_en_diensten_afnemen_uit_andere_eu_landen/import_specifieke_goederensoorten/aankoop_margegoederen_uit_eu_landen" }
+  ]
+ },
+ "rdw": {
+  "status": "vastgesteld",
+  "identificatie": 58.5,
+  "kentekenbewijs": 50,
+  "tenaamstelling": 13.1,
+  "recycling": 22.5,
+  "controlekeuring": 42,
+  "eendagskenteken": 0,
+  "bron": { "titel": "RDW – Voertuig invoeren vanuit een Europees land (kosten)", "url": "https://www.rdw.nl/invoeren-exporteren-doorvoeren/invoeren-binnen-europa" }
+ },
+ "indicaties": {
+  "label": "Indicatie, prijzen verschillen.",
+  "apk": 64,
+  "bpmAdviseur": 175,
+  "taxatierapport": 225,
+  "plaatStandaard": 22.95,
+  "plaatLuxe": 34.95,
+  "fietsdrager": 19.95,
+  "witPlaat": 9.95,
+  "witKarton": 6.5,
+  "eendagsVerzekering": 49.5,
+  "duitsland": { "kurzzeit": 148, "ausfuhr": 265, "verzekeringKort": 52, "verzekeringLang": 118 },
+  "brandstofPerKm": 0.12,
+  "routeFactor": 1.32,
+  "routeOnbekendKm": 250,
+  "open": { "min": 375, "basis": 195, "perKm": 1.05 },
+  "gesloten": { "min": 595, "basis": 285, "perKm": 1.55 }
+ }
+}

@@ -1,0 +1,11 @@
+{
+ "jaar": 2027,
+ "status": "niet-gepubliceerd",
+ "statusLabel": "BPM-tarieven 2027 nog niet gepubliceerd",
+ "melding": "BPM-tarieven 2027 nog niet gepubliceerd. Voor een gebruikte auto telt het laagste tarief vanaf de eerste toelating; de rekenhulp gebruikt daarom de tabellen tot en met 2026. Een auto die in 2027 voor het eerst wordt toegelaten, kan nog niet worden berekend.",
+ "aangekondigd": {
+  "tekst": "Per 1 januari 2027 worden de CO₂-schijfgrenzen 1,46% lager en de tarieven per gram 1,48% hoger (indexatie). De officiële tabel is nog niet gepubliceerd; de rekenhulp rekent er niet mee.",
+  "bron": { "titel": "Rijksoverheid – Aanschafbelasting (bpm)", "url": "https://www.rijksoverheid.nl/themas/belastingen-uitkeringen-en-toeslagen/belastingen-op-auto-en-motor/aanschafbelasting" }
+ },
+ "rdw": { "status": "niet-gepubliceerd", "gebruikt": 2026, "tekst": "RDW-tarieven 2027 zijn nog niet gepubliceerd; de rekenhulp toont de tarieven van 2026." }
+}

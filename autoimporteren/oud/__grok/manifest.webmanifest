@@ -1,0 +1,17 @@
+{
+  "name": "Auto importeren 1.0",
+  "short_name": "Auto importeren",
+  "id": "/autoimporteren/oud/",
+  "start_url": "/autoimporteren/oud/",
+  "scope": "/autoimporteren/oud/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#ffffff",
+  "icons": [
+    {
+      "src": "/autoimporteren/oud/__grok/icon-180.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    }
+  ]
+}
