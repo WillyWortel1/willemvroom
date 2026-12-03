@@ -267,7 +267,9 @@ html.dark .label-indicatie{color:#ffcf5a}
 #inventaris .landkeuze{margin:12px 0 4px}
 #inventaris .landkeuze select{width:100%}
 
-.intro .gids-link{margin:0 0 4px;max-width:600px}
-.plan+.gids-link{margin-top:14px}
-
-.gids-link a{text-decoration:underline;text-underline-offset:2px}
+.app-call{border-color:var(--accent)}
+.app-call h2{font-size:1.25rem;margin-bottom:6px}
+.wrap a.knop{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 18px;border-radius:999px;background:var(--color-fg);color:var(--color-bg);font-weight:600;font-size:.9375rem}
+.wrap a.knop:hover{background:var(--accent);color:#fff;opacity:1}
+.intro .app-call{margin:16px 0 0}
+.plan+.app-call{margin-top:16px}
