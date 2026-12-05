@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<html lang="nl">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#000000">
 <link rel="icon" href="data:,">
-<title>FLIPPER! II Kraan-editie</title>
+<title>FLIPPER! II Crane Edition</title>
 <style>
 html,body{margin:0;height:100%;background:#000;overflow:hidden;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
 canvas{position:fixed;left:0;top:0;display:block}
@@ -30,17 +30,17 @@ body.touch.ready #bLaunch{display:block}
 <canvas id="c"></canvas>
 <button class="ui" id="bPause" type="button">II</button>
 <label id="hapL" aria-hidden="true" style="position:fixed;left:-200px;top:0;width:1px;height:1px;opacity:0;overflow:hidden;pointer-events:none"><input id="hapI" type="checkbox" switch tabindex="-1"></label>
-<button class="ui" id="bMute" type="button">GELUID AAN</button>
-<button class="ui" id="bLaunch" type="button">LANCEER</button>
-<form id="nameBox" autocomplete="off" onsubmit="return false"><h2>NIEUWE TOPSCORE!</h2><p id="nameInfo"></p>
-<input id="nameIn" type="text" maxlength="12" placeholder="JOUW NAAM" autocapitalize="characters" autocorrect="off" spellcheck="false" enterkeyhint="done" aria-label="Naam voor de top 10">
-<div class="row"><button type="button" class="sec" id="nameSkip">OVERSLAAN</button><button type="submit" id="nameOk">OPSLAAN</button></div></form>
+<button class="ui" id="bMute" type="button">SOUND ON</button>
+<button class="ui" id="bLaunch" type="button">LAUNCH</button>
+<form id="nameBox" autocomplete="off" onsubmit="return false"><h2>NEW HIGH SCORE!</h2><p id="nameInfo"></p>
+<input id="nameIn" type="text" maxlength="12" placeholder="YOUR NAME" autocapitalize="characters" autocorrect="off" spellcheck="false" enterkeyhint="done" aria-label="Name for the top 10">
+<div class="row"><button type="button" class="sec" id="nameSkip">SKIP</button><button type="submit" id="nameOk">SAVE</button></div></form>
 <script>
 'use strict';
 (function(){
 const DEBUG=new URLSearchParams(location.search).get('debug')==='1';
-const EN=/\/en(\/|\/index\.html)?$/.test(location.pathname)||new URLSearchParams(location.search).get('lang')==='en';
-const TRL=EN?[["II - KRAAN-EDITIE", "II - CRANE EDITION"], ["KRAAN-EDITIE", "CRANE EDITION"], ["LINKS/RECHTS TIKKEN: FLIPPERS  LANCEER: HOUDEN", "TAP LEFT/RIGHT: FLIPPERS  LAUNCH: HOLD"], ["SPATIE: LANCEER", "SPACE: LAUNCH"], ["6 MISSIES - MULTIBAL - SKILL SHOT - JACKPOT", "6 MISSIONS - MULTIBALL - SKILL SHOT - JACKPOT"], ["BLAUWE MINI-FLIPPER GAAT MEE MET RECHTS", "BLUE MINI FLIPPER FIRES WITH RIGHT"], ["DRUK OP SPATIE OM TE STARTEN", "PRESS SPACE TO START"], ["DRUK OP P OM DOOR TE GAAN", "PRESS P TO CONTINUE"], ["TIK OM TE STARTEN", "TAP TO START"], ["TIK OM DOOR TE GAAN", "TAP TO CONTINUE"], ["TIK VOOR GELUID", "TAP FOR SOUND"], ["NIET OPGESLAGEN IN GEDEELDE LIJST", "NOT SAVED TO SHARED LIST"], ["NAAM NIET TOEGESTAAN (GEDEELD)", "NAME NOT ALLOWED (SHARED)"], ["GEDEELDE LIJST NIET BEREIKBAAR", "SHARED LIST UNAVAILABLE"], ["NOG GEEN SCORES", "NO SCORES YET"], ["TOP 10 - DIT TOESTEL", "TOP 10 - THIS DEVICE"], ["TOP 10 - IEDEREEN", "TOP 10 - EVERYONE"], ["TOP 10 IEDEREEN", "TOP 10 EVERYONE"], ["RAAK ALLE 3 DOELEN", "HIT ALL 3 TARGETS"], ["SCHIET IN DE KRAAN", "SHOOT THE CRANE"], ["LAAT SPINNER DRAAIEN", "SPIN THE SPINNER"], ["RAAK DE BUMPERS", "HIT THE BUMPERS"], ["SPINNER DAN KRAAN", "SPINNER THEN CRANE"], ["ALLE 3 BANEN AAN", "LIGHT ALL 3 LANES"], ["MULTIBAL VOORBIJ", "MULTIBALL OVER"], ["MULTIBAL BALLEN ", "MULTIBALL BALLS "], ["MULTIBAL", "MULTIBALL"], ["NOG EEN BAL!", "SHOOT AGAIN!"], ["EXTRA BAL!", "EXTRA BALL!"], ["BAL GERED", "BALL SAVED"], ["MISSIE KLAAR!", "MISSION DONE!"], [" MISSIES ", " MISSIONS "], [" MISSIE ", " MISSION "], ["NIVEAU ", "LEVEL "], ["SPEL VOORBIJ", "GAME OVER"], ["NIEUW RECORD! ", "NEW RECORD! "], ["SHOT: ZACHT", "SHOT: SOFT"], ["SHOT: MIDDEN", "SHOT: MEDIUM"], ["SHOT: VOL", "SHOT: FULL"], ["LET OP!", "CAREFUL!"], ["PAUZE", "PAUSED"], ["BOUWPLAATS II", "BUILDING SITE II"], ["GELUID AAN", "SOUND ON"], ["GELUID UIT", "SOUND OFF"], ["LANCEER", "LAUNCH"], ["KRAAN", "CRANE"], ["BANEN", "LANES"], ["HOOG", "HIGH"], ["PLEK ", "RANK "], ["BAL ", "BALL "]]:[];
+const EN=document.documentElement.lang==='en'||/\/en(\/|\/index\.html)?\/?$/.test(location.pathname)||new URLSearchParams(location.search).get('lang')==='en';
+const TRL=EN?[["N/\u2191: DUWEN  P: PAUZE  G: GELUID", "N/\u2191: NUDGE  P: PAUSE  G: SOUND"], ["MULTIBAL  BALLEN ", "MULTIBALL  BALLS "], ["NIEUWE TOPSCORE!", "NEW HIGH SCORE!"], ["KAT", "CAT"], ["II - KRAAN-EDITIE", "II - CRANE EDITION"], ["KRAAN-EDITIE", "CRANE EDITION"], ["LINKS/RECHTS TIKKEN: FLIPPERS  LANCEER: HOUDEN", "TAP LEFT/RIGHT: FLIPPERS  LAUNCH: HOLD"], ["SPATIE: LANCEER", "SPACE: LAUNCH"], ["6 MISSIES - MULTIBAL - SKILL SHOT - JACKPOT", "6 MISSIONS - MULTIBALL - SKILL SHOT - JACKPOT"], ["BLAUWE MINI-FLIPPER GAAT MEE MET RECHTS", "BLUE MINI FLIPPER FIRES WITH RIGHT"], ["DRUK OP SPATIE OM TE STARTEN", "PRESS SPACE TO START"], ["DRUK OP P OM DOOR TE GAAN", "PRESS P TO CONTINUE"], ["TIK OM TE STARTEN", "TAP TO START"], ["TIK OM DOOR TE GAAN", "TAP TO CONTINUE"], ["TIK VOOR GELUID", "TAP FOR SOUND"], ["NIET OPGESLAGEN IN GEDEELDE LIJST", "NOT SAVED TO SHARED LIST"], ["NAAM NIET TOEGESTAAN (GEDEELD)", "NAME NOT ALLOWED (SHARED)"], ["GEDEELDE LIJST NIET BEREIKBAAR", "SHARED LIST UNAVAILABLE"], ["NOG GEEN SCORES", "NO SCORES YET"], ["TOP 10 - DIT TOESTEL", "TOP 10 - THIS DEVICE"], ["TOP 10 - IEDEREEN", "TOP 10 - EVERYONE"], ["TOP 10 IEDEREEN", "TOP 10 EVERYONE"], ["RAAK ALLE 3 DOELEN", "HIT ALL 3 TARGETS"], ["SCHIET IN DE KRAAN", "SHOOT THE CRANE"], ["LAAT SPINNER DRAAIEN", "SPIN THE SPINNER"], ["RAAK DE BUMPERS", "HIT THE BUMPERS"], ["SPINNER DAN KRAAN", "SPINNER THEN CRANE"], ["ALLE 3 BANEN AAN", "LIGHT ALL 3 LANES"], ["MULTIBAL VOORBIJ", "MULTIBALL OVER"], ["MULTIBAL BALLEN ", "MULTIBALL BALLS "], ["MULTIBAL", "MULTIBALL"], ["NOG EEN BAL!", "SHOOT AGAIN!"], ["EXTRA BAL!", "EXTRA BALL!"], ["BAL GERED", "BALL SAVED"], ["MISSIE KLAAR!", "MISSION DONE!"], [" MISSIES ", " MISSIONS "], [" MISSIE ", " MISSION "], ["NIVEAU ", "LEVEL "], ["SPEL VOORBIJ", "GAME OVER"], ["NIEUW RECORD! ", "NEW RECORD! "], ["SHOT: ZACHT", "SHOT: SOFT"], ["SHOT: MIDDEN", "SHOT: MEDIUM"], ["SHOT: VOL", "SHOT: FULL"], ["LET OP!", "CAREFUL!"], ["PAUZE", "PAUSED"], ["BOUWPLAATS II", "BUILDING SITE II"], ["GELUID AAN", "SOUND ON"], ["GELUID UIT", "SOUND OFF"], ["LANCEER", "LAUNCH"], ["KRAAN", "CRANE"], ["BANEN", "LANES"], ["HOOG", "HIGH"], ["PLEK ", "RANK "], ["BAL ", "BALL "]]:[];
 const TRM=new Map(TRL),TRX=EN?new RegExp(TRL.map(p=>p[0]).sort((a,b)=>b.length-a.length).map(k=>k.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|'),'g'):null;
 function TL(s){if(!EN||typeof s!=='string')return s;return s.replace(TRX,m=>TRM.get(m));}
 {const P=CanvasRenderingContext2D.prototype,f=P.fillText;P.fillTextRaw=f;if(EN)P.fillText=function(t,x,y,m){return m===undefined?f.call(this,TL(t),x,y):f.call(this,TL(t),x,y,m);};}
