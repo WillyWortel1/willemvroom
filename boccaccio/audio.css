@@ -26,3 +26,6 @@ html.dark .ap{--ap-idle:#fff}
 .ap-sr,.ap-sk{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .ap-l li:has(.ap-sk:focus-visible){outline:3px solid var(--color-fg);outline-offset:2px}
 .ap-tm{display:block;margin-top:.1rem;font-size:.75rem;font-variant-numeric:tabular-nums;opacity:.75;font-weight:400}
+
+.ap-note{font-size:.85rem;opacity:.75;margin-top:.75rem;max-width:65ch}
+.ap-note a{text-decoration:underline;text-underline-offset:2px}

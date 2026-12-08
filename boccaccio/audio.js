@@ -107,6 +107,5 @@ root.addEventListener('keydown',function(e){
   var k=e.key;if(k==='ArrowRight'||k==='ArrowUp'&&e.target===sk)seekBy(10);else if(k==='ArrowLeft'||k==='ArrowDown'&&e.target===sk)seekBy(-10);else if(k==='PageUp')seekBy(30);else if(k==='PageDown')seekBy(-30);else if(k==='Home')seekBy(0,0);else return;
   e.preventDefault();
 });
-/* Preload the YouTube API shortly before the list scrolls into view so the first tap can start playback inside the user gesture. */
-if('IntersectionObserver' in window){var io=new IntersectionObserver(function(en){if(en[0].isIntersecting){io.disconnect();load()}},{rootMargin:'800px 0px'});io.observe(root)}
+/* The YouTube API loads only after the first click on a track (no request to YouTube before that). */
 })();
