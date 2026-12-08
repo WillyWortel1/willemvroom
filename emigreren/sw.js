@@ -1,4 +1,4 @@
-const CACHE = "emigreren-v50";
+const CACHE = "emigreren-v51";
 
 // App shell, cached on install so the app also opens offline.
 const SHELL = [
@@ -6,7 +6,9 @@ const SHELL = [
   "/emigreren/assets/index-DC_4gOmB.js",
   "/emigreren/assets/routes-07DcxB5z.js",
   "/emigreren/assets/styles-48lav73z.css",
-  "/emigreren/emigreren/styles.css?v=188",
+  "/emigreren/emigreren/styles.css?v=189",
+  "/emigreren/fonts/ibm-plex-sans-latin-wght-normal.woff2",
+  "/emigreren/fonts/ibm-plex-sans-latin-ext-wght-normal.woff2",
   "/emigreren/emigreren/data.js?v=188",
   "/emigreren/emigreren/fiscal.js?v=188",
   "/emigreren/emigreren/app.js?v=188",
