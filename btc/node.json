@@ -1,35 +1,35 @@
 {
   "source": "umbrel",
-  "updated_at": "2026-12-10T07:30:10+01:00",
-  "updated_nl": "10 dec 2026, 07:30",
-  "height": 979517,
+  "updated_at": "2026-12-11T07:30:10+01:00",
+  "updated_nl": "11 dec 2026, 07:30",
+  "height": 979653,
   "block": {
-    "hash": "000000000000000000006f22658f056a4a52ac8e2e8b04adb15e321af46c20a9",
-    "timestamp": 1796883488,
-    "time_nl": "10 dec 2026, 07:18",
-    "tx_count": 2083
+    "hash": "00000000000000000001d268687ae77d3fcd6a9f8b0843f98d69af2ad885c9f0",
+    "timestamp": 1796970231,
+    "time_nl": "11 dec 2026, 07:23",
+    "tx_count": 3684
   },
   "fees": {
-    "fastest": 2,
+    "fastest": 1,
     "halfHour": 1,
     "hour": 1,
     "economy": 1
   },
   "mempool": {
-    "count": 78053,
-    "vsize": 31759778,
-    "total_fee": 5236291
+    "count": 68018,
+    "vsize": 30145530,
+    "total_fee": 4598004
   },
   "difficulty": {
-    "progress_percent": 87.15277777777779,
-    "change_percent": -6.453701322312577,
-    "remaining_blocks": 259,
+    "progress_percent": 93.89880952380952,
+    "change_percent": -6.389778989596118,
+    "remaining_blocks": 123,
     "next_height": 979776,
-    "estimated_retarget_ms": 1797050425322,
-    "estimated_nl": "12 dec 2026, 05:40"
+    "estimated_retarget_ms": 1797049489162,
+    "estimated_nl": "12 dec 2026, 05:24"
   },
   "hashrate": {
-    "eh_s": 971.8,
+    "eh_s": 959.9,
     "window": "3d"
   }
 }
