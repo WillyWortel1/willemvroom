@@ -330,7 +330,7 @@ function renderInfo() {
   if (S.jaar === 2027) {
     const basis = E.tarieven2027Standaard(), w = S.tarieven2027 || basis, eigen = !!tarieven2027();
     t.innerHTML = `<summary>Tarieven 2027 zelf aanpassen (gevorderd)${eigen ? ' <span class="pill pill-warn">eigen keuze</span>' : ''}</summary>
-      <p class="note">Standaard rekent de app met de door de Tweede Kamer aangenomen cijfers. Pas hier aan als je een ander scenario wilt bekijken.</p>
+      <p class="note">Standaard rekent de app met de aangenomen cijfers. Pas hier aan als je een ander scenario wilt bekijken.</p>
       ${TARIEVEN_2027.map((gr) => `<h4 class="kop">${esc(gr.titel)}</h4><div class="velden">${gr.velden.map(([k, l, s]) => `<div class="veld"><label for="t27-${k}">${esc(l)}${E.tarief2027Gewijzigd(k, w[k], basis) ? ' <span class="pill pill-warn">gewijzigd</span>' : ''}</label><div class="bedrag"><span aria-hidden="true">${s === 'rate' ? '%' : '€'}</span><input id="t27-${k}" data-t27="${k}" data-soort="${s}" type="text" inputmode="decimal" autocomplete="off" value="${esc(s === 'rate' ? getal.format(+(w[k] * 100).toFixed(4)) : getal.format(w[k]))}"></div></div>`).join('')}</div>`).join('')}
       <button type="button" data-actie="t27-reset" ${eigen ? '' : 'disabled'}>Terug naar aangenomen cijfers</button>`;
   }

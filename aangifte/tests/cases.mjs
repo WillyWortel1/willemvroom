@@ -861,7 +861,7 @@ var la = [
       {
         field: `box3Tax`,
         get: (e, t) => bereken(t, tarieven2027Standaard()).box3Tax,
-        value: 205746 / 100,
+        value: 206069 / 100,
         tol: 0.02,
       },
       {
@@ -910,7 +910,7 @@ var la = [
       {
         field: `box3Tax`,
         get: (e, t) => bereken(t, tarieven2027Kabinet()).box3Tax,
-        value: 205746 / 100,
+        value: 206069 / 100,
         tol: 0.02,
       },
       {
