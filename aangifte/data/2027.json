@@ -1,15 +1,13 @@
 {
  "jaar": 2027,
- "stand": "2026-11-12",
- "status": "aangenomen-tk",
- "label": "Door Tweede Kamer aangenomen, nog langs Eerste Kamer (stemming 12 november 2026)",
+ "stand": "2026-12-15",
+ "status": "aangenomen",
+ "label": "Aangenomen door Tweede Kamer (12 november 2026) en Eerste Kamer (15 december 2026)",
  "voorlopig": [
-  "Heffingskortingen 2027 voorlopig (herrekend met tabelcorrectiefactor 59,8%), tot de officiële afgeronde tabel van Financiën.",
-  "Box 2-schijfgrens € 69.607 wordt nog gecontroleerd (mogelijk € 68.843).",
-  "Box 3: heffingsvrij vermogen € 60.280 voorlopig; spaar- en schuldforfait 2027 nog niet vastgesteld.",
-  "Zvw-bijdrage 5,02% voorlopig; maximum bijdrage-inkomen € 79.409 nog niet bekend.",
-  "Zorgtoeslag max € 1.680 / € 3.223 en standaardpremie € 2.277 (raming); normpercentages en grenzen nog 2026. Huurtoeslag en kindgebonden budget 2027 nog niet bekend.",
-  "Arbeidskorting-opbouwgrenzen nog 2026; AOW-varianten van de kortingen voorlopig naar verhouding 17,94/35,84%."
+  "Box 3: het percentage voor beleggingen en andere bezittingen (6,38%) en het heffingsvrij vermogen (€ 60.280) staan vast. De percentages voor banktegoeden (1,27%) en schulden (2,85%) zijn voorlopig; de Belastingdienst stelt ze begin 2028 vast.",
+  "AOW-varianten van de arbeidskorting en de algemene heffingskorting: voorlopig naar verhouding 17,94/35,84%, nog niet getoetst aan een officiële AOW-tabel.",
+  "Zvw-bijdrage 5,02% en maximum bijdrage-inkomen € 82.543 volgens de Belastingdienst.",
+  "Zorgtoeslag: maximum voor twee personen € 3.240 (€ 270 per maand volgens de tabel van Dienst Toeslagen); maximum alleenstaande € 1.680 en standaardpremie € 2.277 (raming); normpercentages en inkomensgrenzen nog 2026. Huurtoeslag en kindgebonden budget 2027 nog niet bekend."
  ],
  "bronnen": [
   {
@@ -43,10 +41,42 @@
   {
    "titel": "Wet inkomstenbelasting 2001 (o.a. art. 2.17 partner, art. 7.8 kwalificerend buitenlands belastingplichtige)",
    "url": "https://wetten.overheid.nl/BWBR0011353"
+  },
+  {
+   "titel": "Eerste Kamer — Belastingplan 2027 (37 022), aangenomen 15 december 2026",
+   "url": "https://www.eerstekamer.nl/wetsvoorstel/37022_belastingplan_2027"
+  },
+  {
+   "titel": "Belastingdienst — Voorlopige aanslag 2027: tarieven en heffingskortingen",
+   "url": "https://www.belastingdienst.nl/wps/wcm/connect/nl/voorlopige-aanslag/content/voorlopige-aanslag-tarieven-en-heffingskortingen"
+  },
+  {
+   "titel": "Belastingdienst — Berekening box 3-inkomen 2027",
+   "url": "https://www.belastingdienst.nl/wps/wcm/connect/nl/box-3/content/berekening-box-3-inkomen-2027"
+  },
+  {
+   "titel": "Belastingdienst (FISIN 2027) — Belastingberekening",
+   "url": "https://www.belastingdienst.nl/wps/wcm/connect/fisin/fisin2027/belastingberekening"
+  },
+  {
+   "titel": "Belastingdienst (FISIN 2027) — Bezittingen en schulden box 3",
+   "url": "https://www.belastingdienst.nl/wps/wcm/connect/fisin/fisin2027/bezittingen_en_schulden_box_3_"
+  },
+  {
+   "titel": "Belastingdienst (FISIN 2027) — Eigen woning en restschuld",
+   "url": "https://www.belastingdienst.nl/wps/wcm/connect/fisin/fisin2027/eigen_woning_en_restschuld_vroegere"
+  },
+  {
+   "titel": "Belastingdienst (FISIN 2027) — Bijdrage Zvw",
+   "url": "https://www.belastingdienst.nl/wps/wcm/connect/fisin/fisin2027/inkomensafhankelijke_bijdrage_zorgverzekeringswet"
+  },
+  {
+   "titel": "Dienst Toeslagen — Hoeveel zorgtoeslag krijg ik?",
+   "url": "https://www.belastingdienst.nl/wps/wcm/connect/nl/zorgtoeslag/content/hoeveel-zorgtoeslag"
   }
  ],
- "toelichting": "Indicatie op basis van publicaties van de Belastingdienst. 2027 volgt standaard het Belastingplan 2027 met de novelle box 3, door Tweede Kamer aangenomen, nog langs Eerste Kamer (stemming 12 november 2026): schijven 35,84/38,02/49,50% (schijf 1 met AOW 17,94%), grenzen € 39.337 en € 80.819 (geboren vóór 1946: € 41.763), box 2 23,5/29% (verlaging tijdelijk 2027–2030), box 3-tarief 36%, heffingsvrij vermogen € 60.280 (voorlopig), forfait overige bezittingen 6,37%. Het box 3-toptarief 38,5% en basistarief 35,5% uit amendement 80 gelden niet voor 2027. Box 2-schijfgrens € 69.607: wordt nog gecontroleerd zodra de geconsolideerde wettekst er is (amendement 80 bevriest de indexatie 2027–2031; mogelijk € 68.843). Heffingskortingen 2027 voorlopig, tot de officiële afgeronde tabel van Financiën: herrekend met tabelcorrectiefactor 59,8% (factor 1,015548): algemene heffingskorting € 3.164 (afbouw van € 30.910 tot € 80.819), arbeidskorting € 1.029 / € 5.400 / € 5.791 (verhoging € 17 i.p.v. € 133, amendement 42), ouderenkorting € 2.100 vanaf € 46.718 (verlaging met € 100 vervalt, amendement 42), alleenstaande ouderenkorting € 549, jonggehandicaptenkorting € 938, IACK € 2.927 vanaf € 6.336. Spaar- en schuldforfait 2027: nog niet vastgesteld (voorlopige waarde). Eerder kabinetsvoorstel: brief Jetten, Heinen en Eerenberg. 2028 is nog het eerdere kabinetsvoorstel (niet bijgewerkt) en trekt € 1.000 heffingsvrij resultaat per persoon af. 2027 voorlopig: Zvw-bijdrage 5,02% (maximum bijdrage-inkomen € 79.409: nog niet bekend); zorgtoeslag max € 1.680 / € 3.223 en standaardpremie € 2.277 (raming), normpercentages en grenzen nog 2026; huurtoeslag en kindgebonden budget: 2027 nog niet bekend. Arbeidskorting-opbouwgrenzen (€ 11.965 / € 25.845) nog 2026, afbouwpunt € 47.834; AOW-varianten van de kortingen voorlopig naar verhouding 17,94/35,84%. Eigenwoningforfait lagere WOZ-schijven en Hillen: voorlopig. Groen beleggen vrijstelling € 200 per persoon; contant geld en schuldendrempel nog 2026-waarden. Startersaftrek € 10. Koerswinst op aandelen is geen aparte administratie. Partnerverdeling, buitenland en migratiejaar zijn vereenvoudigde indicaties. Verdragen, conserverende aanslag en 30%-regeling/partiële buitenlandse plicht zitten er niet of slechts grof in. Toeslagen volgen de toeslagenkaart 2025/2026 (2027 en 2028: zelfde kaart, de brief noemt geen nieuwe toeslagbedragen). Dit is geen officiële berekening van Dienst Toeslagen. Leegwaarderatio alleen bij duurzame verhuur mét huurbescherming. Tijdelijke verhuur en niet-marktconforme verhuur aan familie/BV: 100% WOZ. Onderlinge vorderingen partner/minderjarig kind horen niet in box 3. Erfpacht in box 3 = WOZ − 17 × jaarcannon. Indicatie, geen taxatie. Dit is geen fiscale adviesdienst en geen officiële aangifte of toeslagaanvraag. Je dient IB in via Mijn Belastingdienst en toeslagen via Mijn toeslagen. Box 3-percentages voor banktegoeden en schulden 2026 tot en met 2028 zijn voorlopig. Aan deze berekening kun je geen rechten ontlenen. Alles blijft op dit apparaat.",
- "bronnenTekst": "Partner: art. 2.17 Wet IB 2001. KBB: art. 7.8. Migratie: M-aangifte Belastingdienst. Toeslagen: toeslagenkaart 2025/2026; 2027 en 2028 ongewijzigd t.o.v. 2026 (brief noemt geen toeslagbedragen). Bron 2027: Belastingplan 2027 (37 022), Overige fiscale maatregelen 2027 (37 023) en Novelle box 3 (37 053), door Tweede Kamer aangenomen, nog langs Eerste Kamer (stemming 12-11-2026). Box 1: vierde nota van wijziging (kst-1279236) met amendement 42 (Grinwis/Van Brenk: −0,14%-punt schijf 1 en 2, ouderenkorting op peil, arbeidskorting +€ 17) en amendement 80 (Klaver/Dassen: −0,25%-punt schijf 1, box 2-schijfgrens 2027–2031 niet geïndexeerd). Tabelcorrectiefactor 59,8%: derde nota van wijziging. Box 3: Overbruggingswet; halvering heffingsvrij vermogen en verhoging forfait vervallen. 2028: heffingsvrij resultaat € 1.000 per persoon na dat vermogen. Box 2 23,5/29%, tijdelijk 2027–2030; schijfgrens € 69.607 nog te controleren. Bron: Kamerbrief 3-11-2026, open.overheid.nl 53469e7a-f99d-4961-ba51-c015d8e40774. Bron voorstel: brief kabinet, open.overheid.nl 5d1a02b8-ff11-4b87-b6a4-bb0f9828eca0. Vermogenswinst op financiële instrumenten (werkelijk rendement: vermogenswinstbelasting uiterlijk in 2029, mogelijk in 2028) is geen koersadministratie. Stand: 12 november 2026.`;\nfunction Kr(e) {\n  return e.migratie === `geen` ? e.fiscalePartner : e.heelJaarPartner;\n}\nfunction qr(e) {\n  return e % 4 == 0 && (e % 100 != 0 || e % 400 == 0) ? 366 : 365;\n}\nfunction Jr(e) {\n  if (e.migratie === `geen` || !e.migratieDatum) return 1;\n  let t = e.year,\n    n = /^(\\d{4})-(\\d{2})-(\\d{2})$/.exec(e.migratieDatum);\n  if (!n) return 1;\n  let r = Number(n[1]),\n    i = Number(n[2]),\n    a = Number(n[3]);\n  if (r !== t) return 1;\n  let o = Date.UTC(r, i - 1, a),\n    s = new Date(o);\n  if (\n    s.getUTCFullYear() !== r ||\n    s.getUTCMonth() !== i - 1 ||\n    s.getUTCDate() !== a\n  )\n    return 1;\n  let c = qr(t),\n    l = Date.UTC(t, 0, 1),\n    u = Date.UTC(t, 11, 31),\n    d = e.migratie === `immigratie` ? (u - o) / 864e5 + 1 : (o - l) / 864e5 + 1;\n  return Math.min(1, Math.max(0, d / c));\n}\nfunction Yr(e) {\n  return e.buitenlandRegels && e.buitenlandRegels.length > 0\n    ? e.buitenlandRegels.filter((e) => e.bruto > 0 || e.belasting > 0)\n    : e.buitenlandBruto > 0 || e.buitenlandBelasting > 0\n      ? [\n          {\n            soort: e.buitenlandSoort,\n            land: `",
+ "toelichting": "Indicatie op basis van publicaties van de Belastingdienst. 2027 volgt standaard het Belastingplan 2027 met de novelle box 3, door de Tweede Kamer (12 november 2026) en de Eerste Kamer (15 december 2026) aangenomen: schijven 35,84/38,02/49,50% (schijf 1 met AOW 17,94%), grenzen € 39.337 en € 80.819 (geboren vóór 1946: € 41.763), box 2 23,5/29% (verlaging tijdelijk 2027–2030), box 3-tarief 36%, heffingsvrij vermogen € 60.280, forfait overige bezittingen 6,38% (vast), spaarforfait 1,27% en schuldforfait 2,85% (voorlopig tot begin 2028). Het box 3-toptarief 38,5% en basistarief 35,5% uit amendement 80 gelden niet voor 2027. Box 2-schijfgrens € 68.843 (amendement 80 bevriest de indexatie 2027–2031). Heffingskortingen 2027 volgens de tabellen van de Belastingdienst: algemene heffingskorting € 3.164 (afbouw van € 30.910 tot € 80.819), arbeidskorting € 1.029 / € 5.400 / € 5.791 met opbouwgrenzen € 12.438 / € 26.865, afbouw vanaf € 47.784 en nul vanaf € 136.740 (verhoging € 17 i.p.v. € 133, amendement 42), ouderenkorting € 2.100 vanaf € 46.718 (verlaging met € 100 vervalt, amendement 42), alleenstaande ouderenkorting € 549, jonggehandicaptenkorting € 938, IACK € 2.927 vanaf € 6.336. Spaar- en schuldforfait 2027 (1,27% en 2,85%) zijn voorlopig tot begin 2028. Eerder kabinetsvoorstel: brief Jetten, Heinen en Eerenberg. 2028 is nog het eerdere kabinetsvoorstel (niet bijgewerkt) en trekt € 1.000 heffingsvrij resultaat per persoon af. 2027: Zvw-bijdrage 5,02% met maximum bijdrage-inkomen € 82.543; zorgtoeslag max € 1.680 / € 3.240 (twee personen: € 270 per maand volgens Dienst Toeslagen) en standaardpremie € 2.277 (raming), normpercentages en grenzen nog 2026; huurtoeslag en kindgebonden budget: 2027 nog niet bekend. AOW-varianten van de arbeidskorting en de algemene heffingskorting zijn voorlopig naar verhouding 17,94/35,84%. Eigenwoningforfait boven € 1.370.000: € 4.950 + 2,35% van de WOZ-waarde boven die grens. Hillen: 67,067% in 2027. Groen beleggen vrijstelling € 200 per persoon; contant geld vrijgesteld tot € 683 en schuldendrempel € 3.900 per persoon. Startersaftrek € 10. Koerswinst op aandelen is geen aparte administratie. Partnerverdeling, buitenland en migratiejaar zijn vereenvoudigde indicaties. Verdragen, conserverende aanslag en 30%-regeling/partiële buitenlandse plicht zitten er niet of slechts grof in. Toeslagen volgen de toeslagenkaart 2025/2026 (2027 en 2028: zelfde kaart, de brief noemt geen nieuwe toeslagbedragen). Dit is geen officiële berekening van Dienst Toeslagen. Leegwaarderatio alleen bij duurzame verhuur mét huurbescherming. Tijdelijke verhuur en niet-marktconforme verhuur aan familie/BV: 100% WOZ. Onderlinge vorderingen partner/minderjarig kind horen niet in box 3. Erfpacht in box 3 = WOZ − 17 × jaarcannon. Indicatie, geen taxatie. Dit is geen fiscale adviesdienst en geen officiële aangifte of toeslagaanvraag. Je dient IB in via Mijn Belastingdienst en toeslagen via Mijn toeslagen. Box 3-percentages voor banktegoeden en schulden 2026 tot en met 2028 zijn voorlopig. Aan deze berekening kun je geen rechten ontlenen. Alles blijft op dit apparaat.",
+ "bronnenTekst": "Partner: art. 2.17 Wet IB 2001. KBB: art. 7.8. Migratie: M-aangifte Belastingdienst. Toeslagen: toeslagenkaart 2025/2026; 2027 en 2028 ongewijzigd t.o.v. 2026 (brief noemt geen toeslagbedragen). Bron 2027: Belastingplan 2027 (37 022), Overige fiscale maatregelen 2027 (37 023) en Novelle box 3 (37 053), door de Tweede Kamer (12-11-2026) en de Eerste Kamer (15-12-2026) aangenomen. Box 1: vierde nota van wijziging (kst-1279236) met amendement 42 (Grinwis/Van Brenk: −0,14%-punt schijf 1 en 2, ouderenkorting op peil, arbeidskorting +€ 17) en amendement 80 (Klaver/Dassen: −0,25%-punt schijf 1, box 2-schijfgrens 2027–2031 niet geïndexeerd). Heffingskortingen: tabellen Belastingdienst 2027. Box 3: Overbruggingswet; halvering heffingsvrij vermogen en verhoging forfait vervallen. 2028: heffingsvrij resultaat € 1.000 per persoon na dat vermogen. Box 2 23,5/29%, tijdelijk 2027–2030; schijfgrens € 68.843 (Belastingdienst, FISIN 2027). Bron: Kamerbrief 3-11-2026, open.overheid.nl 53469e7a-f99d-4961-ba51-c015d8e40774. Bron voorstel: brief kabinet, open.overheid.nl 5d1a02b8-ff11-4b87-b6a4-bb0f9828eca0. Vermogenswinst op financiële instrumenten (werkelijk rendement: vermogenswinstbelasting uiterlijk in 2029, mogelijk in 2028) is geen koersadministratie. Stand: 15 december 2026.",
  "inkomstenbelasting": {
   "aowLeeftijd": "67 jaar",
   "box1": {
@@ -72,17 +102,17 @@
    "zero": 80819
   },
   "ak": {
-   "t1": 11965,
-   "p1": 0.08600083577099875,
+   "t1": 12438,
+   "p1": 0.08273034249879402,
    "a1": 1029,
-   "t2": 25845,
-   "p2": 0.3149135446685879,
+   "t2": 26865,
+   "p2": 0.30297359118319817,
    "a2": 5400,
-   "t3": 47834,
-   "p3": 0.017781618081768157,
+   "t3": 47784,
+   "p3": 0.018691142023997322,
    "max": 5791,
    "pDown": 0.0651,
-   "zero": 136789.45314900152,
+   "zero": 136739.45314900152,
    "p1Aow": 0.043125783535311324,
    "a1Aow": 516,
    "p2Aow": 0.15763688760806915,
@@ -105,7 +135,7 @@
   "alleenstaandeOuderenkorting": 549,
   "jonggehandicapten": 938,
   "box2": {
-   "b1": 69607,
+   "b1": 68843,
    "r1": 0.235,
    "r2": 0.29
   },
@@ -113,11 +143,11 @@
    "hfv": 60280,
    "rate": 0.36,
    "bank": 0.0127,
-   "overige": 0.0637,
-   "schulden": 0.027,
-   "schuldendrempel": 3800,
+   "overige": 0.0638,
+   "schulden": 0.0285,
+   "schuldendrempel": 3900,
    "groenVrij": 200,
-   "contantVrij": 672,
+   "contantVrij": 683,
    "groenKortingPct": 0.001,
    "eigenGebruikPct": 0.0506,
    "bankVoorlopig": true,
@@ -147,14 +177,14 @@
      "pct": 0.0025
     },
     {
-     "upTo": 1360000,
+     "upTo": 1370000,
      "pct": 0.0035
     }
    ],
-   "ewfCap": 1360000,
-   "ewfCapBase": 4760,
+   "ewfCap": 1370000,
+   "ewfCapBase": 4950,
    "ewfCapPct": 0.0235,
-   "hillen": 0.71867,
+   "hillen": 0.67067,
    "aftrekMaxRate": 0.3802
   },
   "zorg": {
@@ -163,7 +193,7 @@
   },
   "zvw": {
    "pct": 0.0502,
-   "max": 79409
+   "max": 82543
   },
   "giften": {
    "minDrempel": 60,
@@ -175,15 +205,15 @@
   0.1794,
   0.1943,
   0.2092,
-  0.2242,
-  0.2391,
-  0.254,
+  0.2241,
+  0.239,
+  0.2578,
   0.2689,
-  0.2838,
+  0.2877,
   0.2987,
-  0.3137,
-  0.3286,
-  0.3435
+  0.3136,
+  0.3285,
+  0.3434
  ],
  "toeslagen": {
   "zorgInk": [
@@ -196,7 +226,7 @@
   ],
   "zorgMax": [
    1680,
-   3223
+   3240
   ],
   "zorgDrempel": 29736,
   "zorgAfbouw": 0.1373,
