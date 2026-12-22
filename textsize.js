@@ -6,15 +6,20 @@ function get(){try{var v=parseFloat(localStorage.getItem(K));return S.indexOf(v)
 function set(v){d.style.fontSize=v===100?"":v+"%";try{v===100?localStorage.removeItem(K):localStorage.setItem(K,v)}catch(e){}}
 set(get());
 function css(){if(document.getElementById("ts-css"))return;var s=document.createElement("style");s.id="ts-css";s.textContent=
-'body{font-size:.9375rem}#top>header.wv-head{font-size:14.4px}#ts{display:inline-flex;align-items:center;margin-right:12px;gap:0}'+
-'#ts button{background:none;border:0;color:#111;font-weight:700;cursor:pointer;line-height:1.5;padding:0 1px;min-width:0;min-height:0;position:relative;display:inline-flex;align-items:center;justify-content:center}'+
-'#ts button::after{content:"";position:absolute;inset:-12px -6px}'+
-'#ts .ts-s{font-size:11px}#ts .ts-l{font-size:15px}'+
-'#ts .ts-sep{padding:0 4px;color:#111;font-size:14.4px}'+
+'body{font-size:.9375rem}'+
+'#top>header.wv-head{font-size:14.4px;flex-wrap:nowrap}'+
+'#top>header.wv-head,#top>header.wv-head *{white-space:nowrap;overflow-wrap:normal}'+
+'.wv-head nav{gap:4px}'+
+'#ts{display:inline-flex;align-items:center;margin:0;gap:0}'+
+'#ts button,#thm{box-sizing:border-box;width:44px;height:44px;min-width:44px;min-height:44px;margin:0;padding:0;border:0;background:none;display:inline-flex;align-items:center;justify-content:center;position:relative;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}'+
+'#ts button{color:#111;font-weight:700;line-height:1}'+
+'#ts .ts-s{font-size:11px;justify-content:flex-end;padding-right:9px}#ts .ts-l{font-size:15px;justify-content:flex-start;padding-left:9px}'+
+'#ts .ts-sep{width:0;display:inline-flex;justify-content:center;pointer-events:none;color:#111;font-size:14.4px;line-height:1}'+
 'html.dark #ts button,html.dark #ts .ts-sep{color:#fff}'+
 '#ts button:disabled{opacity:.35;cursor:default}'+
-'#ts button:focus-visible{outline:3px solid #ff2a3a;outline-offset:2px;border-radius:8px}'+
-'#top>header.wv-head,#top>header.wv-head *{white-space:nowrap}';
+'#ts button:focus-visible,#thm:focus-visible{outline:3px solid #ff2a3a;outline-offset:-3px;border-radius:8px}'+
+'.wv-head nav a{display:inline-flex;align-items:center;min-height:44px;padding:0 4px;margin:0 -4px}'+
+'#top>header.wv-head{padding-top:14px;padding-bottom:4px}';
 document.head.appendChild(s);}
 function ui(){var head=document.querySelector(".wv-head");if(!head)return;
  // Normally the control and its CSS (site.css) are already in the page, so nothing shifts; build them only when missing.
