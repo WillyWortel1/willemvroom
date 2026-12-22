@@ -1,4 +1,4 @@
-/* Calm scroll reveals for the homepage. Progressive enhancement: without JS or with reduced motion nothing is hidden.
+/* Calm scroll reveals for the homepage and content pages. Progressive enhancement: without JS or with reduced motion nothing is hidden.
    GSAP is loaded only after the page has finished loading, so it never competes with the hero or the LCP image. */
 (function(){
 function load(src,cb){var s=document.createElement("script");s.src=src;s.onload=cb;document.head.appendChild(s);}
@@ -8,24 +8,47 @@ gsap.registerPlugin(ScrollTrigger);
 var mm=gsap.matchMedia();
 mm.add({motion:"(prefers-reduced-motion: no-preference)",reduceMotion:"(prefers-reduced-motion: reduce)"},function(ctx){
  if(ctx.conditions.reduceMotion)return;
- // Below-the-fold content only: anything already in view (or scrolled past) is left alone, so the LCP and the hero stay untouched.
- var sel=[".ag20-card","main section .section-title","#werk-aantal","#werk article","#contact > p","footer > div > *"].join(",");
+ var sel=[
+  ".ag20-card",
+  "main section .section-title",
+  "#werk-aantal",
+  "#werk article",
+  "#contact > p",
+  "main.landing > section > h2",
+  "main.landing > section > .grid",
+  "main.landing > section > ul",
+  "main.landing .pdfpages > *",
+  "main.landing .bc-tl > li",
+  "main.landing .bc-ph",
+  "main.landing .bc-vid-card",
+  "main.wrap > article > .blok",
+  "main.wrap > article > .kaart",
+  "main .nw-w",
+  "main .pv-card",
+  "footer > div > *"
+ ].join(",");
  var vh=window.innerHeight*.88;
- var items=gsap.utils.toArray(sel).filter(function(el){return !el.closest("details")&&el.getBoundingClientRect().top>vh;});
+ var items=gsap.utils.toArray(sel).filter(function(el){
+  return !el.closest("details")&&!el.closest(".tt,.ap,.ls")&&el.getBoundingClientRect().top>vh;
+ });
+ items=items.filter(function(el,idx,arr){
+  return arr.indexOf(el)===idx&&!arr.some(function(other){return other!==el&&other.contains(el);});
+ });
  if(!items.length)return;
  gsap.set(items,{autoAlpha:0,y:22});
  ScrollTrigger.batch(items,{start:"clamp(top 88%)",once:true,onEnter:function(b){
   gsap.to(b,{autoAlpha:1,y:0,duration:.55,ease:"power2.out",stagger:.07,overwrite:true,clearProps:"opacity,visibility,transform"});
  }});
- // Safety net: at the very bottom of the page, show anything still waiting (the last footer lines can sit past the last scroll position).
- ScrollTrigger.create({start:function(){return ScrollTrigger.maxScroll(window)-2;},once:true,onEnter:function(){
-  var left=items.filter(function(i){return gsap.getProperty(i,"autoAlpha")<1;});
-  if(left.length)gsap.to(left,{autoAlpha:1,y:0,duration:.55,ease:"power2.out",stagger:.07,overwrite:true,clearProps:"opacity,visibility,transform"});
- }});
- // Content reached by keyboard must never stay hidden.
+ var catchUp=function(){
+  var atEnd=window.scrollY+window.innerHeight>=document.documentElement.scrollHeight-80;
+  var lim=window.innerHeight*.95;
+  var left=items.filter(function(i){return gsap.getProperty(i,"autoAlpha")<1&&(atEnd||i.getBoundingClientRect().top<lim);});
+  if(left.length)gsap.to(left,{autoAlpha:1,y:0,duration:.45,ease:"power2.out",stagger:.05,overwrite:true,clearProps:"opacity,visibility,transform"});
+ };
+ ScrollTrigger.addEventListener("scrollEnd",catchUp);
  var reveal=function(e){var t=items.find(function(i){return i.contains(e.target);});if(t)gsap.set(t,{clearProps:"opacity,visibility,transform"});};
  document.addEventListener("focusin",reveal);
- return function(){document.removeEventListener("focusin",reveal);};
+ return function(){document.removeEventListener("focusin",reveal);ScrollTrigger.removeEventListener("scrollEnd",catchUp);};
 });
 }
 function start(){

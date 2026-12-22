@@ -7,7 +7,7 @@ body{font-family:var(--font-sans);font-size:15px;-webkit-font-smoothing:antialia
 #top>header,#inhoud>section{max-width:none}
 #inhoud>section{max-width:760px!important;padding-left:16px!important;padding-right:16px!important}
 #top>header>div{max-width:760px;padding-left:16px;padding-right:16px}
-h1{font-size:clamp(2.1rem,1.6rem + 2.4vw,3rem)!important;line-height:1.08!important;font-weight:800!important;letter-spacing:-.035em;color:var(--color-fg)}
+h1{font-size:clamp(2.1rem,1.6rem + 2.4vw,3rem)!important;line-height:1.08!important;font-weight:800!important;letter-spacing:-.035em;color:var(--color-fg);overflow-wrap:anywhere;hyphens:auto;min-width:0}
 #inhoud>section:first-child{padding-top:44px!important;grid-template-columns:1fr!important;gap:28px!important}
 #inhoud>section:first-child>*{grid-column:auto!important}
 #inhoud>section:first-child p{font-size:1.02rem;line-height:1.6}
@@ -26,9 +26,9 @@ dt{font-size:.75rem!important;text-transform:uppercase;letter-spacing:.06em;font
 .werk-nr{min-width:34px;height:34px;border-radius:10px;background:var(--color-fg);color:var(--color-bg);display:flex;align-items:center;justify-content:center;font-size:.85rem!important;font-weight:700}
 #werk h3{font-size:1.3rem!important;font-weight:750!important;letter-spacing:-.015em}
 #werk article p.text-base{font-size:.95rem;margin-top:6px!important}
-#werk article a.link-line,#contact a{color:var(--accent);min-height:40px}
+#werk article a.link-line,#contact a{color:var(--accent);min-height:44px}
 #werk article a.link-line{margin-right:14px}
-.link-line{background-image:none!important;transition:opacity .2s}.link-line:hover{opacity:.7}
+.link-line{background-image:none!important;transition:opacity .2s;display:inline-flex;align-items:center;min-height:44px}@media (hover:hover){.link-line:hover{opacity:.7}}.link-line:active{opacity:.7}
 #contact{padding-bottom:56px!important}
 footer{border-top:1px solid var(--color-line)}
 footer>div{max-width:760px}
@@ -79,8 +79,13 @@ body{font-size:.9375rem}
 html.dark #ts button,html.dark #ts .ts-sep{color:#fff}
 #ts button:disabled{opacity:.35;cursor:default}
 #ts button:focus-visible,#thm:focus-visible{outline:3px solid #ff2a3a;outline-offset:-3px;border-radius:8px}
-.wv-head nav a{display:inline-flex;align-items:center;min-height:44px;padding:0 4px;margin:0 -4px}
+.wv-head nav a{display:inline-flex;align-items:center;min-height:44px;padding:0 4px;margin:0 -4px;position:relative}
+/* Language link: original visual spacing ("NL | EN"); invisible hit area grows over the plain "NL |" / "| EN" text to 44px, never over the theme button */
+#ts{position:relative;z-index:1}.wv-head nav a::after{content:"";position:absolute;top:0;bottom:0;left:2px;width:44px}.wv-head nav b~a::after{left:auto;right:0}
 @media (max-width:359px){#top>header.wv-head{padding-left:12px;padding-right:12px}#thm{margin-right:-6px}}
 #top>header.wv-head{padding-top:14px;padding-bottom:4px}
 /* WCAG AA in dark mode: slightly lighter red for small text (same value as willemvroom.com) */
 html.dark{--accent:#e64545}html.dark .wv-head nav a{color:#e64545}html.dark a.dl,html.dark a.dl svg{color:#e64545!important}
+
+/* Brand link in header: 44px tap height without changing header height */
+#top>header.wv-head a.home{display:inline-flex;align-items:center;min-height:44px}
