@@ -7,20 +7,20 @@ html.dark{--goed:#4cc38a;--goed-bg:#0f2a1d;--slecht:#ff6b6b;--slecht-bg:#2e1414}
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
 .wrap{max-width:760px;margin:0 auto;padding:0 16px calc(96px + env(safe-area-inset-bottom));color:var(--color-fg);line-height:1.5}
 .wrap a{color:var(--accent);text-decoration:none;transition:opacity .2s}
-.wrap a:hover{opacity:.7}
+@media (hover:hover){.wrap a:hover{opacity:.7}}
 .wrap p{margin:0 0 12px}
 .wrap h1{margin:0 0 12px;font-size:clamp(2rem,1.5rem + 2.4vw,2.9rem);font-weight:800;letter-spacing:-.035em;line-height:1.08;text-wrap:balance}
 .wrap h2{font-size:clamp(1.45rem,1.2rem + 1.2vw,1.9rem);font-weight:800;letter-spacing:-.03em;line-height:1.2;margin:0}
 .wrap h3{font-size:1.15rem;font-weight:750;letter-spacing:-.015em;line-height:1.3;margin:0}
 .wrap button,.wrap input,.wrap select{font:inherit}
 .wrap button{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:8px 18px;border:1px solid currentColor;border-radius:999px;background:none;color:var(--accent);font-size:.875rem;font-weight:600;line-height:1.4;cursor:pointer;transition:background-color var(--snel),border-color var(--snel),color var(--snel),transform var(--snel)}
-.wrap button:hover:not(:disabled){background:var(--color-bg)}
+@media (hover:hover){.wrap button:hover:not(:disabled){background:var(--color-bg)}}
 .wrap button:active:not(:disabled){transform:scale(.97)}
 .wrap button:disabled{opacity:.4;cursor:default}
 .wrap button.primary{background:var(--color-fg);border-color:var(--color-fg);color:var(--color-bg)}
-.wrap button.primary:hover:not(:disabled){background:var(--accent);border-color:var(--accent);color:#fff}
-.wrap button.klein{min-height:36px;padding:4px 12px;font-size:.8125rem;border-color:var(--color-line);color:var(--color-muted)}
-.wrap button.klein:hover:not(:disabled){color:var(--accent);border-color:var(--accent)}
+@media (hover:hover){.wrap button.primary:hover:not(:disabled){background:var(--accent);border-color:var(--accent);color:#fff}}
+.wrap button.klein{min-height:44px;padding:6px 14px;font-size:.8125rem;border-color:var(--color-line);color:var(--color-muted)}
+@media (hover:hover){.wrap button.klein:hover:not(:disabled){color:var(--accent);border-color:var(--accent)}}
 .wrap :focus-visible{outline:3px solid var(--accent);outline-offset:3px}
 .wrap input[type=text],.wrap input[type=date],.wrap select{min-height:44px;width:100%;padding:10px 12px;border:1px solid var(--color-line);border-radius:10px;background:var(--color-bg);color:var(--color-fg);font-size:1rem;transition:border-color var(--snel),box-shadow var(--snel)}
 .wrap input[type=text]:focus,.wrap input[type=date]:focus,.wrap select:focus{border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 18%,transparent);outline:none}
@@ -62,7 +62,7 @@ html.dark .seg input:checked+span{background:var(--color-fg);color:var(--color-b
 /* inventaris */
 .inv-lijst{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,156px),1fr));gap:10px;margin:14px 0 18px}
 .inv{position:relative;display:grid;grid-template-columns:1fr auto;grid-template-areas:'ico vink' 'tekst tekst';align-items:start;gap:10px;padding:14px;border:1px solid var(--color-line);border-radius:16px;background:var(--card);cursor:pointer;font-weight:400!important;transition:border-color var(--snel),background-color var(--snel),transform var(--snel),box-shadow var(--snel);-webkit-tap-highlight-color:transparent}
-.inv:hover{border-color:color-mix(in srgb,var(--accent) 45%,var(--color-line))}
+@media (hover:hover){.inv:hover{border-color:color-mix(in srgb,var(--accent) 45%,var(--color-line))}}
 .inv:active{transform:scale(.985)}
 .inv input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
 .inv:has(input:focus-visible){outline:3px solid var(--accent);outline-offset:2px}
@@ -83,7 +83,7 @@ html.dark .seg input:checked+span{background:var(--color-fg);color:var(--color-b
 .chips-nav{display:flex;gap:6px;overflow-x:auto;padding:4px 0 12px;scrollbar-width:none;position:sticky;top:0;z-index:5;background:var(--color-bg);margin:0 -16px;padding-inline:16px}
 .chips-nav:empty{display:none}
 .chips-nav::-webkit-scrollbar{display:none}
-.chips-nav a{flex:0 0 auto;font-size:.8125rem;font-weight:600;padding:6px 12px;border-radius:999px;border:1px solid var(--color-line);color:var(--color-muted)!important;background:var(--card)}
+.chips-nav a{flex:0 0 auto;display:inline-flex;align-items:center;min-height:44px;font-size:.8125rem;font-weight:600;padding:6px 14px;border-radius:999px;border:1px solid var(--color-line);color:var(--color-muted)!important;background:var(--card)}
 .chips-nav a.klaar::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--goed);margin-right:6px;vertical-align:1px}
 .stappen-lijst{display:grid;gap:12px}
 .leeg{color:var(--color-muted);text-align:center;padding:28px 18px}
@@ -182,7 +182,7 @@ html.dark .seg input:checked+span{background:var(--color-fg);color:var(--color-b
 #info .kaart+.kaart{margin-top:12px}
 .wrap footer{display:flex;flex-direction:column;align-items:flex-start;gap:10px;margin-top:48px;padding:18px 0 8px;border-top:1px solid var(--color-line);font-size:.8125rem;color:var(--color-muted)}
 .wrap footer .footer-rij{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px 12px;width:100%}
-.wrap footer a.home{align-self:center;margin-top:2rem;font-weight:700;letter-spacing:-.01em;color:var(--color-fg)}
+.wrap footer a.home{align-self:center;margin-top:1.5rem;display:inline-flex;align-items:center;min-height:44px;font-weight:700;letter-spacing:-.01em;color:var(--color-fg)}
 html.dark .wrap footer a.home{color:#fff}
 
 @keyframes in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
@@ -202,7 +202,7 @@ html.dark .wrap footer a.home{color:#fff}
 .plak-rij{display:flex;gap:8px}
 .plak-rij input{flex:1;min-width:0}
 .plak-rij button{flex:0 0 auto;min-height:48px}
-.wrap button.tekstknop{display:inline;min-height:0;padding:0;border:0;border-radius:0;font-size:inherit;font-weight:600;color:var(--accent);text-decoration:underline;text-underline-offset:2px}
+.wrap button.tekstknop{display:inline-flex;align-items:center;min-height:44px;padding:0 4px;margin:-10px -4px;border:0;border-radius:6px;font-size:inherit;font-weight:600;color:var(--accent);text-decoration:underline;text-underline-offset:2px}
 .wrap .plak [data-actie=klembord]{display:block;margin-top:6px}
 .plak-status:empty{display:none}
 .plak-status{margin-top:12px;border-radius:12px;padding:12px 14px;background:var(--zacht);font-size:.9rem;animation:in .25s var(--rustig)}
@@ -270,6 +270,6 @@ html.dark .label-indicatie{color:#ffcf5a}
 .app-call{border-color:var(--accent)}
 .app-call h2{font-size:1.25rem;margin-bottom:6px}
 .wrap a.knop{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 18px;border-radius:999px;background:var(--color-fg);color:var(--color-bg);font-weight:600;font-size:.9375rem}
-.wrap a.knop:hover{background:var(--accent);color:#fff;opacity:1}
+@media (hover:hover){.wrap a.knop:hover{background:var(--accent);color:#fff;opacity:1}}
 .intro .app-call{margin:16px 0 0}
 .plan+.app-call{margin-top:16px}
