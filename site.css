@@ -79,8 +79,10 @@ body{font-size:.9375rem}
 html.dark #ts button,html.dark #ts .ts-sep{color:#fff}
 #ts button:disabled{opacity:.35;cursor:default}
 #ts button:focus-visible,#thm:focus-visible{outline:3px solid #ff2a3a;outline-offset:-3px;border-radius:8px}
-.wv-head nav a{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;padding:0;margin:0}
-@media (max-width:359px){#top>header.wv-head{padding-left:8px;padding-right:8px;gap:2px}#top>header.wv-head a.home{font-size:13.2px}.wv-head nav{gap:0}#thm{margin-right:0}}
+.wv-head nav a{display:inline-flex;align-items:center;min-height:44px;padding:0 4px;margin:0 -4px;position:relative}
+/* Language link: original visual spacing ("NL | EN"); invisible hit area grows over the plain "NL |" / "| EN" text to 44px, never over the theme button */
+#ts{position:relative;z-index:1}.wv-head nav a::after{content:"";position:absolute;top:0;bottom:0;left:2px;width:44px}.wv-head nav b~a::after{left:auto;right:0}
+@media (max-width:359px){#top>header.wv-head{padding-left:12px;padding-right:12px}#thm{margin-right:-6px}}
 #top>header.wv-head{padding-top:14px;padding-bottom:4px}
 /* WCAG AA in dark mode: slightly lighter red for small text (same value as willemvroom.com) */
 html.dark{--accent:#e64545}html.dark .wv-head nav a{color:#e64545}html.dark a.dl,html.dark a.dl svg{color:#e64545!important}
