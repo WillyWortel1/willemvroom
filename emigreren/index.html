@@ -1,145 +1,184 @@
-<!DOCTYPE html><html lang="nl"><head><meta name="robots" content="noindex"/><meta name="twitter:card" content="summary_large_image"><meta property="og:title" content="Emigreren"><meta property="og:image" content="https://og.grok.me/v1/card.png?host=emigreren.grok.me&amp;title=Emigreren&amp;color=0A0A0A"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta charSet="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><link rel="stylesheet" href="/emigreren/assets/styles-48lav73z.css" data-precedence="default"/><link rel="stylesheet" href="/emigreren/emigreren/styles.css?v=189" data-precedence="default"/><title>Emigreren</title><meta name="description" content="Stappenplan, afvinklijst en e-mails voor emigreren vanuit Nederland."/><meta name="theme-color" content="#ffffff"/><link rel="modulepreload" href="/emigreren/assets/index-DC_4gOmB.js"/><link rel="modulepreload" href="/emigreren/assets/routes-07DcxB5z.js"/><link rel="preload" as="script" href="/emigreren/emigreren/data.js?v=188"/><link rel="preload" as="script" href="/emigreren/emigreren/fiscal.js?v=188"/><link rel="preload" as="script" href="/emigreren/emigreren/app.js?v=188"/><link rel="icon" type="image/svg+xml" href="/emigreren/favicon.svg"/><link rel="manifest" href="/emigreren/__grok/manifest.webmanifest"/><link rel="apple-touch-icon" href="/emigreren/__grok/icon-180.png"/><script>try{if(localStorage.getItem("emigreren-theme")==="dark"){document.documentElement.classList.add("dark");document.documentElement.style.colorScheme="dark"}}catch(e){}</script><meta name="apple-mobile-web-app-title" content="Emigreren"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="grok-project-id" content="01a0f1ac-cbab-7ec1-9d4a-6b0bc882b8cc"><meta property="grok:app_id" content="01a0f1ac-cbab-7ec1-9d4a-6b0bc882b8cc"><meta property="x:creator" content="@willemvroom"><meta property="x:creator:id" content="60921481"><style id="stap-rood">.step-kicker,.step-bar>p.tiny{color:#c62828!important}html.dark .step-kicker,html.dark .step-bar>p.tiny{color:#ff7a7a!important}</style></head><body><!--$--><div>
-<header class="app-header">
-  <div class="header-row">
-    <div class="brand">
-      <span class="mark" aria-hidden="true">
-        <svg width="36" height="36" viewBox="0 0 20 20" fill="none">
-          <circle cx="10" cy="10" r="7.2" stroke="var(--primary-fg)" stroke-width="1.4"/>
-          <ellipse cx="10" cy="10" rx="3.2" ry="7.2" stroke="var(--primary-fg)" stroke-width="1.3"/>
-          <path d="M2.8 10h14.4M4 6.4h12M4 13.6h12" stroke="var(--primary-fg)" stroke-width="1.3" stroke-linecap="round"/>
-        </svg>
-      </span>
-      <h1>Emigreren</h1>
-    </div>
-    <div class="header-meta">
-      <button class="tab-icon" id="reload-app" type="button" title="Vernieuwen" aria-label="Vernieuwen">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M21 12a9 9 0 1 1-2.2-5.8"/>
-          <path d="M21 3v6h-6"/>
-        </svg>
-      </button>
-      <button class="icon-btn" id="theme-toggle" type="button" aria-label="Thema">
-        <svg class="icon-sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
-          <circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>
-        </svg>
-        <svg class="icon-moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" style="display:none">
-          <path d="M21 14.3A8.5 8.5 0 1 1 9.7 3a7 7 0 0 0 11.3 11.3z"/>
-        </svg>
-      </button>
-    </div>
-  </div>
-  <nav class="tabs">
-    <div class="step-switch">
-      <button type="button" class="switch-btn" data-wheel="-1" aria-label="Vorige pagina" disabled=""></button>
-      <button type="button" class="step active" data-tab="dossier"><span class="step-n">1</span><span class="step-l">Dossier</span></button>
-      <button type="button" class="switch-btn next" data-wheel="1" aria-label="Volgende pagina"></button>
-    </div><span class="tab-actions">
-      <button class="tab-reset" id="reset-data" type="button">Wissen</button>
-    </span>
-  </nav>
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Emigreren 2.0 — Stappenplan, tijdlijn &amp; voorbeeldmails — willemvroom.nl</title>
+<meta name="description" content="Praktisch stappenplan voor emigreren vanuit Nederland. Kies jouw situatie en vertrekdatum, vink stappen af en kopieer direct kant-en-klare opzegmails.">
+<link rel="canonical" href="https://willemvroom.nl/emigreren/">
+<meta name="theme-color" content="#f6f6f6">
+<link rel="icon" type="image/svg+xml" href="/emigreren/favicon.svg">
+<script src="/textsize.js?v=20261222-taptargets"></script>
+<link rel="stylesheet" href="/site.css?v=20261227">
+<link rel="stylesheet" href="/emigreren/app.css?v=20261227">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="nl_NL">
+<meta property="og:site_name" content="Willem Vroom">
+<meta property="og:url" content="https://willemvroom.nl/emigreren/">
+<meta property="og:title" content="Emigreren 2.0 — Praktisch stappenplan">
+<meta property="og:description" content="Kies jouw situatie en vertrekdatum, vink af wat je hebt geregeld en kopieer direct je opzegmails. 100% lokaal in je browser.">
+<meta property="og:image" content="https://willemvroom.nl/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<script>(function(){try{var t=localStorage.getItem("wv-theme");if(t==="dark"||(!t&&matchMedia("(prefers-color-scheme: dark)").matches)){document.documentElement.classList.add("dark");var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute("content","#0b0b0b");}}catch(e){}})();</script>
+</head>
+<body class="emig-page">
+<div id="top">
+<a class="skip" href="#inhoud">Naar inhoud</a>
+<header class="wv-head">
+<a href="/" class="home">willemvroom.nl</a>
+<nav aria-label="Hoofdnavigatie">
+<span id="ts" role="group" aria-label="Tekstgrootte"><button type="button" data-d="-1" aria-label="Kleinere tekst" class="ts-s">A</button><span class="ts-sep" aria-hidden="true">|</span><button type="button" data-d="1" aria-label="Grotere tekst" class="ts-l">A</button></span>
+<span class="wv-lang"><span class="wv-lang-cur" aria-current="page">NL</span><span class="wv-lang-sep" aria-hidden="true">|</span><a href="https://willemvroom.com/" hreflang="en" aria-label="English site (willemvroom.com)">EN</a></span>
+<button id="thm" type="button" aria-label="Wissel thema"><svg class="moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+</nav>
 </header>
-<main id="view"><article class="card card-dossier">
-        <p class="step-kicker">Stap 1 van 8</p>
-        <h2 class="page-title">Dossier</h2>
-        <details class="fold">
-          <summary><h3>Bestemming</h3></summary>
-          <div class="pair">
-            <div>
-              <label class="field">Bestemming</label>
-              <select id="bestemming" class="dest-select"><option value="" selected="">Kies een bestemming</option><optgroup label="EU, EER en Zwitserland"><option value="be">België</option><option value="bg">Bulgarije</option><option value="cy">Cyprus</option><option value="dk">Denemarken</option><option value="de">Duitsland</option><option value="ee">Estland</option><option value="fi">Finland</option><option value="fr">Frankrijk</option><option value="gr">Griekenland</option><option value="hu">Hongarije</option><option value="ie">Ierland</option><option value="is">IJsland</option><option value="it">Italië</option><option value="hr">Kroatië</option><option value="lv">Letland</option><option value="li">Liechtenstein</option><option value="lt">Litouwen</option><option value="lu">Luxemburg</option><option value="mt">Malta</option><option value="no">Noorwegen</option><option value="at">Oostenrijk</option><option value="pl">Polen</option><option value="pt">Portugal</option><option value="ro">Roemenië</option><option value="si">Slovenië</option><option value="sk">Slowakije</option><option value="es">Spanje</option><option value="cz">Tsjechië</option><option value="se">Zweden</option><option value="ch">Zwitserland</option><option value="eu">Ander EU-/EER-land</option></optgroup><optgroup label="Buiten de EU"><option value="af">Afghanistan</option><option value="al">Albanië</option><option value="dz">Algerije</option><option value="ad">Andorra</option><option value="ao">Angola</option><option value="ag">Antigua en Barbuda</option><option value="ar">Argentinië</option><option value="am">Armenië</option><option value="aw">Aruba</option><option value="au">Australië</option><option value="az">Azerbeidzjan</option><option value="bs">Bahama’s</option><option value="bh">Bahrein</option><option value="bd">Bangladesh</option><option value="bb">Barbados</option><option value="by">Belarus</option><option value="bz">Belize</option><option value="bj">Benin</option><option value="bt">Bhutan</option><option value="bo">Bolivia</option><option value="ba">Bosnië en Herzegovina</option><option value="bw">Botswana</option><option value="br">Brazilië</option><option value="bn">Brunei</option><option value="bf">Burkina Faso</option><option value="bi">Burundi</option><option value="kh">Cambodja</option><option value="ca">Canada</option><option value="bq">Caribisch Nederland</option><option value="cf">Centraal-Afrikaanse Republiek</option><option value="cl">Chili</option><option value="cn">China</option><option value="co">Colombia</option><option value="km">Comoren</option><option value="cg">Congo-Brazzaville</option><option value="cd">Congo-Kinshasa</option><option value="cr">Costa Rica</option><option value="cu">Cuba</option><option value="cw">Curaçao</option><option value="dj">Djibouti</option><option value="dm">Dominica</option><option value="do">Dominicaanse Republiek</option><option value="ec">Ecuador</option><option value="eg">Egypte</option><option value="sv">El Salvador</option><option value="gq">Equatoriaal-Guinea</option><option value="er">Eritrea</option><option value="sz">Eswatini</option><option value="et">Ethiopië</option><option value="fj">Fiji</option><option value="ph">Filipijnen</option><option value="ga">Gabon</option><option value="gm">Gambia</option><option value="ge">Georgië</option><option value="gh">Ghana</option><option value="gd">Grenada</option><option value="gt">Guatemala</option><option value="gn">Guinee</option><option value="gw">Guinee-Bissau</option><option value="gy">Guyana</option><option value="ht">Haïti</option><option value="hn">Honduras</option><option value="hk">Hongkong</option><option value="in">India</option><option value="id">Indonesië</option><option value="iq">Irak</option><option value="ir">Iran</option><option value="il">Israël</option><option value="ci">Ivoorkust</option><option value="jm">Jamaica</option><option value="jp">Japan</option><option value="ye">Jemen</option><option value="jo">Jordanië</option><option value="cv">Kaapverdië</option><option value="cm">Kameroen</option><option value="kz">Kazachstan</option><option value="ke">Kenia</option><option value="kg">Kirgizië</option><option value="ki">Kiribati</option><option value="kw">Koeweit</option><option value="xk">Kosovo</option><option value="la">Laos</option><option value="ls">Lesotho</option><option value="lb">Libanon</option><option value="lr">Liberia</option><option value="ly">Libië</option><option value="mo">Macau</option><option value="mg">Madagaskar</option><option value="mw">Malawi</option><option value="mv">Maldiven</option><option value="my">Maleisië</option><option value="ml">Mali</option><option value="ma">Marokko</option><option value="mh">Marshalleilanden</option><option value="mr">Mauritanië</option><option value="mu">Mauritius</option><option value="mx">Mexico</option><option value="fm">Micronesië</option><option value="md">Moldavië</option><option value="mc">Monaco</option><option value="mn">Mongolië</option><option value="me">Montenegro</option><option value="mz">Mozambique</option><option value="mm">Myanmar</option><option value="na">Namibië</option><option value="nr">Nauru</option><option value="np">Nepal</option><option value="ni">Nicaragua</option><option value="nz">Nieuw-Zeeland</option><option value="ne">Niger</option><option value="ng">Nigeria</option><option value="kp">Noord-Korea</option><option value="mk">Noord-Macedonië</option><option value="ug">Oeganda</option><option value="ua">Oekraïne</option><option value="uz">Oezbekistan</option><option value="om">Oman</option><option value="tl">Oost-Timor</option><option value="pw">Palau</option><option value="ps">Palestijnse gebieden</option><option value="pa">Panama</option><option value="pg">Papoea-Nieuw-Guinea</option><option value="py">Paraguay</option><option value="pe">Peru</option><option value="qa">Qatar</option><option value="ru">Rusland</option><option value="rw">Rwanda</option><option value="kn">Saint Kitts en Nevis</option><option value="lc">Saint Lucia</option><option value="vc">Saint Vincent en de Grenadines</option><option value="sb">Salomonseilanden</option><option value="ws">Samoa</option><option value="sm">San Marino</option><option value="st">Sao Tomé en Principe</option><option value="sa">Saoedi-Arabië</option><option value="sn">Senegal</option><option value="rs">Servië</option><option value="sc">Seychellen</option><option value="sl">Sierra Leone</option><option value="sg">Singapore</option><option value="sx">Sint Maarten</option><option value="sd">Soedan</option><option value="so">Somalië</option><option value="lk">Sri Lanka</option><option value="sr">Suriname</option><option value="sy">Syrië</option><option value="tj">Tadzjikistan</option><option value="tw">Taiwan</option><option value="tz">Tanzania</option><option value="th">Thailand</option><option value="tg">Togo</option><option value="to">Tonga</option><option value="tt">Trinidad en Tobago</option><option value="td">Tsjaad</option><option value="tn">Tunesië</option><option value="tr">Turkije</option><option value="tm">Turkmenistan</option><option value="tv">Tuvalu</option><option value="uy">Uruguay</option><option value="vu">Vanuatu</option><option value="va">Vaticaanstad</option><option value="ve">Venezuela</option><option value="gb">Verenigd Koninkrijk</option><option value="ae">Verenigde Arabische Emiraten</option><option value="us">Verenigde Staten</option><option value="vn">Vietnam</option><option value="zm">Zambia</option><option value="zw">Zimbabwe</option><option value="za">Zuid-Afrika</option><option value="kr">Zuid-Korea</option><option value="ss">Zuid-Soedan</option><option value="world">Ander land buiten de EU</option></optgroup></select>
-            </div>
-            <div><label class="field">Vertrekdatum</label><input type="date" data-profile="datum" value=""></div>
-          </div>
-        </details>
-        <details class="fold">
-          <summary><h3>Persoon</h3></summary>
-          <label class="field">Voornaam</label><input type="text" data-profile="voornaam" value="">
-          <label class="field">Achternaam</label><input type="text" data-profile="naam" value="">
-          <label class="field">Geboortedatum (dd-mm-jjjj)</label><input type="text" data-profile="geboortedatum" value="">
-          <label class="field">E-mail</label><input type="email" data-profile="email" value="">
-          <label class="field">Telefoon</label><input type="tel" data-profile="telefoon" value="">
-        </details>
-        <details class="fold">
-          <summary><h3>Adres Nederland</h3></summary>
-          <label class="field">Straat en huisnummer</label><input type="text" data-profile="straat" value="">
-          <label class="field">Postcode</label><input type="text" data-profile="postcode" value="">
-          <label class="field">Plaats</label><input type="text" data-profile="plaats" value="">
-          <label class="field">Land</label><input type="text" data-profile="land" value="Nederland">
-          <label class="field">BSN (alleen lokaal op dit apparaat)</label><input type="text" data-profile="bsn" value="">
-        </details>
-        <details class="fold">
-          <summary><h3>Adres buitenland</h3></summary>
-          <label class="field">Straat en huisnummer</label><input type="text" data-profile="straat_buitenland" value="">
-          <label class="field">Postcode</label><input type="text" data-profile="postcode_buitenland" value="">
-          <label class="field">Plaats</label><input type="text" data-profile="plaats_buitenland" value="">
-          <label class="field">Land</label><input type="text" data-profile="land_buitenland" value="">
-          <label class="field">E-mail</label><input type="email" data-profile="email_buitenland" value="">
-          <label class="field">Telefoon</label><input type="tel" data-profile="telefoon_buitenland" value="">
-        </details>
-        <details class="fold">
-          <summary><h3>Gegevens partner</h3></summary>
-          <label class="field">Naam partner</label><input type="text" data-profile="partner_naam" value="">
-          <label class="field">Geboortedatum partner (dd-mm-jjjj)</label><input type="text" data-profile="partner_geboortedatum" value="">
-          <label class="field">E-mail partner</label><input type="email" data-profile="partner_email" value="">
-          <label class="field">Telefoon partner</label><input type="tel" data-profile="partner_telefoon" value="">
-        </details>
-        <details class="fold">
-          <summary><h3>Gegevens kinderen</h3></summary>
-          <label class="field">Namen</label><input type="text" data-profile="kinderen_namen" value="">
-          <label class="field">Geboortedata (dd-mm-jjjj)</label><input type="text" data-profile="kinderen_geboortedata" value="">
-          <label class="field">School / opvang in NL</label><input type="text" data-profile="school" value="">
-        </details>
-        <details class="fold">
-          <summary><h3>Documenten</h3></summary>
-          <label class="field">Documentenmap · 0/10 in bezit</label>
-      <div class="doc-list"><label class="doc-row"><input type="checkbox" data-doc="paspoort"><span>Paspoort (geldig)</span></label><label class="doc-row"><input type="checkbox" data-doc="idkaart"><span>ID-kaart</span></label><label class="doc-row"><input type="checkbox" data-doc="rijbewijs"><span>Rijbewijs</span></label><label class="doc-row"><input type="checkbox" data-doc="uittreksel"><span>Uittreksel BRP / bewijs uitschrijving</span></label><label class="doc-row"><input type="checkbox" data-doc="apostille"><span>Apostille / legalisatie</span></label><label class="doc-row"><input type="checkbox" data-doc="huurkoop"><span>Huurcontract of eigendomsakte NL</span></label><label class="doc-row"><input type="checkbox" data-doc="akte_bestemming"><span>Huur of koop ter bestemming</span></label><label class="doc-row"><input type="checkbox" data-doc="polis"><span>Zorgpolis + opzegbevestiging</span></label><label class="doc-row"><input type="checkbox" data-doc="jaaropgave"><span>Jaaropgaven / vermogensoverzicht</span></label><label class="doc-row"><input type="checkbox" data-doc="volmacht"><span>Notariële volmacht</span></label></div>
-      <p class="tiny">Alleen afvinken wat je fysiek of gescand hebt. Niets wordt geüpload.</p>
-        </details>
-        <details class="fold">
-          <summary><h3>Reis</h3></summary>
-          <div class="route-map"><p class="muted">Kies een bestemming. Dan verschijnt de route vanuit Nederland.</p></div>
-        </details>
-        <details class="fold">
-          <summary><h3>Situatie</h3></summary>
-          <div class="checks">
-            <label><input type="checkbox" data-flag="woning"> Woning in NL houden</label>
-            <label><input type="checkbox" data-flag="auto"> Auto</label>
-            <label><input type="checkbox" data-flag="camper"> Camper</label>
-            <label><input type="checkbox" data-flag="caravan"> Caravan</label>
-            <label><input type="checkbox" data-flag="boot"> Boot</label>
-            <label><input type="checkbox" data-flag="trailer"> Trailer</label>
-            <label><input type="checkbox" data-flag="huisdier"> Huisdier</label>
-            <label><input type="checkbox" data-flag="uitkering"> Uitkering uit NL</label>
-            <label><input type="checkbox" data-flag="pensioen"> NL-pensioen of lijfrente</label>
-            <label><input type="checkbox" data-flag="vermogen"> Aanzienlijk box 3-vermogen</label>
-            <label><input type="checkbox" data-flag="crypto"> Crypto in privé</label>
-            <label><input type="checkbox" data-flag="ab"> BV / aanmerkelijk belang</label>
-            <label><input type="checkbox" data-flag="onderneming"> Eenmanszaak / KvK-inschrijving</label>
-            <label><input type="checkbox" data-flag="partner"> Partner</label>
-            <label><input type="checkbox" data-flag="kinderen"> Kinderen</label>
-            <label><input type="checkbox" data-flag="werkgever"> Werkgever in NL</label>
-          </div>
-          
-          
-          
-        </details>
-        <details class="fold">
-          <summary><h3>Meenemen</h3></summary>
-          <label class="field">Meenemen</label>
-      <div class="row-actions">
-        <button class="btn small" type="button" data-export-json="">Dossier-bestand</button>
-        <button class="btn ghost small" type="button" data-print-dossier="">Print / PDF</button>
-        <button class="btn ghost small" type="button" data-export-ics="">Agenda (.ics)</button>
-      </div>
-      <label class="tiny" style="display:block;margin-top:8px">Ander apparaat: kies het gedownloade bestand.
-        <input type="file" accept="application/json,.json" data-import-json="" style="display:block;margin-top:6px">
-      </label>
-        </details>
-        <details class="fold">
-          <summary><h3>Notities</h3></summary>
-          <textarea id="notes"></textarea>
-        </details>
-        <p class="page-clear"><button class="text-btn" type="button" data-clear-page="">Wissen</button></p>
-      </article><div class="step-bar"><p class="tiny">Stap 1 van 8 · Dossier</p><div class="row-actions"><span></span><button class="btn" type="button" data-go="plan">2. Fasen →</button></div></div></main>
-<p class="site-footer"><a href="https://www.willemvroom.nl" target="_blank" rel="noopener">willemvroom.nl</a>Geen cookies, geen tracking. <a href="/privacy/" style="text-decoration:underline;text-underline-offset:2px">Privacyverklaring</a></p>
-</div><!--/$--><script data-tsr-stream-part="">(self.$R=self.$R||{})["tsr"]=[];self.$_TSR={h(){this.hydrated=!0,this.c()},e(){this.streamEnded=!0,this.c()},c(){this.hydrated&&this.streamEnded&&(delete self.$_TSR,delete self.$R.tsr)},p(e){this.initialized?e():this.buffer.push(e)},buffer:[]};$_TSR.router=($R=>$R[0]={manifest:$R[1]={routes:$R[2]={__root__:$R[3]={preloads:$R[4]=["/emigreren/assets/index-DC_4gOmB.js"],scripts:$R[5]=[$R[6]={attrs:$R[7]={type:"module",async:!0,src:"/emigreren/assets/index-DC_4gOmB.js"}}]},"/":$R[8]={preloads:$R[9]=["/emigreren/assets/routes-07DcxB5z.js"]}}},matches:$R[10]=[$R[11]={i:"__root__ ",u:1792492206784,s:"success",ssr:!0},$R[12]={i:"  ",u:1792492206784,s:"success",ssr:!0}]})($R["tsr"]);$_TSR.e();{let s=document.currentScript,p;while((p=s.previousElementSibling)&&p.hasAttribute('data-tsr-stream-part'))p.remove();s.remove()}</script><script type="module" async="" src="/emigreren/assets/index-DC_4gOmB.js"></script><script>document.currentScript.remove();/*$tsr-stream-boundary*/</script></body></html>
+
+<main id="inhoud" class="emig-main">
+<section class="emig-hero">
+<div class="emig-hero-top">
+<span class="wv-badge wv-badge-accent">Versie 2.0</span>
+<a href="/emigreren/oud/" class="emig-archive-link">Versie 1.0 (archief)</a>
+</div>
+<h1>Emigreren 2.0</h1>
+<p class="emig-lead">Kies jouw situatie en vertrekdatum, vink stap voor stap af wat je regelt en kopieer direct je opzegmails. Alles blijft privé in je eigen browser.</p>
+</section>
+
+<section class="emig-card" aria-labelledby="stap1-t">
+<div class="emig-section-head">
+<span class="emig-step-num">Stap 1</span>
+<h2 id="stap1-t">Jouw situatie</h2>
+</div>
+
+<div class="emig-grid-2">
+<div class="emig-field">
+<span class="emig-label" id="regio-lbl">Bestemming</span>
+<div class="emig-seg" role="group" aria-labelledby="regio-lbl">
+<button type="button" class="emig-seg-btn" data-region="eu" aria-pressed="true">EU / EER / Zwitserland</button>
+<button type="button" class="emig-seg-btn" data-region="non-eu" aria-pressed="false">Buiten de EU</button>
+</div>
+</div>
+
+<div class="emig-field">
+<label class="emig-label" for="emig-date">Vertrekdatum <span class="emig-opt">(optioneel)</span></label>
+<input id="emig-date" type="date" class="emig-input">
+</div>
+</div>
+
+<div class="emig-field emig-mt-16">
+<label class="emig-label" for="emig-country">Land <span class="emig-opt">(optioneel, voor extra tip)</span></label>
+<select id="emig-country" class="emig-input">
+<option value="">Algemeen — geen specifiek land</option>
+<option value="es">Spanje</option>
+<option value="pt">Portugal</option>
+<option value="ch">Zwitserland</option>
+<option value="be">België</option>
+<option value="de">Duitsland</option>
+<option value="us">Verenigde Staten</option>
+<option value="ae">VAE (Dubai / Abu Dhabi)</option>
+<option value="other">Ander land</option>
+</select>
+</div>
+
+<p id="country-tip" class="emig-tip" hidden></p>
+
+<div class="emig-field emig-mt-16">
+<span class="emig-label" id="flags-lbl">Geldt dit voor jou?</span>
+<div class="emig-chips" role="group" aria-labelledby="flags-lbl">
+<button type="button" class="emig-chip" data-flag="partner" aria-pressed="false">Partner / gezin</button>
+<button type="button" class="emig-chip" data-flag="kids" aria-pressed="false">Kinderen (&lt;18)</button>
+<button type="button" class="emig-chip" data-flag="business" aria-pressed="false">Onderneming / BV</button>
+<button type="button" class="emig-chip" data-flag="pension" aria-pressed="false">Pensioen of AOW</button>
+<button type="button" class="emig-chip" data-flag="ownHome" aria-pressed="false">Koopwoning in NL</button>
+<button type="button" class="emig-chip" data-flag="rentHome" aria-pressed="true">Huurwoning in NL</button>
+<button type="button" class="emig-chip" data-flag="car" aria-pressed="false">Auto meenemen</button>
+<button type="button" class="emig-chip" data-flag="benefits" aria-pressed="false">Toeslagen</button>
+</div>
+</div>
+</section>
+
+<section class="emig-progress-card" aria-label="Voortgang en filters">
+<div class="emig-progress-top">
+<p id="plan-summary" class="emig-summary" aria-live="polite">Jouw plan: 0 stappen (0 afgevinkt)</p>
+<span id="plan-pct" class="emig-pct">0%</span>
+</div>
+<div class="emig-bar" aria-hidden="true"><div id="plan-bar-fill" class="emig-bar-fill"></div></div>
+<div class="emig-controls">
+<div class="emig-filters" role="group" aria-label="Filter stappen">
+<button type="button" class="emig-filter-btn" data-filter="all" aria-pressed="true">Alle</button>
+<button type="button" class="emig-filter-btn" data-filter="todo" aria-pressed="false">Nog te doen</button>
+<button type="button" class="emig-filter-btn" data-filter="done" aria-pressed="false">Afgevinkt</button>
+</div>
+<div class="emig-actions">
+<a href="#brieven" class="emig-action-btn">Voorbeeldmails</a>
+<button type="button" id="btn-print" class="emig-action-btn">Print / PDF</button>
+<button type="button" id="btn-reset" class="emig-action-btn emig-action-danger">Reset</button>
+</div>
+</div>
+</section>
+
+<section id="stappenplan" class="emig-timeline" aria-labelledby="stap2-t">
+<div class="emig-section-head emig-section-head-plain">
+<span class="emig-step-num">Stap 2</span>
+<h2 id="stap2-t">Jouw stappenplan</h2>
+</div>
+<div id="phases-root"></div>
+<p id="empty-filter-msg" class="emig-empty" hidden>Geen stappen in dit filter. Kies <strong>Alle</strong> om het volledige plan te zien.</p>
+</section>
+
+<section id="brieven" class="emig-card emig-mt-32" aria-labelledby="stap3-t">
+<div class="emig-section-head">
+<span class="emig-step-num">Stap 3</span>
+<h2 id="stap3-t">Voorbeeldmails &amp; brieven</h2>
+</div>
+<p class="emig-sub">Vul optioneel je gegevens in — alle sjablonen passen zich direct aan en verlaten je browser nooit.</p>
+
+<div class="emig-grid-2 emig-mt-16">
+<div class="emig-field">
+<label class="emig-label" for="tpl-name">Jouw naam</label>
+<input id="tpl-name" type="text" class="emig-input" placeholder="Bijv. Jan de Vries" autocomplete="name">
+</div>
+<div class="emig-field">
+<label class="emig-label" for="tpl-old-addr">Huidig Nederlands adres</label>
+<input id="tpl-old-addr" type="text" class="emig-input" placeholder="Straat 12, 1234 AB Plaats">
+</div>
+<div class="emig-field">
+<label class="emig-label" for="tpl-new-addr">Nieuw land / adres</label>
+<input id="tpl-new-addr" type="text" class="emig-input" placeholder="Bijv. Valencia, Spanje">
+</div>
+<div class="emig-field">
+<label class="emig-label" for="tpl-date-mirror">Vertrekdatum</label>
+<input id="tpl-date-mirror" type="date" class="emig-input">
+</div>
+</div>
+
+<div class="emig-tpl-tabs" role="tablist" aria-label="Kies een voorbeeldmail" id="tpl-tabs"></div>
+
+<div class="emig-tpl-box" role="tabpanel" id="tpl-panel">
+<div class="emig-tpl-head">
+<div>
+<p class="emig-tpl-subj-lbl">Onderwerp</p>
+<p id="tpl-subject" class="emig-tpl-subj"></p>
+</div>
+<button type="button" id="btn-copy-tpl" class="btn-primary emig-copy-btn">Kopieer tekst</button>
+</div>
+<pre id="tpl-body" class="emig-tpl-body"></pre>
+<p id="copy-status" class="emig-copy-status" role="status" aria-live="polite"></p>
+</div>
+</section>
+</main>
+
+<footer class="wv-foot emig-foot">
+<p class="emig-disclaimer">Indicatieve checklist op basis van officiële Nederlandse richtlijnen (gecontroleerd december 2026). Controleer bij complexe fiscale, pensioen- of visumvragen altijd de officiële bron of een adviseur.</p>
+<p class="emig-foot-links">
+<a href="/">willemvroom.nl</a>
+<span aria-hidden="true">·</span>
+<a href="/privacy/">Privacy</a>
+<span aria-hidden="true">·</span>
+<a href="/emigreren/oud/">Versie 1.0 (archief)</a>
+</p>
+</footer>
+</div>
+<script src="/site.js?v=20261227" defer></script>
+<script src="/emigreren/app.js?v=20261227" defer></script>
+</body>
+</html>
