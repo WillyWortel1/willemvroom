@@ -152,7 +152,48 @@
       sourceLabel: "RDW Voertuig exporteren",
       sourceUrl: "https://www.rdw.nl/invoeren-exporteren-doorvoeren/voertuig-exporteren",
       offsetDays: -30,
-      when: function (s) { return s.flags.car; }
+      when: function (s) { return s.flags.car && !s.flags.camper; }
+    },
+    {
+      id: "camper-papieren",
+      phase: "p1",
+      title: "Papieren van de camper verzamelen",
+      desc: "Vraag in het land van bestemming welke documenten je nodig hebt voordat je de camper bij de RDW afmeldt. Een Certificaat van Overeenstemming (CvO) vraag je bij de fabrikant, niet bij de RDW. Bij een omgebouwde camper kan dat land ook papieren van de opbouw vragen.",
+      sourceLabel: "RDW Certificaat van Overeenstemming",
+      sourceUrl: "https://www.rdw.nl/paginas/certificaat-van-overeenstemming-aanvragen",
+      offsetDays: -140,
+      when: function (s) { return s.flags.camper; }
+    },
+    {
+      id: "camper-rdw",
+      phase: "p2",
+      title: "Camper uitvoeren bij de RDW",
+      desc: "Meld de camper af bij een RDW-balie of erkend exportbedrijf en lever de kentekenplaten in. Pas daarna stoppen verzekeringsplicht, APK-plicht en wegenbelasting. Daarna mag je nog 14 dagen in Nederland rijden met een wit exportkenteken; voor een kampeerauto zijn dan verzekering en een geldige APK nodig. Gaat het voertuig naar een land buiten de EU of de EVA? Doe dan ook aangifte van uitvoer bij de Douane.",
+      sourceLabel: "RDW Voertuig exporteren",
+      sourceUrl: "https://www.rdw.nl/invoeren-exporteren-doorvoeren/voertuig-exporteren",
+      offsetDays: -30,
+      when: function (s) { return s.flags.camper && !s.flags.car; }
+    },
+    {
+      id: "camper-en-auto-rdw",
+      phase: "p2",
+      title: "Camper en auto uitvoeren bij de RDW",
+      desc: "Meld beide voertuigen af bij een RDW-balie of erkend exportbedrijf en lever de kentekenplaten in. Pas daarna stoppen verzekeringsplicht, APK-plicht en wegenbelasting. Daarna mag je nog 14 dagen in Nederland rijden met een wit exportkenteken; voor een personen-, bedrijfs- of kampeerauto zijn dan verzekering en een geldige APK nodig. Gaan ze naar een land buiten de EU of de EVA? Doe dan ook aangifte van uitvoer bij de Douane.",
+      sourceLabel: "RDW Voertuig exporteren",
+      sourceUrl: "https://www.rdw.nl/invoeren-exporteren-doorvoeren/voertuig-exporteren",
+      offsetDays: -30,
+      when: function (s) { return s.flags.camper && s.flags.car; }
+    },
+    {
+      id: "camper-verzekering",
+      phase: "p2",
+      title: "Camperverzekering nagaan en schadevrije jaren vastleggen",
+      desc: "Vraag je verzekeraar wat er met de camperverzekering gebeurt als je emigreert, en vraag een verklaring van je schadevrije jaren voor de verzekeraar in je nieuwe land. Zeg de polis pas op als de dekking in het buitenland rond is, en niet eerder dan nodig als je na de RDW-export nog met een exportkenteken rijdt.",
+      sourceLabel: "RDW Voertuig exporteren",
+      sourceUrl: "https://www.rdw.nl/invoeren-exporteren-doorvoeren/voertuig-exporteren",
+      mailId: "voertuig",
+      offsetDays: -40,
+      when: function (s) { return s.flags.camper; }
     },
     {
       id: "abo-energie",
@@ -240,7 +281,47 @@
       sourceLabel: "RDW & BPM-teruggaaf",
       sourceUrl: "https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/themaoverstijgend/programmas_en_formulieren/verzoek-teruggaaf-bpm-motorrijtuig-status-export-rdw",
       offsetDays: 30,
-      when: function (s) { return s.flags.car || s.region === "non-eu"; }
+      when: function (s) { return !s.flags.camper && (s.flags.car || s.region === "non-eu"); }
+    },
+    {
+      id: "camper-registreren",
+      phase: "p4",
+      title: "Camper in het buitenland registreren",
+      desc: "Zet de camper op het kenteken van je nieuwe land en neem het exportbewijs en de kentekencard mee. Voor mogelijke BPM-teruggaaf moet een gebruikt voertuig binnen 13 weken na de RDW-exportstatus zijn geregistreerd in een ander EU-land of in IJsland, Liechtenstein of Noorwegen. De Belastingdienst noemt personenauto, bestelauto of motor: check of jouw camper daaronder valt.",
+      sourceLabel: "Belastingdienst BPM-teruggaaf",
+      sourceUrl: "https://www.belastingdienst.nl/wps/wcm/connect/nl/bpm/content/teruggaaf-bpm-export-gebruikt-motorrijtuig",
+      offsetDays: 30,
+      when: function (s) { return s.flags.camper && !s.flags.car && s.region !== "non-eu"; }
+    },
+    {
+      id: "camper-registreren-rijbewijs",
+      phase: "p4",
+      title: "Camper in het buitenland registreren & rijbewijs checken",
+      desc: "Zet de camper op het kenteken van je nieuwe land en neem het exportbewijs en de kentekencard mee. BPM-teruggaaf geldt alleen bij registratie in een ander EU-land of in IJsland, Liechtenstein of Noorwegen, binnen 13 weken. Woon je buiten de EU/EER, check dan via de RDW of je je Nederlandse rijbewijs moet omwisselen of verlengen.",
+      sourceLabel: "RDW rijbewijs buitenland",
+      sourceUrl: "https://www.rdw.nl/het-rijbewijs/aanvragen-of-verlengen/nederlands-rijbewijs-verlengen-vanuit-het-buitenland",
+      offsetDays: 30,
+      when: function (s) { return s.flags.camper && !s.flags.car && s.region === "non-eu"; }
+    },
+    {
+      id: "camper-auto-registreren",
+      phase: "p4",
+      title: "Camper en auto in het buitenland registreren",
+      desc: "Zet beide voertuigen op het kenteken van je nieuwe land en neem per voertuig het exportbewijs en de kentekencard mee. Voor mogelijke BPM-teruggaaf moet een gebruikt voertuig binnen 13 weken na de RDW-exportstatus zijn geregistreerd in een ander EU-land of in IJsland, Liechtenstein of Noorwegen. De Belastingdienst noemt personenauto, bestelauto of motor: check of de camper daaronder valt.",
+      sourceLabel: "Belastingdienst BPM-teruggaaf",
+      sourceUrl: "https://www.belastingdienst.nl/wps/wcm/connect/nl/bpm/content/teruggaaf-bpm-export-gebruikt-motorrijtuig",
+      offsetDays: 30,
+      when: function (s) { return s.flags.camper && s.flags.car && s.region !== "non-eu"; }
+    },
+    {
+      id: "camper-auto-registreren-rijbewijs",
+      phase: "p4",
+      title: "Camper en auto registreren & rijbewijs checken",
+      desc: "Zet beide voertuigen op het kenteken van je nieuwe land. BPM-teruggaaf geldt alleen bij registratie in een ander EU-land of in IJsland, Liechtenstein of Noorwegen, binnen 13 weken. Check via de RDW of je je Nederlandse rijbewijs vanuit het buitenland moet omwisselen of verlengen.",
+      sourceLabel: "RDW rijbewijs buitenland",
+      sourceUrl: "https://www.rdw.nl/het-rijbewijs/aanvragen-of-verlengen/nederlands-rijbewijs-verlengen-vanuit-het-buitenland",
+      offsetDays: 30,
+      when: function (s) { return s.flags.camper && s.flags.car && s.region === "non-eu"; }
     },
 
     // Fase 5: Eerste jaar na vertrek
@@ -320,6 +401,14 @@
       }
     },
     {
+      id: "voertuig",
+      label: "Voertuigverzekering",
+      subject: function (d) { return "Opzegging voertuigverzekering wegens emigratie en verklaring schadevrije jaren"; },
+      body: function (d) {
+        return ["Geachte heer/mevrouw,", "", "Per " + d.date + " emigreer ik naar " + d.newAddr + ". Graag hoor ik wat dit betekent voor mijn verzekering van de camper en/of auto, en per welke datum de polis kan eindigen.", "", "Wilt u mij een verklaring van mijn schadevrije jaren sturen, zodat ik die aan de verzekeraar in mijn nieuwe land kan geven?", "", "Met vriendelijke groet,", d.name, "Huidig adres: " + d.oldAddr].join("\n");
+      }
+    },
+    {
       id: "werk",
       label: "Werkgever / opdrachtgevers",
       subject: function (d) { return "Verhuizing naar het buitenland per " + d.date; },
@@ -342,6 +431,7 @@
         ownHome: false,
         rentHome: true,
         car: false,
+        camper: false,
         benefits: false
       },
       checked: {},
