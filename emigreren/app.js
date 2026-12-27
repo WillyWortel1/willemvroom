@@ -21,8 +21,37 @@
     be: "België: meld je binnen 8 werkdagen na aankomst bij de Belgische gemeente voor je verblijfsdocument en kies direct een ziekenfonds (mutualiteit).",
     de: "Duitsland: doe binnen 14 dagen je Anmeldung bij het Bürgeramt; met dat bewijs krijg je automatisch je Steuer-ID en kun je een Duitse bankrekening openen.",
     us: "Verenigde Staten: controleer ruim vooraf welk visum geldt, vraag na aankomst je Social Security Number (SSN) aan en let op de Amerikaanse aangifteplicht (IRS).",
-    ae: "VAE (Dubai/Abu Dhabi): regel je residence visa en Emirates ID via werkgever of eigen bedrijf. De VAE kent geen inkomstenbelasting, maar let wel op Nederlandse conserverende aanslagen en een particuliere zorgverzekering."
+    ae: "VAE (Dubai/Abu Dhabi): regel je residence visa en Emirates ID via werkgever of eigen bedrijf. De VAE kent geen inkomstenbelasting, maar let wel op Nederlandse conserverende aanslagen en een particuliere zorgverzekering.",
+    gb: "Verenigd Koninkrijk: sinds de Brexit geldt het vrije verkeer niet meer. Voor wonen, werken of studeren heb je als EU-burger meestal vooraf een visum nodig; een ETA is alleen voor korte bezoeken."
   };
+
+  // Landen per groep; de groep bepaalt automatisch de Bestemming (EU / EER / Zwitserland vs. Buiten de EU)
+  var COUNTRY_GROUPS = {
+    eu: ["be", "bg", "cy", "dk", "de", "ee", "fi", "fr", "gr", "hu", "ie", "is", "it", "hr", "lv", "li", "lt", "lu", "mt", "no", "at", "pl", "pt", "ro", "si", "sk", "es", "cz", "se", "ch"],
+    "non-eu": ["al", "ad", "ba", "xk", "md", "mc", "me", "mk", "ua", "sm", "rs", "tr", "va", "gb", "by", "us", "ae", "other"]
+  };
+
+  function countryRegion(code) {
+    if (!code) return "";
+    if (COUNTRY_GROUPS.eu.indexOf(code) !== -1) return "eu";
+    if (COUNTRY_GROUPS["non-eu"].indexOf(code) !== -1) return "non-eu";
+    return "";
+  }
+
+  function countryLabel(code) {
+    if (!elCountry) return "";
+    for (var i = 0; i < elCountry.options.length; i++) {
+      if (elCountry.options[i].value === code) return elCountry.options[i].text;
+    }
+    return "";
+  }
+
+  // Onbekend land of land dat niet bij de gekozen Bestemming hoort: land leegmaken
+  function dropConflictingCountry() {
+    if (!state.country) return;
+    var cr = countryRegion(state.country);
+    if (!cr || cr !== state.region) state.country = "";
+  }
 
   var PHASES = [
     { id: "p1", title: "6 tot 3 maanden vooraf", sub: "Oriëntatie, papieren & grote keuzes", startDays: -180, endDays: -90 },
@@ -486,6 +515,7 @@
         });
       }
     } catch (e) {}
+    dropConflictingCountry();
   }
 
   function saveState() {
@@ -567,13 +597,40 @@
     elOldAddr.value = state.profile.oldAddr;
     elNewAddr.value = state.profile.newAddr;
 
-    var tip = COUNTRY_TIPS[state.country] || "";
+    renderCountryTip();
+  }
+
+  function renderCountryTip() {
+    var code = state.country;
+    elCountryTip.textContent = "";
+    if (!code || !countryRegion(code)) {
+      elCountryTip.hidden = true;
+      return;
+    }
+    var tip = COUNTRY_TIPS[code];
     if (tip) {
       elCountryTip.textContent = tip;
       elCountryTip.hidden = false;
-    } else {
-      elCountryTip.hidden = true;
+      return;
     }
+    var label = countryLabel(code);
+    var text;
+    if (countryRegion(code) === "eu") {
+      text = label + ": regel na aankomst je inschrijving bij de gemeente, je lokale belastingnummer en je zorgverzekering. Bekijk de actuele landeninformatie op ";
+    } else if (code === "other") {
+      text = "Controleer vooraf welke verblijfsvergunning of welk visum je nodig hebt, en regel je zorgverzekering en een eventuele apostille. Bekijk de actuele landeninformatie op ";
+    } else {
+      text = label + ": controleer vooraf welke verblijfsvergunning of welk visum je nodig hebt, en regel je zorgverzekering en een eventuele apostille. Bekijk de actuele landeninformatie op ";
+    }
+    elCountryTip.appendChild(document.createTextNode(text));
+    var link = document.createElement("a");
+    link.href = "https://www.nederlandwereldwijd.nl/";
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+    link.textContent = "NederlandWereldwijd";
+    elCountryTip.appendChild(link);
+    elCountryTip.appendChild(document.createTextNode("."));
+    elCountryTip.hidden = false;
   }
 
   function renderPlan() {
@@ -802,6 +859,7 @@
   document.querySelectorAll(".emig-seg-btn").forEach(function (btn) {
     btn.addEventListener("click", function () {
       state.region = btn.dataset.region === "non-eu" ? "non-eu" : "eu";
+      dropConflictingCountry();
       saveState();
       syncControls();
       renderPlan();
@@ -840,8 +898,8 @@
 
   elCountry.addEventListener("change", function () {
     state.country = elCountry.value;
-    if (["us", "ae"].indexOf(state.country) !== -1) state.region = "non-eu";
-    else if (["es", "pt", "ch", "be", "de"].indexOf(state.country) !== -1) state.region = "eu";
+    var cr = countryRegion(state.country);
+    if (cr) state.region = cr;
     saveState();
     syncControls();
     renderPlan();
