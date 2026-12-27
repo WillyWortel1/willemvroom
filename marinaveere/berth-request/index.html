@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Ligplaats aanvragen — Jachthaven Marina Veere</title>
+  <meta name="description" content="Vraag een vaste of passantenligplaats aan voor uw boot in Jachthaven Marina Veere.">
+  <link rel="icon" type="image/svg+xml" href="/marinaveere/favicon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="/marinaveere/favicon-32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/marinaveere/apple-touch-icon.png">
+  <link rel="preload" href="/marinaveere/assets/fonts/pretoria-wordmark.woff" as="font" type="font/woff" crossorigin>
+  <link rel="stylesheet" href="/marinaveere/assets/css/site.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Naar hoofdinhoud</a>
+
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="/marinaveere/" class="brand-link" aria-label="Marina Veere — naar startpagina">
+        <span class="marina-ship-wrap">
+          <img src="/marinaveere/assets/brand/marina-veere-mark.svg" alt="" class="marina-ship" width="56" height="56">
+        </span>
+        <span class="marina-wordmark" aria-hidden="true">MARINA VEERE</span>
+      </a>
+
+      <nav class="nav-desktop" aria-label="Hoofdnavigatie">
+        <a href="/marinaveere/" class="nav-link">Home</a>
+        <a href="/marinaveere/tarieven/" class="nav-link">Tarieven</a>
+        <a href="/marinaveere/historie/" class="nav-link">Historie</a>
+        <a href="/marinaveere/contact/" class="nav-link">Contact</a>
+        <a href="/marinaveere/berth-request/" class="nav-link nav-link--cta" aria-current="page">Ligplaats aanvragen</a>
+      </nav>
+
+      <button type="button" id="mobile-menu-btn" class="mobile-menu-btn" aria-expanded="false" aria-controls="mobile-drawer" aria-label="Menu openen">
+        <span data-icon="open"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" y1="6" x2="20" y2="6"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="18" x2="20" y2="18"/></svg></span>
+        <span data-icon="close" hidden><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></span>
+      </button>
+    </div>
+  </header>
+
+  <div id="mobile-drawer-scrim" class="mobile-drawer-scrim" aria-hidden="true"></div>
+  <nav id="mobile-drawer" class="mobile-drawer" aria-label="Mobiele navigatie">
+    <a href="/marinaveere/" class="nav-link">Home</a>
+        <a href="/marinaveere/tarieven/" class="nav-link">Tarieven</a>
+        <a href="/marinaveere/historie/" class="nav-link">Historie</a>
+        <a href="/marinaveere/contact/" class="nav-link">Contact</a>
+        <a href="/marinaveere/berth-request/" class="nav-link nav-link--cta" aria-current="page">Ligplaats aanvragen</a>
+  </nav>
+
+  <main id="main-content">
+    
+    <header class="page-header">
+      <div class="container">
+        <h1>Ligplaats aanvragen</h1>
+        <p>Vraag eenvoudig een ligplaats aan voor uw boot in Marina Veere. Vul de gegevens in en we laten u snel weten of we een passende ligplaats beschikbaar hebben.</p>
+      </div>
+    </header>
+
+    <section class="section">
+      <div class="container form-wrap-narrow">
+        <div class="card">
+          <div class="preview-success" data-preview-success hidden tabindex="-1" role="status" aria-live="polite">
+            <span class="preview-badge">Preview</span>
+            <h2>Aanvraag gecontroleerd (niet verzonden)</h2>
+            <p>Dit is een tijdelijke preview van de vernieuwde website. Er is geen aanvraag naar de live website of havenserver verstuurd.</p>
+            <div class="preview-summary" data-preview-summary></div>
+            <button type="button" class="btn btn-secondary" data-preview-reset>Nieuwe aanvraag invullen</button>
+          </div>
+
+          <form data-preview-form novalidate>
+            <div class="form-error" data-form-error hidden role="alert"></div>
+
+            <div class="form-section-title">Uw gegevens</div>
+
+            <div class="form-group">
+              <label for="name" class="form-label">Naam / voorletters</label>
+              <input type="text" id="name" name="name" class="form-control" autocomplete="name" required>
+            </div>
+
+            <div class="form-grid-2 form-row-gap">
+              <div class="form-group">
+                <label for="email" class="form-label">E-mailadres</label>
+                <input type="email" id="email" name="email" class="form-control" autocomplete="email" required>
+              </div>
+              <div class="form-group">
+                <label for="phone" class="form-label">Telefoonnummer</label>
+                <input type="tel" id="phone" name="phone" class="form-control" autocomplete="tel" required>
+              </div>
+            </div>
+
+            <div class="form-section-title"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="5" r="3"/><line x1="12" y1="22" x2="12" y2="8"/><path d="M5 12H2a10 10 0 0 0 20 0h-3"/></svg> <span>Bootgegevens</span></div>
+
+            <div class="form-grid-3 form-row-gap">
+              <div class="form-group">
+                <label for="boatLength" class="form-label">Lengte (m)</label>
+                <input type="number" id="boatLength" name="boatLength" class="form-control" min="0" max="50" step="0.01" inputmode="decimal" required>
+              </div>
+              <div class="form-group">
+                <label for="boatWidth" class="form-label">Breedte (m)</label>
+                <input type="number" id="boatWidth" name="boatWidth" class="form-control" min="0" max="15" step="0.01" inputmode="decimal" required>
+              </div>
+              <div class="form-group">
+                <label for="boatDraft" class="form-label">Diepgang (m)</label>
+                <input type="number" id="boatDraft" name="boatDraft" class="form-control" min="0" max="6" step="0.01" inputmode="decimal" required>
+              </div>
+            </div>
+
+            <div class="form-section-title">Gewenste periode</div>
+
+            <div class="form-grid-2 form-row-gap">
+              <div class="form-group">
+                <label for="startDate" class="form-label">Startdatum</label>
+                <input type="date" id="startDate" name="startDate" class="form-control" required>
+              </div>
+              <div class="form-group">
+                <label for="endDate" class="form-label">Einddatum</label>
+                <input type="date" id="endDate" name="endDate" class="form-control" required>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="notes" class="form-label">Opmerkingen (optioneel)</label>
+              <textarea id="notes" name="notes" class="form-control" rows="3"></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-full">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg> <span>Ligplaats aanvragen</span>
+            </button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h3>Jachthaven Marina Veere</h3>
+          <p class="footer-tagline">Kom je een keertje aanmeren bij Marina Veere? Rustige jachthaven met 65 ligplaatsen aan de monding van het Veerse Meer.</p>
+          <ul class="footer-list">
+            <li>
+              <a href="https://maps.google.com/maps?q=Kanaalweg+Westzijde+5+Veere" target="_blank" rel="noopener noreferrer">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg> <span>Kanaalweg Westzijde 5, 4351 RE Veere, Nederland</span>
+              </a>
+            </li>
+            <li>
+              <a href="tel:+31118501553">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg> <span>+31 (0)118 501 553</span>
+              </a>
+            </li>
+            <li>
+              <a href="mailto:info@marinaveere.nl">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg> <span>info@marinaveere.nl</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <div>
+          <h3>Navigatie</h3>
+          <ul class="footer-list">
+            <li><a href="/marinaveere/">Home</a></li>
+            <li><a href="/marinaveere/tarieven/">Tarieven</a></li>
+            <li><a href="/marinaveere/historie/">Historie</a></li>
+            <li><a href="/marinaveere/contact/">Contact</a></li>
+            <li><a href="/marinaveere/berth-request/">Ligplaats aanvragen</a></li>
+            <li>
+              <a href="https://weerstation.marinaveere.nl" target="_blank" rel="noopener noreferrer" class="weather-link">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="M20 12h2"/><path d="m19.07 4.93-1.41 1.41"/><path d="M15.947 12.65a4 4 0 0 0-5.925-4.128"/><path d="M13 22H7a5 5 0 1 1 4.9-6H13a3 3 0 0 1 0 6Z"/></svg> <span>Weerstation</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <div>
+          <h3>Voorwaarden</h3>
+          <ul class="footer-list">
+            <li><a href="/marinaveere/docs/hiswa-havenreglement.pdf" target="_blank" rel="noopener noreferrer">Haven- en werfreglement HISWA (PDF)</a></li>
+            <li><a href="/marinaveere/docs/hiswa-voorwaarden.pdf" target="_blank" rel="noopener noreferrer">Algemene voorwaarden HISWA (PDF)</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>&copy; 2026 Jachthaven Marina Veere B.V. Alle rechten voorbehouden.</span>
+        <span>Kanaal door Walcheren &middot; Veerse Meer</span>
+      </div>
+    </div>
+  </footer>
+
+  <nav class="mobile-actions" aria-label="Snelle acties">
+    <a href="tel:+31118501553" class="mobile-action-btn">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+      <span>Bel</span>
+    </a>
+    <a href="https://weerstation.marinaveere.nl" target="_blank" rel="noopener noreferrer" class="mobile-action-btn">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="M20 12h2"/><path d="m19.07 4.93-1.41 1.41"/><path d="M15.947 12.65a4 4 0 0 0-5.925-4.128"/><path d="M13 22H7a5 5 0 1 1 4.9-6H13a3 3 0 0 1 0 6Z"/></svg>
+      <span>Weer</span>
+    </a>
+    <a href="https://maps.google.com/maps?q=Kanaalweg+Westzijde+5+Veere" target="_blank" rel="noopener noreferrer" class="mobile-action-btn">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+      <span>Route</span>
+    </a>
+    <a href="/marinaveere/berth-request/" class="mobile-action-btn mobile-action-btn--primary">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="5" r="3"/><line x1="12" y1="22" x2="12" y2="8"/><path d="M5 12H2a10 10 0 0 0 20 0h-3"/></svg>
+      <span>Ligplaats</span>
+    </a>
+  </nav>
+
+  <script src="/marinaveere/assets/js/site.js" defer></script>
+</body>
+</html>

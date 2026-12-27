@@ -1,5 +1,6 @@
 User-agent: *
 Allow: /
 Disallow: /tellers/
+Disallow: /marinaveere/
 
 Sitemap: https://willemvroom.nl/sitemap.xml
