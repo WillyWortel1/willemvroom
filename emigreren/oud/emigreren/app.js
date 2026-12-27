@@ -1820,6 +1820,6 @@
   initTheme();
   initReset();
   if ("serviceWorker" in navigator) {
-    navigator.serviceWorker.register("/emigreren/sw.js").catch(() => {});
+    /* Service worker disabled in archive */
   }
 })();
