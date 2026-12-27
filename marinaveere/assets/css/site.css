@@ -1292,3 +1292,41 @@ textarea.form-control {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* =========================
+   Scroll-reveal (zoals willemvroom.nl motion.js)
+   fade + 18px omhoog, 0.45s power2.out, stagger 0.05s.
+   Alleen actief als JS de klasse js-motion op <html> zet;
+   zonder JS blijft alles gewoon zichtbaar.
+   ========================= */
+html.js-motion .reveal {
+  opacity: 0;
+  transform: translate3d(0, 18px, 0);
+  transition:
+    opacity 0.45s cubic-bezier(0.215, 0.61, 0.355, 1),
+    transform 0.45s cubic-bezier(0.215, 0.61, 0.355, 1);
+  transition-delay: var(--reveal-delay, 0s);
+  will-change: opacity, transform;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+html.js-motion .reveal.is-revealed {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+html.js-motion .reveal.is-settled {
+  transition: none;
+  transition-delay: 0s;
+  will-change: auto;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.js-motion .reveal,
+  html.js-motion .reveal.is-revealed {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}
