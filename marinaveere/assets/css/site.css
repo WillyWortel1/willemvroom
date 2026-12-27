@@ -149,14 +149,18 @@ a {
 .marina-ship {
   height: 56px;
   width: 56px;
+  display: block;
   transform-origin: 50% 82%;
-  animation: marina-rock 2.6s ease-in-out -0.65s infinite;
+  animation: marina-rock 1.5s cubic-bezier(0.37, 0, 0.63, 1) -0.75s infinite alternate;
   will-change: transform;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  transform: translate3d(0, 0, 0);
 }
 
 @keyframes marina-rock {
-  0%, 100% { transform: rotate(-9.5deg); }
-  50%      { transform: rotate(9.5deg); }
+  from { transform: translate3d(0, 0, 0) rotate(-9deg); }
+  to   { transform: translate3d(0, 0, 0) rotate(9deg); }
 }
 
 @font-face {
