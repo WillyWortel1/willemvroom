@@ -441,7 +441,8 @@
         name: "",
         oldAddr: "",
         newAddr: ""
-      }
+      },
+      customSteps: []
     };
   };
 
@@ -470,6 +471,19 @@
         state.profile.name = typeof parsed.profile.name === "string" ? parsed.profile.name : "";
         state.profile.oldAddr = typeof parsed.profile.oldAddr === "string" ? parsed.profile.oldAddr : "";
         state.profile.newAddr = typeof parsed.profile.newAddr === "string" ? parsed.profile.newAddr : "";
+      }
+      if (Array.isArray(parsed.customSteps)) {
+        state.customSteps = parsed.customSteps.filter(function (step) {
+          return step && typeof step.id === "string" && typeof step.title === "string" && step.title.trim() && ["p1", "p2", "p3", "p4", "p5"].indexOf(step.phase) !== -1;
+        }).map(function (step) {
+          return {
+            id: step.id,
+            title: step.title.trim().slice(0, 120),
+            phase: step.phase,
+            note: typeof step.note === "string" ? step.note.trim().slice(0, 240) : "",
+            custom: true
+          };
+        });
       }
     } catch (e) {}
   }
@@ -503,7 +517,17 @@
   }
 
   function getActiveTasks() {
-    return TASKS.filter(function (t) { return t.when(state); });
+    var base = TASKS.filter(function (t) { return t.when(state); });
+    var own = (state.customSteps || []).map(function (step) {
+      return {
+        id: step.id,
+        phase: step.phase,
+        title: step.title,
+        desc: step.note || "",
+        custom: true
+      };
+    });
+    return base.concat(own);
   }
 
   // DOM refs
@@ -665,21 +689,47 @@
         }
         body.appendChild(top);
 
-        var desc = document.createElement("p");
-        desc.className = "emig-task-desc";
-        desc.textContent = task.desc;
-        body.appendChild(desc);
+        if (task.custom) {
+          var own = document.createElement("span");
+          own.className = "emig-own-label";
+          own.textContent = "Eigen stap";
+          top.appendChild(own);
+        }
+
+        if (task.desc) {
+          var desc = document.createElement("p");
+          desc.className = "emig-task-desc";
+          desc.textContent = task.desc;
+          body.appendChild(desc);
+        }
 
         var links = document.createElement("div");
         links.className = "emig-task-links";
 
-        var a = document.createElement("a");
-        a.className = "emig-task-link";
-        a.href = task.sourceUrl;
-        a.target = "_blank";
-        a.rel = "noopener noreferrer";
-        a.textContent = task.sourceLabel + " ↗";
-        links.appendChild(a);
+        if (!task.custom && task.sourceUrl) {
+          var a = document.createElement("a");
+          a.className = "emig-task-link";
+          a.href = task.sourceUrl;
+          a.target = "_blank";
+          a.rel = "noopener noreferrer";
+          a.textContent = task.sourceLabel + " ↗";
+          links.appendChild(a);
+        }
+
+        if (task.custom) {
+          var del = document.createElement("button");
+          del.type = "button";
+          del.className = "emig-task-delete";
+          del.textContent = "Verwijderen";
+          del.setAttribute("aria-label", "Verwijder eigen stap: " + task.title);
+          del.addEventListener("click", function () {
+            state.customSteps = (state.customSteps || []).filter(function (step) { return step.id !== task.id; });
+            delete state.checked[task.id];
+            saveState();
+            renderPlan();
+          });
+          links.appendChild(del);
+        }
 
         if (task.mailId) {
           var mBtn = document.createElement("button");
@@ -847,6 +897,56 @@
     syncControls();
     renderPlan();
     renderTemplates();
+  });
+
+
+  var customToggle = document.getElementById("btn-custom-toggle");
+  var customForm = document.getElementById("custom-form");
+  var customTitle = document.getElementById("custom-title");
+  var customPhase = document.getElementById("custom-phase");
+  var customNote = document.getElementById("custom-note");
+  var customStatus = document.getElementById("custom-status");
+  var customCancel = document.getElementById("btn-custom-cancel");
+
+  function setCustomFormOpen(open) {
+    customForm.hidden = !open;
+    customToggle.setAttribute("aria-expanded", open ? "true" : "false");
+    if (open) customTitle.focus();
+  }
+
+  customToggle.addEventListener("click", function () {
+    setCustomFormOpen(customForm.hidden);
+  });
+  customCancel.addEventListener("click", function () {
+    customForm.reset();
+    customStatus.textContent = "";
+    setCustomFormOpen(false);
+    customToggle.focus();
+  });
+  customForm.addEventListener("submit", function (event) {
+    event.preventDefault();
+    var title = customTitle.value.trim();
+    if (!title) {
+      customStatus.textContent = "Vul eerst in wat je wilt regelen.";
+      customTitle.focus();
+      return;
+    }
+    var phase = ["p1", "p2", "p3", "p4", "p5"].indexOf(customPhase.value) !== -1 ? customPhase.value : "p1";
+    var id = "eigen-" + Date.now().toString(36) + "-" + Math.random().toString(36).slice(2, 7);
+    state.customSteps = state.customSteps || [];
+    state.customSteps.push({
+      id: id,
+      title: title.slice(0, 120),
+      phase: phase,
+      note: customNote.value.trim().slice(0, 240),
+      custom: true
+    });
+    saveState();
+    customForm.reset();
+    customStatus.textContent = "Eigen stap toegevoegd.";
+    renderPlan();
+    var added = document.getElementById("chk-" + id);
+    if (added) added.focus();
   });
 
   loadState();

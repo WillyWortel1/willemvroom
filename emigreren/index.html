@@ -122,6 +122,34 @@
 <span class="emig-step-num">Stap 2</span>
 <h2 id="stap2-t">Jouw stappenplan</h2>
 </div>
+<div class="emig-custom" id="eigen-stap">
+<button type="button" id="btn-custom-toggle" class="emig-action-btn" aria-expanded="false" aria-controls="custom-form">+ Eigen stap toevoegen</button>
+<form id="custom-form" class="emig-custom-form" hidden>
+<div class="emig-field">
+<label class="emig-label" for="custom-title">Titel / wat je wilt regelen</label>
+<input id="custom-title" name="title" type="text" class="emig-input" maxlength="120" required placeholder="Bijv. Dossier tandarts opvragen of dierenpaspoort regelen">
+</div>
+<div class="emig-field">
+<label class="emig-label" for="custom-phase">Fase in het stappenplan</label>
+<select id="custom-phase" name="phase" class="emig-input">
+<option value="p1">6 tot 3 maanden vooraf</option>
+<option value="p2">3 tot 1 maand vooraf</option>
+<option value="p3">Laatste 2 weken &amp; vertrek</option>
+<option value="p4">Eerste 30 dagen na aankomst</option>
+<option value="p5">Eerste jaar na vertrek</option>
+</select>
+</div>
+<div class="emig-field">
+<label class="emig-label" for="custom-note">Korte toelichting <span class="emig-opt">(optioneel)</span></label>
+<input id="custom-note" name="note" type="text" class="emig-input" maxlength="240" placeholder="Bijv. vraag het dossier vóór je vertrekt">
+</div>
+<div class="emig-custom-actions">
+<button type="submit" class="btn-primary emig-custom-submit">Stap toevoegen</button>
+<button type="button" id="btn-custom-cancel" class="emig-action-btn">Annuleren</button>
+</div>
+<p id="custom-status" class="emig-copy-status" role="status" aria-live="polite"></p>
+</form>
+</div>
 <div id="phases-root"></div>
 <p id="empty-filter-msg" class="emig-empty" hidden>Geen stappen in dit filter. Kies <strong>Alle</strong> om het volledige plan te zien.</p>
 </section>
