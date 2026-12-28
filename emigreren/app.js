@@ -73,6 +73,81 @@
     return "het buitenland";
   }
 
+  // Nederlandse postcode netjes schrijven: "6211we" -> "6211 WE" (1 spatie, hoofdletters)
+  function formatPostcode(pc) {
+    var raw = (pc || "").trim().replace(/\s+/g, " ");
+    var compact = raw.replace(/\s+/g, "");
+    var m = /^(\d{4})([A-Za-z]{2})$/.exec(compact);
+    if (m) return m[1] + " " + m[2].toUpperCase();
+    return raw;
+  }
+
+  // Oud enkel adresveld ("Straat 12, 1234 AB Plaats") opsplitsen in straat, postcode en plaats
+  function splitLegacyAddress(text) {
+    var t = (text || "").replace(/\s+/g, " ").trim();
+    if (!t) return { street: "", postcode: "", city: "" };
+    var m = /^(.*?)[,\s]*\b(\d{4})\s*([A-Za-z]{2})\b[,\s]*(.*)$/.exec(t);
+    if (m && m[1].replace(/[,\s]/g, "")) {
+      return {
+        street: m[1].replace(/[,\s]+$/, "").trim(),
+        postcode: m[2] + " " + m[3].toUpperCase(),
+        city: m[4].replace(/^[,\s]+/, "").trim()
+      };
+    }
+    var parts = t.split(",").map(function (x) { return x.trim(); }).filter(Boolean);
+    if (parts.length >= 2) {
+      return { street: parts[0], postcode: "", city: parts.slice(1).join(", ") };
+    }
+    return { street: t, postcode: "", city: "" };
+  }
+
+  function oldAddressParts() {
+    var pr = state.profile;
+    return {
+      street: (pr.oldStreet || "").trim(),
+      postcode: formatPostcode(pr.oldPostcode),
+      city: (pr.oldCity || "").trim()
+    };
+  }
+
+  // Oud adres op één regel (voor in een zin of onderwerp): "Kerkstraat 12-A, 6211 WE Maastricht"
+  function oldAddressInline() {
+    var a = oldAddressParts();
+    var pcCity = [a.postcode, a.city].filter(Boolean).join(" ");
+    return [a.street, pcCity].filter(Boolean).join(", ");
+  }
+
+  // Nieuw adres zoals ingevuld; een per ongeluk ingevuld "Nederland" telt niet als buitenlands adres
+  function newAddressText() {
+    var v = (state.profile.newAddr || "").trim();
+    if (!v || /^(nl|nederland|the netherlands|netherlands)$/i.test(v)) return "";
+    return v;
+  }
+
+  // Adresblok onder de ondertekening, in Nederlandse adresnotatie:
+  //   Oud adres:
+  //   Straat en huisnummer
+  //   1234 AB Plaats
+  //
+  //   Nieuw adres:
+  //   <nieuw adres>
+  function addressBlockLines() {
+    var a = oldAddressParts();
+    var lines = ["Oud adres:"];
+    if (a.street) lines.push(a.street);
+    var pcCity = [a.postcode, a.city].filter(Boolean).join(" ");
+    if (pcCity) lines.push(pcCity);
+    if (lines.length === 1) lines[0] = "Oud adres: [Oud Nederlands adres]";
+    var nieuw = newAddressText();
+    if (nieuw) {
+      lines.push("", "Nieuw adres:");
+      nieuw.split(/\r?\n/).map(function (x) { return x.trim(); }).filter(Boolean).forEach(function (x) {
+        lines.push(x);
+      });
+    }
+    return lines;
+  }
+
   // Onbekend land of land dat niet bij de gekozen Bestemming hoort: land leegmaken
   function dropConflictingCountry() {
     if (!state.country) return;
@@ -419,9 +494,9 @@
     {
       id: "huur",
       label: "Huur opzeggen",
-      subject: function (d) { return "Opzegging huurovereenkomst " + d.oldAddr; },
+      subject: function (d) { return "Opzegging huurovereenkomst" + (d.oldAddrInline ? " " + d.oldAddrInline : ""); },
       body: function (d) {
-        return ["Geachte verhuurder,", "", "Hierbij zeg ik de huurovereenkomst voor de woning aan " + d.oldAddr + " op in verband met emigratie, met inachtneming van de geldende opzegtermijn, per " + d.date + ".", "", "Graag ontvang ik een schriftelijke bevestiging van deze opzegging en maak ik een afspraak voor de eindinspectie, sleuteloverdracht en terugbetaling van de borg.", "", "Mijn nieuwe adres / contactgegevens vanaf vertrek:", d.newAddr, "", "Met vriendelijke groet,", d.name].join("\n");
+        return ["Geachte verhuurder,", "", "Hierbij zeg ik de huurovereenkomst voor de woning aan " + d.oldAddr + " op in verband met emigratie, met inachtneming van de geldende opzegtermijn, per " + d.date + ".", "", "Graag ontvang ik een schriftelijke bevestiging van deze opzegging en maak ik een afspraak voor de eindinspectie, sleuteloverdracht en terugbetaling van de borg.", "", "Met vriendelijke groet,", d.name].concat(d.addressBlock).join("\n");
       }
     },
     {
@@ -429,7 +504,7 @@
       label: "Zorgverzekering",
       subject: function (d) { return "Opzegging zorgverzekering wegens emigratie per " + d.date; },
       body: function (d) {
-        return ["Geachte heer/mevrouw,", "", "Per " + d.date + " emigreer ik vanuit Nederland naar " + d.newAddr + ". Hierdoor vervalt mijn Nederlandse verzekeringsplicht.", "", "Graag zeg ik mijn basisverzekering (en eventuele aanvullende verzekeringen) op per " + d.date + ". Zodra ik het bewijs van uitschrijving uit de BRP van mijn gemeente heb ontvangen, stuur ik dit mee als bijlage.", "", "Kunt u de beëindiging en eventuele premieverrekening schriftelijk bevestigen?", "", "Met vriendelijke groet,", d.name, "Oud adres: " + d.oldAddr].join("\n");
+        return ["Geachte heer/mevrouw,", "", "Per " + d.date + " emigreer ik vanuit Nederland naar " + d.newAddr + ". Hierdoor vervalt mijn Nederlandse verzekeringsplicht.", "", "Graag zeg ik mijn basisverzekering (en eventuele aanvullende verzekeringen) op per " + d.date + ". Zodra ik het bewijs van uitschrijving uit de BRP van mijn gemeente heb ontvangen, stuur ik dit mee als bijlage.", "", "Kunt u de beëindiging en eventuele premieverrekening schriftelijk bevestigen?", "", "Met vriendelijke groet,", d.name].concat(d.addressBlock).join("\n");
       }
     },
     {
@@ -437,7 +512,7 @@
       label: "Bank informeren",
       subject: function (d) { return "Adreswijziging naar buitenland per " + d.date; },
       body: function (d) {
-        return ["Geachte heer/mevrouw,", "", "Graag informeer ik u dat ik per " + d.date + " verhuis naar " + d.newAddr + ".", "", "Kunt u mij laten weten of ik mijn huidige betaal- en spaarrekening(en) ongewijzigd kan aanhouden in dit land, of welke stappen en eventuele kosten hiervoor gelden?", "", "Met vriendelijke groet,", d.name, "Huidig adres: " + d.oldAddr].join("\n");
+        return ["Geachte heer/mevrouw,", "", "Graag informeer ik u dat ik per " + d.date + " verhuis naar " + d.newAddr + ".", "", "Kunt u mij laten weten of ik mijn huidige betaal- en spaarrekening(en) ongewijzigd kan aanhouden in dit land, of welke stappen en eventuele kosten hiervoor gelden?", "", "Met vriendelijke groet,", d.name].concat(d.addressBlock).join("\n");
       }
     },
     {
@@ -445,7 +520,7 @@
       label: "School / opvang",
       subject: function (d) { return "Uitschrijving wegens emigratie per " + d.date; },
       body: function (d) {
-        return ["Beste directie / administratie,", "", "In verband met onze emigratie naar " + d.newAddr + " schrijven wij ons kind / onze kinderen uit per " + d.date + ".", "", "Zouden jullie ons een onderwijskundig rapport / bevestiging van uitschrijving kunnen verstrekken voor de nieuwe school? Alvast veel dank voor de fijne tijd.", "", "Met vriendelijke groet,", d.name].join("\n");
+        return ["Beste directie / administratie,", "", "In verband met onze emigratie naar " + d.newAddr + " schrijven wij ons kind / onze kinderen uit per " + d.date + ".", "", "Zouden jullie ons een onderwijskundig rapport / bevestiging van uitschrijving kunnen verstrekken voor de nieuwe school? Alvast veel dank voor de fijne tijd.", "", "Met vriendelijke groet,", d.name].concat(d.addressBlock).join("\n");
       }
     },
     {
@@ -454,7 +529,7 @@
       subject: function (d) { return "Opzegging overeenkomst wegens emigratie per " + d.date; },
       body: function (d) {
         var dest = d.newAddr === "het buitenland" ? "naar het buitenland" : "naar het buitenland (" + d.newAddr + ")";
-        return ["Geachte heer/mevrouw,", "", "Per " + d.date + " verhuis ik " + dest + ". Hierbij zeg ik mijn overeenkomst voor het adres " + d.oldAddr + " op per bovengenoemde datum.", "", "Graag ontvang ik een bevestiging van de opzegging en de eindafrekening.", "", "Met vriendelijke groet,", d.name].join("\n");
+        return ["Geachte heer/mevrouw,", "", "Per " + d.date + " verhuis ik " + dest + ". Hierbij zeg ik mijn overeenkomst voor het adres " + d.oldAddr + " op per bovengenoemde datum.", "", "Graag ontvang ik een bevestiging van de opzegging en de eindafrekening.", "", "Met vriendelijke groet,", d.name].concat(d.addressBlock).join("\n");
       }
     },
     {
@@ -462,7 +537,7 @@
       label: "Voertuigverzekering",
       subject: function (d) { return "Opzegging voertuigverzekering wegens emigratie en verklaring schadevrije jaren"; },
       body: function (d) {
-        return ["Geachte heer/mevrouw,", "", "Per " + d.date + " emigreer ik naar " + d.newAddr + ". Graag hoor ik wat dit betekent voor mijn verzekering van de camper en/of auto, en per welke datum de polis kan eindigen.", "", "Wilt u mij een verklaring van mijn schadevrije jaren sturen, zodat ik die aan de verzekeraar in mijn nieuwe land kan geven?", "", "Met vriendelijke groet,", d.name, "Huidig adres: " + d.oldAddr].join("\n");
+        return ["Geachte heer/mevrouw,", "", "Per " + d.date + " emigreer ik naar " + d.newAddr + ". Graag hoor ik wat dit betekent voor mijn verzekering van de camper en/of auto, en per welke datum de polis kan eindigen.", "", "Wilt u mij een verklaring van mijn schadevrije jaren sturen, zodat ik die aan de verzekeraar in mijn nieuwe land kan geven?", "", "Met vriendelijke groet,", d.name].concat(d.addressBlock).join("\n");
       }
     },
     {
@@ -470,7 +545,7 @@
       label: "Werkgever / opdrachtgevers",
       subject: function (d) { return "Verhuizing naar het buitenland per " + d.date; },
       body: function (d) {
-        return ["Beste [Naam],", "", "Zoals besproken verhuis ik per " + d.date + " naar " + d.newAddr + ".", "", "Graag stem ik op tijd met je af hoe we de overdracht, einddatum of eventuele afspraken voor werken op afstand (inclusief fiscale en administratieve gegevens) netjes vastleggen.", "", "Met vriendelijke groet,", d.name].join("\n");
+        return ["Beste [Naam],", "", "Zoals besproken verhuis ik per " + d.date + " naar " + d.newAddr + ".", "", "Graag stem ik op tijd met je af hoe we de overdracht, einddatum of eventuele afspraken voor werken op afstand (inclusief fiscale en administratieve gegevens) netjes vastleggen.", "", "Met vriendelijke groet,", d.name].concat(d.addressBlock).join("\n");
       }
     }
   ];
@@ -497,6 +572,9 @@
       profile: {
         name: "",
         oldAddr: "",
+        oldStreet: "",
+        oldPostcode: "",
+        oldCity: "",
         newAddr: ""
       },
       customSteps: []
@@ -528,6 +606,20 @@
         state.profile.name = typeof parsed.profile.name === "string" ? parsed.profile.name : "";
         state.profile.oldAddr = typeof parsed.profile.oldAddr === "string" ? parsed.profile.oldAddr : "";
         state.profile.newAddr = typeof parsed.profile.newAddr === "string" ? parsed.profile.newAddr : "";
+        var pf = parsed.profile;
+        var hasSplit = typeof pf.oldStreet === "string" || typeof pf.oldPostcode === "string" || typeof pf.oldCity === "string";
+        if (hasSplit) {
+          state.profile.oldStreet = typeof pf.oldStreet === "string" ? pf.oldStreet : "";
+          state.profile.oldPostcode = typeof pf.oldPostcode === "string" ? pf.oldPostcode : "";
+          state.profile.oldCity = typeof pf.oldCity === "string" ? pf.oldCity : "";
+        } else {
+          // Vóór deze update stond het oude adres in één veld (oldAddr); netjes opsplitsen zodat niets verloren gaat
+          var legacy = state.profile.oldAddr || (typeof pf.oldAddress === "string" ? pf.oldAddress : "");
+          var split = splitLegacyAddress(legacy);
+          state.profile.oldStreet = split.street;
+          state.profile.oldPostcode = split.postcode;
+          state.profile.oldCity = split.city;
+        }
       }
       if (Array.isArray(parsed.customSteps)) {
         state.customSteps = parsed.customSteps.filter(function (step) {
@@ -603,7 +695,9 @@
   var elTplBody = document.getElementById("tpl-body");
   var elCopyStatus = document.getElementById("copy-status");
   var elName = document.getElementById("tpl-name");
-  var elOldAddr = document.getElementById("tpl-old-addr");
+  var elOldStreet = document.getElementById("tpl-old-street");
+  var elOldPostcode = document.getElementById("tpl-old-postcode");
+  var elOldCity = document.getElementById("tpl-old-city");
   var elNewAddr = document.getElementById("tpl-new-addr");
   var elReset = document.getElementById("btn-reset");
 
@@ -622,7 +716,9 @@
     elDateMirror.value = state.departureDate;
     elCountry.value = state.country;
     elName.value = state.profile.name;
-    elOldAddr.value = state.profile.oldAddr;
+    elOldStreet.value = state.profile.oldStreet;
+    elOldPostcode.value = state.profile.oldPostcode;
+    elOldCity.value = state.profile.oldCity;
     elNewAddr.value = state.profile.newAddr;
 
     renderCountryTip();
@@ -847,8 +943,10 @@
     var dep = parseISODate(state.departureDate);
     return {
       name: state.profile.name.trim() || "[Jouw naam]",
-      oldAddr: state.profile.oldAddr.trim() || "[Huidig Nederlands adres]",
+      oldAddr: oldAddressInline() || "[Oud Nederlands adres]",
+      oldAddrInline: oldAddressInline(),
       newAddr: mailDestination(),
+      addressBlock: addressBlockLines(),
       date: dep ? fmtShortDate(dep) : "[Vertrekdatum]"
     };
   }
@@ -932,14 +1030,30 @@
 
   [
     [elName, "name"],
-    [elOldAddr, "oldAddr"],
+    [elOldStreet, "oldStreet"],
+    [elOldPostcode, "oldPostcode"],
+    [elOldCity, "oldCity"],
     [elNewAddr, "newAddr"]
   ].forEach(function (pair) {
     pair[0].addEventListener("input", function () {
       state.profile[pair[1]] = pair[0].value;
+      // Het oude enkele veld bijhouden (één regel) voor compatibiliteit
+      state.profile.oldAddr = oldAddressInline();
       saveState();
       renderTemplates();
     });
+  });
+
+  // Postcode bij verlaten van het veld netjes tonen: "6211we" -> "6211 WE"
+  elOldPostcode.addEventListener("blur", function () {
+    var formatted = formatPostcode(elOldPostcode.value);
+    if (formatted !== elOldPostcode.value) {
+      elOldPostcode.value = formatted;
+      state.profile.oldPostcode = formatted;
+      state.profile.oldAddr = oldAddressInline();
+      saveState();
+      renderTemplates();
+    }
   });
 
   document.getElementById("btn-copy-tpl").addEventListener("click", function () {
