@@ -46,6 +46,33 @@
     return "";
   }
 
+  // Nederlandse landnaam (met lidwoord waar dat hoort) voor de voorbeeldmails, per landcode uit de landenkiezer
+  var COUNTRY_MAIL_NAMES = {
+    be: "België", bg: "Bulgarije", cy: "Cyprus", dk: "Denemarken", de: "Duitsland", ee: "Estland",
+    fi: "Finland", fr: "Frankrijk", gr: "Griekenland", hu: "Hongarije", ie: "Ierland", is: "IJsland",
+    it: "Italië", hr: "Kroatië", lv: "Letland", li: "Liechtenstein", lt: "Litouwen", lu: "Luxemburg",
+    mt: "Malta", no: "Noorwegen", at: "Oostenrijk", pl: "Polen", pt: "Portugal", ro: "Roemenië",
+    si: "Slovenië", sk: "Slowakije", es: "Spanje", cz: "Tsjechië", se: "Zweden", ch: "Zwitserland",
+    al: "Albanië", ad: "Andorra", ba: "Bosnië en Herzegovina", xk: "Kosovo", md: "Moldavië",
+    mc: "Monaco", me: "Montenegro", mk: "Noord-Macedonië", ua: "Oekraïne", sm: "San Marino",
+    rs: "Servië", tr: "Turkije", va: "Vaticaanstad", gb: "het Verenigd Koninkrijk", by: "Wit-Rusland",
+    us: "de Verenigde Staten", ae: "de Verenigde Arabische Emiraten"
+  };
+
+  // Bestemming voor de voorbeeldmails: gekozen land uit de landenkiezer; zonder land of bij
+  // "Ander land buiten Europa" een zelf ingevuld nieuw adres, anders "het buitenland". Nooit "Nederland".
+  function mailDestination() {
+    var code = state.country;
+    if (code && Object.prototype.hasOwnProperty.call(COUNTRY_MAIL_NAMES, code)) {
+      return COUNTRY_MAIL_NAMES[code];
+    }
+    var custom = (state.profile.newAddr || "").trim();
+    if (custom && !/^(nl|nederland|the netherlands|netherlands)$/i.test(custom)) {
+      return custom;
+    }
+    return "het buitenland";
+  }
+
   // Onbekend land of land dat niet bij de gekozen Bestemming hoort: land leegmaken
   function dropConflictingCountry() {
     if (!state.country) return;
@@ -426,7 +453,8 @@
       label: "Abonnementen & energie",
       subject: function (d) { return "Opzegging overeenkomst wegens emigratie per " + d.date; },
       body: function (d) {
-        return ["Geachte heer/mevrouw,", "", "Per " + d.date + " verhuis ik naar het buitenland (" + d.newAddr + "). Hierbij zeg ik mijn overeenkomst voor het adres " + d.oldAddr + " op per bovengenoemde datum.", "", "Graag ontvang ik een bevestiging van de opzegging en de eindafrekening.", "", "Met vriendelijke groet,", d.name].join("\n");
+        var dest = d.newAddr === "het buitenland" ? "naar het buitenland" : "naar het buitenland (" + d.newAddr + ")";
+        return ["Geachte heer/mevrouw,", "", "Per " + d.date + " verhuis ik " + dest + ". Hierbij zeg ik mijn overeenkomst voor het adres " + d.oldAddr + " op per bovengenoemde datum.", "", "Graag ontvang ik een bevestiging van de opzegging en de eindafrekening.", "", "Met vriendelijke groet,", d.name].join("\n");
       }
     },
     {
@@ -817,14 +845,10 @@
 
   function getTplData() {
     var dep = parseISODate(state.departureDate);
-    var countryLabel = "";
-    if (state.country && elCountry.selectedIndex > 0) {
-      countryLabel = elCountry.options[elCountry.selectedIndex].text;
-    }
     return {
       name: state.profile.name.trim() || "[Jouw naam]",
       oldAddr: state.profile.oldAddr.trim() || "[Huidig Nederlands adres]",
-      newAddr: state.profile.newAddr.trim() || countryLabel || "[Nieuw land / adres]",
+      newAddr: mailDestination(),
       date: dep ? fmtShortDate(dep) : "[Vertrekdatum]"
     };
   }
