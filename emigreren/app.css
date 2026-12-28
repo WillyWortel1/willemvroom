@@ -110,13 +110,14 @@
 
 .emig-grid-2 {
   display: grid;
-  grid-template-columns: 1fr;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--sp-5);
+  min-width: 0;
 }
 
 @media (min-width: 600px) {
   .emig-grid-2 {
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   }
 }
 
@@ -140,6 +141,9 @@
 
 .emig-input {
   width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
   min-height: 44px;
   padding: var(--sp-3) var(--sp-4);
   font: inherit;
@@ -711,4 +715,33 @@
   .emig-task-delete {
     display: none;
   }
+}
+
+/* iOS Safari: native date inputs have an intrinsic minimum width and ignore width:100% inside grid/flex items */
+.emig-card,
+.emig-grid-2 > *,
+.emig-field {
+  min-width: 0;
+}
+
+input[type="date"].emig-input {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  min-height: 44px;
+  -webkit-appearance: none;
+  appearance: none;
+  text-align: left;
+}
+
+input[type="date"].emig-input::-webkit-date-and-time-value {
+  text-align: left;
+  margin: 0;
+}
+
+input[type="date"].emig-input::-webkit-datetime-edit {
+  text-align: left;
+  padding: 0;
 }
