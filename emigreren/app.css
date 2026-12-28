@@ -745,3 +745,32 @@ input[type="date"].emig-input::-webkit-datetime-edit {
   text-align: left;
   padding: 0;
 }
+
+/* Stap 3: oud Nederlands adres in drie rustige velden (straat, postcode, plaats) */
+.emig-addr-group {
+  border: 0;
+  margin: var(--sp-5) 0 0;
+  padding: 0;
+  min-width: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--sp-5);
+}
+
+.emig-addr-legend {
+  padding: 0;
+  margin: 0 0 var(--sp-4);
+}
+
+.emig-addr-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--sp-5);
+  min-width: 0;
+}
+
+@media (min-width: 480px) {
+  .emig-addr-row {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  }
+}

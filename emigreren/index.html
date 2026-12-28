@@ -10,7 +10,7 @@
 <link rel="icon" type="image/svg+xml" href="/emigreren/favicon.svg">
 <script src="/textsize.js?v=20261222-taptargets"></script>
 <link rel="stylesheet" href="/site.css?v=20261227">
-<link rel="stylesheet" href="/emigreren/app.css?v=20261228-iosfix">
+<link rel="stylesheet" href="/emigreren/app.css?v=20261228-adres">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="nl_NL">
 <meta property="og:site_name" content="Willem Vroom">
@@ -213,17 +213,32 @@
 <input id="tpl-name" type="text" class="emig-input" placeholder="Bijv. Jan de Vries" autocomplete="name">
 </div>
 <div class="emig-field">
-<label class="emig-label" for="tpl-old-addr">Huidig Nederlands adres</label>
-<input id="tpl-old-addr" type="text" class="emig-input" placeholder="Straat 12, 1234 AB Plaats">
-</div>
-<div class="emig-field">
-<label class="emig-label" for="tpl-new-addr">Nieuw land / adres</label>
-<input id="tpl-new-addr" type="text" class="emig-input" placeholder="Bijv. Valencia, Spanje">
-</div>
-<div class="emig-field">
 <label class="emig-label" for="tpl-date-mirror">Vertrekdatum</label>
 <input id="tpl-date-mirror" type="date" class="emig-input">
 </div>
+</div>
+
+<fieldset class="emig-addr-group">
+<legend class="emig-label emig-addr-legend">Oud Nederlands adres <span class="emig-opt">(optioneel)</span></legend>
+<div class="emig-field">
+<label class="emig-label" for="tpl-old-street">Oud adres (straat en huisnummer)</label>
+<input id="tpl-old-street" type="text" class="emig-input" placeholder="Bijv. Kerkstraat 12-A" autocomplete="street-address" maxlength="120">
+</div>
+<div class="emig-addr-row">
+<div class="emig-field emig-addr-pc">
+<label class="emig-label" for="tpl-old-postcode">Postcode</label>
+<input id="tpl-old-postcode" type="text" class="emig-input" placeholder="1234 AB" autocomplete="postal-code" autocapitalize="characters" spellcheck="false" maxlength="12">
+</div>
+<div class="emig-field emig-addr-city">
+<label class="emig-label" for="tpl-old-city">Plaats</label>
+<input id="tpl-old-city" type="text" class="emig-input" placeholder="Bijv. Maastricht" autocomplete="address-level2" maxlength="80">
+</div>
+</div>
+</fieldset>
+
+<div class="emig-field emig-mt-16">
+<label class="emig-label" for="tpl-new-addr">Nieuw adres <span class="emig-opt">(optioneel)</span></label>
+<input id="tpl-new-addr" type="text" class="emig-input" placeholder="Straat en huisnummer, postcode, plaats" autocomplete="off" maxlength="160">
 </div>
 
 <div class="emig-tpl-tabs" role="tablist" aria-label="Kies een voorbeeldmail" id="tpl-tabs"></div>
@@ -254,6 +269,6 @@
 </footer>
 </div>
 <script src="/site.js?v=20261227" defer></script>
-<script src="/emigreren/app.js?v=20261228-iosfix" defer></script>
+<script src="/emigreren/app.js?v=20261228-adres" defer></script>
 </body>
 </html>
