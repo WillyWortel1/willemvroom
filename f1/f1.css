@@ -142,3 +142,68 @@ html.f1next #nextslot{min-height:300px}
 html.f1next #nextslot{margin-top:16px}
 html.f1next #nextslot+#map{margin-top:12px}
 .note{font-size:.75rem}.spr{font-size:.75rem}
+
+/* Seizoensterugblik voor afgelopen seizoenen */
+html.f1recap #nextslot{min-height:520px}
+.recap{display:grid;gap:12px;margin-top:16px;color-scheme:light}
+html.dark .recap,html.dark .podium,html.dark .rlegend,html.dark article.rcc{color-scheme:dark}
+.rhero,.rcard{background:#fff;border:1px solid #e6e6e6;border-radius:16px;padding:16px 18px;box-shadow:0 1px 2px rgba(0,0,0,.04)}
+.rhero{border-left:4px solid var(--tc,#d62828)}
+.rchl{margin:8px 0 0;font-size:.8rem;color:#555}
+.rhero h2{font-size:1.6rem;line-height:1.15;margin:2px 0 0;letter-spacing:-.02em}
+.rcons h2{font-size:1.3rem}
+.rteam{display:flex;align-items:center;gap:8px;margin:4px 0 0;color:#555}
+.rteam i,.rlegend i,.rcl i{display:inline-block;width:12px;height:12px;border-radius:50%;background:var(--tc);flex:none}
+.rstats{list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:0;margin:12px 0 0}
+@media (min-width:560px){.rstats{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.rstats li{background:#f6f6f6;border-radius:10px;padding:8px 12px;display:flex;flex-direction:column}
+.rstats b{font-size:1.25rem;font-variant-numeric:tabular-nums;line-height:1.2}
+.rstats span{font-size:.78rem;color:#555}
+.rcard h3{margin:0 0 8px;font-size:1rem;font-weight:700;letter-spacing:-.01em}
+.rchart svg{display:block;width:100%;height:auto}
+.rcg{stroke:#e6e6e6;stroke-width:1}
+.rca{font-size:13px;fill:#555;font-variant-numeric:tabular-nums}
+.rcl{list-style:none;display:flex;flex-wrap:wrap;gap:8px 16px;padding:0;margin:8px 0 0;font-size:.85rem}
+.rcl li{display:flex;align-items:center;gap:6px}
+.rcl small{color:#555}
+.rck{flex:none;overflow:visible}
+.rct{margin-top:8px}
+.rbar2{display:grid;gap:12px}
+@media (min-width:640px){.rbar2{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.rbars ol{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.rbars li{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,2fr) 28px;align-items:center;gap:8px;font-size:.85rem}
+.rbn{overflow-wrap:anywhere}
+.rbn small{color:#555;display:block;font-size:.75rem}
+.rbt{display:block;height:10px;background:#f0f0f0;border-radius:999px;overflow:hidden}
+.rbt span{display:block;height:100%;background:var(--tc);border-radius:999px}
+.rbars b{text-align:right;font-variant-numeric:tabular-nums}
+.rlegend{list-style:none;display:flex;flex-wrap:wrap;gap:6px 16px;padding:0;margin:-6px 0 12px;font-size:.8rem;color:#555;color-scheme:light}
+.rlegend li{display:flex;align-items:center;gap:6px}
+article.rcc{border-left:4px solid var(--tc)}
+.podium{list-style:none;padding:0;margin:10px 0 0;display:grid;gap:4px;color-scheme:light}
+.podium li{display:grid;grid-template-columns:24px minmax(0,1fr) auto;gap:8px;align-items:baseline;font-size:.88rem}
+.podium .pp{font-weight:700;color:#555;font-variant-numeric:tabular-nums}
+.podium li:first-child .pp{color:#d62828}
+.podium small{color:#555;font-size:.78rem}
+.rfl{margin-top:4px}
+html.dark .rhero,html.dark .rcard{background:#161616;border-color:#2a2a2a;box-shadow:none}
+html.dark .rhero{border-left-color:var(--tc,#e64545)}
+html.dark .rstats li{background:#222}
+html.dark .rchl,html.dark .rteam,html.dark .rstats span,html.dark .rcl small,html.dark .rbn small,html.dark .rlegend,html.dark .podium small,html.dark .podium .pp{color:#aaa}
+html.dark .rcg{stroke:#2a2a2a}
+html.dark .rca{fill:#aaa}
+html.dark .rbt{background:#2a2a2a}
+html.dark .podium li:first-child .pp{color:#ff6b6b}
+
+.rct summary{min-height:44px;display:flex;align-items:center;cursor:pointer}
+.rcl li{flex-wrap:wrap;max-width:100%}
+.rcl small{overflow-wrap:anywhere}
+.rct{max-width:100%;overflow-x:auto}
+.rct table{max-width:100%}
+.recap,.recap>*{min-width:0}
+.rct table{width:100%;table-layout:fixed}
+.rct th,.rct td{overflow-wrap:anywhere;padding:4px}
+.rchart svg.rck{display:inline-block;width:28px;height:8px}
+.rct th,.rct td{overflow-wrap:normal;word-break:normal;hyphens:manual}
+@media (max-width:420px){.rct table{font-size:.75rem}.rct th,.rct td{padding:4px 2px}.rct th{letter-spacing:0}}
+.rct table{width:auto;min-width:100%;table-layout:auto}.rct th,.rct td{white-space:nowrap;padding:4px 8px}

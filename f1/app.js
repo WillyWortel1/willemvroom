@@ -148,7 +148,8 @@ async function render(races,win,src){const now=Date.now();const el=document.getE
  if(src=='fb')document.getElementById('note').textContent=L('Live data niet bereikbaar – opgeslagen kalender getoond.','Live data unavailable – showing saved calendar.');
 
  const cds=[...document.querySelectorAll('.cd[data-t]')];const tick=()=>{cds.forEach(cd=>{const ms=new Date(cd.dataset.t)-Date.now();cd.textContent=ms<=0&&cd.classList.contains('nxcd')?L('Race bezig','Race under way'):L('Race over ','Race in ')+dur(ms)})};tick();setInterval(tick,3e4);
- document.querySelectorAll('.nxb[data-j]').forEach(b=>b.onclick=()=>jump(b.dataset.j))
+ document.querySelectorAll('.nxb[data-j]').forEach(b=>b.onclick=()=>jump(b.dataset.j));
+ initRecap(races)
  el.addEventListener('toggle',e=>{const d=e.target;if(d.classList&&d.classList.contains('std')&&d.open)openStd(d)},true);
  el.addEventListener('toggle',async e=>{const d=e.target;if(!(d.classList&&d.classList.contains('trk')&&d.open&&!d.dataset.l))return;d.dataset.l=1;const tb=d.querySelector('.tb'),id=d.dataset.c,cr=CR[id];
   const cap=`<small><a href="${cr.u}" target=_blank rel=noopener>${cr.a}</a>, ${cr.l}, Wikimedia Commons</small>`;
@@ -166,9 +167,178 @@ async function render(races,win,src){const now=Date.now();const el=document.getE
 
  (async()=>{try{ await loadMap();if(!L_)return;const map=L_.map('map',{scrollWheelZoom:false,attributionControl:false}).setView([25,10],1);L_.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:''}).addTo(map);L_.control.attribution({prefix:false}).addAttribution('© OpenStreetMap').addTo(map);
  const mk={};races.forEach(r=>{const c=r.Circuit,n=r===next;mk[r.round]=L_.circleMarker([+c.Location.lat,+c.Location.long],{radius:n?8:5,color:n?'#d62828':'#111',fillColor:n?'#d62828':(T(r)<now?'#999':'#111'),fillOpacity:1,weight:n?3:1,className:(n?'mk nx':(T(r)<now?'mk ps':'mk up'))+' mk-r'+r.round}).addTo(map).bindPopup(`<div class=pj data-j="r${r.round}"><b>${r.round}. ${r.raceName}</b><br>${c.circuitName}<em>${L('Bekijk ›','View ›')}</em></div>${r.season=='2027'&&c.circuitId=='bahrain'?`<div class=pj data-j="rT"><b>${L('Wintertest','Pre-season testing')}</b><em>${L('Bekijk ›','View ›')}</em></div>`:''}`)});
- map.on('popupopen',e=>{e.popup.getElement().querySelectorAll('.pj').forEach(b=>b.onclick=()=>{map.closePopup();jump(b.dataset.j)})});
+ if(RCP)paintMap(RCP);map.on('popupopen',e=>{e.popup.getElement().querySelectorAll('.pj').forEach(b=>b.onclick=()=>{map.closePopup();jump(b.dataset.j)})});
  el.addEventListener('click',e=>{const a=e.target.closest('[data-r]');if(a){const m=mk[a.dataset.r];map.setView(m.getLatLng(),11);m.openPopup()}});}catch(x){console.error(x)}})()
 }
+
+  /* ---- Seizoensterugblik voor afgelopen seizoenen (2023-2026) ---- */
+  const TC = {
+    "Red Bull": ["#3671c6", "#5b8def"],
+    McLaren: ["#ff8000", "#ff9a33"],
+    Ferrari: ["#e8002d", "#ff4d5e"],
+    Mercedes: ["#00a19c", "#27f4d2"],
+    "Aston Martin": ["#229971", "#3fbf92"],
+    "Alpine F1 Team": ["#2293d1", "#4cb4ee"],
+    Williams: ["#1868db", "#64c4ff"],
+    "RB F1 Team": ["#6692ff", "#8fb0ff"],
+    AlphaTauri: ["#5e8faa", "#7fb0c9"],
+    "Haas F1 Team": ["#b6babd", "#d0d3d5"],
+    "Alfa Romeo": ["#c92d4b", "#e0566f"],
+    Sauber: ["#52e252", "#6ff06f"],
+    Audi: ["#f50537", "#ff4d6d"],
+    "Cadillac F1 Team": ["#909090", "#b8b8b8"],
+  };
+  const tc = (t) => (TC[t] || ["#8a8a8a", "#aaaaaa"]).join(" ");
+  const tcv = (t) => { const c = TC[t] || ["#8a8a8a", "#aaaaaa"]; return `light-dark(${c[0]},${c[1]})`; };
+  const tshort = (t) => t.replace(/ F1 Team$/, "");
+  const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+  let RCP = null;
+  const pad2 = (n) => String(n).padStart(2, "0");
+  async function jget(u) { const r = await fetch(u); if (!r.ok) throw 0; return r.json(); }
+  async function cached(k, fn) {
+    try { const v = sessionStorage.getItem(k); if (v) return JSON.parse(v); } catch (e) {}
+    const o = await fn();
+    if (o) try { sessionStorage.setItem(k, JSON.stringify(o)); } catch (e) {}
+    return o;
+  }
+  async function recapData(y, n) {
+    const rounds = Array.from({ length: n }, (_, i) => i + 1);
+    const res = await Promise.all(rounds.map((i) => jget(`/f1/results/${y}-r${pad2(i)}.json?v=20261027-sz`).catch(() => null)));
+    let st = null, fin = null, cc = null;
+    if (y === "2025" || y === "2026") {
+      st = await Promise.all(rounds.map((i) => jget(`/f1/standings/${y}-r${pad2(i)}.json?v=20261021-f1x`).catch(() => null)));
+      if (st.some((x) => !x)) st = null;
+    }
+    if (st) {
+      st = { rounds: st.map((x) => x.d), c: st[st.length - 1].c };
+      fin = st.rounds[n - 1];
+      cc = st.c && st.c[0];
+    } else {
+      // 2023/2024: eindstand coureurs uit lokaal YYYY-champion.json; constructeurs via één verzoek aan Jolpica (al gebruikte bron)
+      try {
+        const ch = await jget(`/f1/${y}-champion.json?v=20261027-sz`);
+        const L0 = ch.MRData.StandingsTable.StandingsLists[0];
+        if (L0 && +L0.round === n) fin = L0.DriverStandings.map((x) => [x.positionText || x.position, x.Driver.givenName + " " + x.Driver.familyName, (x.Constructors || []).slice(-1)[0]?.name || "", x.points, x.wins]);
+      } catch (e) {}
+      try {
+        cc = await cached("f1rcp-cc-" + y, async () => {
+          const cs = await get(`https://api.jolpi.ca/ergast/f1/${y}/constructorStandings.json?limit=100`);
+          const x = cs.StandingsTable.StandingsLists[0].ConstructorStandings[0];
+          return [x.position, x.Constructor.name, x.points, x.wins];
+        });
+      } catch (e) { cc = null; }
+    }
+    return { y, n, res, st, champ: fin, cc };
+  }
+  function lineChart(st, n) {
+    const last = st.rounds[n - 1];
+    if (!last) return "";
+    const top = last.slice(0, 4);
+    const W = 360, H = 210, ml = 32, mr = 10, mt = 10, mb = 24;
+    const maxP = Math.max(...top.map((d) => +d[3]), 1);
+    const step = maxP > 600 ? 200 : maxP > 300 ? 100 : 50;
+    const yMax = Math.ceil(maxP / step) * step;
+    const X = (i) => ml + ((i - 1) / Math.max(1, n - 1)) * (W - ml - mr);
+    const Y = (p) => mt + (1 - p / yMax) * (H - mt - mb);
+    let g = "";
+    for (let p = 0; p <= yMax; p += step) g += `<line x1=${ml} x2=${W - mr} y1=${Y(p).toFixed(1)} y2=${Y(p).toFixed(1)} class=rcg /><text x=${ml - 6} y=${(Y(p) + 4).toFixed(1)} text-anchor=end class=rca>${p}</text>`;
+    const xt = [1, Math.round(n / 4), Math.round(n / 2), Math.round((3 * n) / 4), n].filter((v, i, a) => a.indexOf(v) === i);
+    xt.forEach((i) => (g += `<text x=${X(i).toFixed(1)} y=${H - 10} text-anchor=middle class=rca>${i}</text>`));
+    const lines = top.map((d, k) => {
+      const pts = [];
+      for (let i = 1; i <= n; i++) {
+        const row = (st.rounds[i - 1] || []).find((x) => x[1] === d[1]);
+        pts.push(`${X(i).toFixed(1)},${Y(row ? +row[3] : 0).toFixed(1)}`);
+      }
+      const dash = ["", "6 4", "2 4", "10 4 2 4"][k];
+      return `<polyline points="${pts.join(" ")}" fill=none stroke="${tcv(d[2])}" stroke-width=3 stroke-linejoin=round stroke-linecap=round${dash ? ` stroke-dasharray="${dash}"` : ""} />`;
+    }).join("");
+    const legend = top.map((d, k) => { const dash = ["", "6 4", "2 4", "10 4 2 4"][k]; return `<li><svg class=rck viewBox="0 0 28 8" width=28 height=8 aria-hidden=true><line x1=1 x2=27 y1=4 y2=4 stroke="${tcv(d[2])}" stroke-width=3 stroke-linecap=round${dash ? ` stroke-dasharray="${dash}"` : ""} /></svg>${esc(d[1])} <small>${esc(tshort(d[2]))} · ${d[3]} ${L("pnt", "pts")}</small></li>`; }).join("");
+    const rows = [];
+    for (let i = 1; i <= n; i++) rows.push(`<tr><td>${i}</td>${top.map((d) => { const row = (st.rounds[i - 1] || []).find((x) => x[1] === d[1]); return `<td>${row ? row[3] : ""}</td>`; }).join("")}</tr>`);
+    const summary = top.map((d) => `${d[1]} ${d[3]}`).join(", ");
+    return `<section class="rcard rchart" aria-labelledby=rch><h3 id=rch>${L("Puntenverloop top 4", "Points progression, top 4")}</h3><svg viewBox="0 0 ${W} ${H}" role=img aria-label="${esc(L("Puntenverloop per race voor ", "Points after each round for ") + summary)}">${g}${lines}</svg><ul class=rcl>${legend}</ul><p class=note>${L("Punten na elke race (ronde 1–", "Points after each round (rounds 1–")}${n}).</p><details class=rct><summary>${L("Toon als tabel", "Show as table")}</summary><table><tr><th>${L("Ronde", "Round")}</th>${top.map((d) => `<th>${esc(d[1].split(" ").slice(-1)[0].slice(0, 3).toUpperCase())}</th>`).join("")}</tr>${rows.join("")}</table></details></section>`;
+  }
+  function bars(title, items, unit) {
+    const max = Math.max(...items.map((x) => x[1]), 1);
+    return `<section class="rcard rbars"><h3>${title}</h3><ol>${items.map(([name, v, team]) => `<li><span class=rbn>${esc(name)}${team ? ` <small>${esc(tshort(team))}</small>` : ""}</span><span class=rbt aria-hidden=true><span style="width:${((v / max) * 100).toFixed(1)}%;--tc:${tcv(team || name)}"></span></span><b>${v}</b></li>`).join("")}</ol>${unit ? `<p class=note>${unit}</p>` : ""}</section>`;
+  }
+  function recapHTML(D, races) {
+    const { y, n, res, st } = D;
+    const ok = res.filter(Boolean);
+    if (ok.length < n) return "";
+    const wins = {}, teamWins = {}, pods = {}, fls = {}, dteam = {};
+    res.forEach((r) => {
+      const w = r.r.find((x) => x[0] === "1") || r.r[0];
+      wins[w[1]] = (wins[w[1]] || 0) + 1;
+      dteam[w[1]] = w[2];
+      teamWins[w[2]] = (teamWins[w[2]] || 0) + 1;
+      r.r.filter((x) => /^[123]$/.test(x[0])).forEach((x) => { pods[x[1]] = (pods[x[1]] || 0) + 1; dteam[x[1]] = x[2]; });
+      if (r.fl) fls[r.fl[0]] = (fls[r.fl[0]] || 0) + 1;
+    });
+    const srt = (o) => Object.entries(o).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
+    const champ = D.champ && D.champ[0];
+    const runner = D.champ && D.champ[1];
+    const cc = D.cc;
+    const dw = srt(wins), tw = srt(teamWins), dp = srt(pods), df = srt(fls);
+    const stat = (v, l) => `<li><b>${v}</b><span>${l}</span></li>`;
+    const margin = champ && runner ? +champ[3] - +runner[3] : null;
+    const hero = champ ? `<div class=rhero style="--tc:${tcv(champ[2])}"><p class=nxk>${L("Seizoensterugblik", "Season recap")} ${y}</p><p class=rchl>${L("Wereldkampioen", "World Champion")}</p><h2>${esc(champ[1])}</h2><p class=rteam><i aria-hidden=true></i>${esc(champ[2])}</p><ul class=rstats>${stat(champ[3], L("punten", "points"))}${stat(wins[champ[1]] || 0, L("overwinningen", "wins"))}${stat(pods[champ[1]] || 0, L("podia", "podiums"))}${margin !== null ? stat("+" + margin, L("voorsprong op nr. 2", "ahead of P2")) : ""}</ul>${runner ? `<p class=note>${L("Nr. 2", "Runner-up")}: ${esc(runner[1])} (${esc(tshort(runner[2]))}, ${runner[3]})</p>` : ""}</div>` : "";
+    const cons = cc ? `<div class="rhero rcons" style="--tc:${tcv(cc[1])}"><p class=rchl>${L("Constructeurskampioen", "Constructors' Champion")}</p><h2>${esc(cc[1])}</h2><ul class=rstats>${stat(cc[2], L("punten", "points"))}${stat(teamWins[cc[1]] || 0, L("overwinningen", "wins"))}</ul></div>` : "";
+    const season = `<section class="rcard rseason"><h3>${L("Het seizoen in cijfers", "The season in numbers")}</h3><ul class=rstats>${stat(n, L("races", "races"))}${stat(dw.length, L("verschillende winnaars", "different winners"))}${stat(tw.length, L("winnende teams", "winning teams"))}${dp[0] ? stat(dp[0][1], L("podia, ", "podiums, ") + esc(dp[0][0].split(" ").slice(-1)[0])) : ""}</ul>${df[0] ? `<p class=note>${L("Meeste snelste ronden", "Most fastest laps")}: ${esc(df[0][0])} (${df[0][1]})</p>` : ""}</section>`;
+    const wb = bars(L("Overwinningen per coureur", "Wins per driver"), dw.map(([d, v]) => [d, v, dteam[d]]));
+    const tb = bars(L("Overwinningen per team", "Wins per team"), tw);
+    const chart = st && st.rounds.filter(Boolean).length === n ? lineChart(st, n) : D.champ ? bars(L("Eindstand top 5", "Final standings, top 5"), D.champ.slice(0, 5).map((d) => [d[1], +d[3], d[2]]), L("Punten aan het einde van het seizoen.", "Points at the end of the season.")) : "";
+    return `<div class=recap>${hero}${cons}${season}${chart}<div class=rbar2>${wb}${tb}</div></div>`;
+  }
+  function legendHTML(D) {
+    const teams = [];
+    D.res.forEach((r) => { if (!r) return; const w = r.r.find((x) => x[0] === "1") || r.r[0]; if (!teams.includes(w[2])) teams.push(w[2]); });
+    if (!teams.length) return "";
+    return `<ul class=rlegend aria-label="${L("Winnaar per team", "Winner by team")}">${teams.map((t) => `<li><i style="--tc:${tcv(t)}" aria-hidden=true></i>${esc(tshort(t))}</li>`).join("")}</ul>`;
+  }
+  function paintCards(D) {
+    D.res.forEach((r, idx) => {
+      if (!r) return;
+      const a = document.getElementById("r" + (idx + 1));
+      if (!a) return;
+      const pod = ["1", "2", "3"].map((p) => r.r.find((x) => x[0] === p)).filter(Boolean);
+      if (!pod.length) return;
+      a.classList.add("rcc");
+      a.style.setProperty("--tc", tcv(pod[0][2]));
+      const old = a.querySelector(":scope > .win");
+      const html = `<ol class=podium aria-label="${L("Podium", "Podium")}">${pod.map((x) => `<li><span class=pp>${x[0]}</span><span class=pn>${esc(x[1])}</span><small>${esc(tshort(x[2]))}</small></li>`).join("")}</ol>${r.fl ? `<p class=note rfl>⏱ ${L("Snelste ronde", "Fastest lap")}: ${esc(r.fl[0])} – ${esc(r.fl[1])}</p>` : ""}`;
+      if (old) old.outerHTML = html; else a.querySelector(".h").insertAdjacentHTML("afterend", html);
+    });
+  }
+  function paintMap(D) {
+    D.res.forEach((r, idx) => {
+      if (!r) return;
+      const w = r.r.find((x) => x[0] === "1") || r.r[0];
+      document.querySelectorAll(`#map .mk-r${idx + 1}`).forEach((m) => {
+        m.style.setProperty("fill", tcv(w[2]));
+        m.style.setProperty("stroke", tcv(w[2]));
+        m.classList.add("rcm");
+      });
+    });
+  }
+  async function initRecap(races) {
+    const y = races[0].season;
+    if (!["2023", "2024", "2025", "2026"].includes(y)) return;
+    const now = Date.now();
+    if (races.some((r) => T(r).getTime() + 2 * 36e5 > now)) return;
+    let D;
+    try { D = await recapData(y, races.length); } catch (e) { return; }
+    const html = recapHTML(D, races);
+    if (!html) return;
+    RCP = D;
+    const slot = document.getElementById("nextslot");
+    if (slot) slot.innerHTML = html; else document.getElementById("map").insertAdjacentHTML("beforebegin", html);
+    document.getElementById("map").insertAdjacentHTML("afterend", legendHTML(D));
+    paintCards(D);
+    paintMap(D);
+  }
+
 let L_;
 function loadMap(){if(L_)return Promise.resolve();
   return new Promise(res=>{const go=()=>{if(window.L){L_=window.L;return res()}
