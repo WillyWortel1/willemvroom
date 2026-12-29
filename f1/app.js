@@ -13,12 +13,21 @@ const LAPS={albert_park:58,shanghai:56,suzuka:53,bahrain:57,jeddah:50,miami:57,i
 let TR=[],CR={},CN=null;
 const CAL='<svg viewBox="0 0 24 24" width=16 height=16 fill=none stroke=currentColor stroke-width=2 stroke-linecap=round stroke-linejoin=round><rect x=3 y=5 width=18 height=16 rx=2 /><path d="M3 10h18M8 3v4M16 3v4"/></svg>';
 const SEA=new URLSearchParams(location.search).get('s');const OLD=['2023','2024','2025'].includes(SEA);
-function calUI(y){const b=document.getElementById('cal');if(!b)return;const f=`willemvroom.nl/f1/f1-${y}.ics`;
+const UTZ=(()=>{try{return Intl.DateTimeFormat().resolvedOptions().timeZone||''}catch(e){return ''}})();
+const XT=!!UTZ&&UTZ!=='Europe/Amsterdam';
+const XN=XT?(fmt(new Date(),UTZ,{timeZoneName:'short'}).split(' ').slice(1).join(' ')||UTZ):'';
+const XH=XT?'<th>'+L('Jouw tijd','Your time')+' ('+XN+')</th>':'';
+const TZC=L('Tijden in Nederlandse tijd (NL)','Times in Dutch time (NL)')+(XT?L(' en in jouw tijdzone',' and in your time zone')+' ('+XN+').':'.');
+const dnum=s=>{const p=Object.fromEntries(new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Amsterdam',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(s).map(x=>[x.type,x.value]));return Date.UTC(+p.year,+p.month-1,+p.day)};
+const dleft=(ds,now)=>Math.round((Date.UTC(+ds.slice(0,4),+ds.slice(5,7)-1,+ds.slice(8,10))-dnum(new Date(now)))/864e5);
+const dtxt=n=>n<=0?L('vandaag','today'):n===1?L('morgen','tomorrow'):L('over ','in ')+n+L(' dagen',' days');
+
+let CALY=null;function calUI(y){const b=document.getElementById('cal');if(!b||CALY===y)return;CALY=y;const f=`willemvroom.nl/f1/f1-${y}.ics`;
  b.innerHTML=`<button type=button class=calb aria-expanded=false>${CAL}<span>${L('Zet in je agenda','Add to calendar')}</span></button><div class=calsheet hidden><a href="webcal://${f}">${L('Abonneren (iPhone/Mac)','Subscribe (iPhone/Mac)')}</a><a href="https://calendar.google.com/calendar/r?cid=webcal://${f}" target=_blank rel=noopener>${L('Google Agenda','Google Calendar')}</a><a href="/f1/f1-${y}.ics?v=20261021-f1x">Download .ics</a><p>${L('Abonneren houdt tijden automatisch bij.','Subscribing keeps times up to date automatically.')}${y=='2027'?' '+L('2027: voorlopige weekenddata, tijden volgen.','2027: provisional weekend dates, times to follow.'):''}</p></div>`;
  const bt=b.querySelector('.calb'),sh=b.querySelector('.calsheet');bt.onclick=()=>{sh.hidden=!sh.hidden;bt.setAttribute('aria-expanded',!sh.hidden)}}
 async function load(){let races,src='live';if(SEA!='2023'&&SEA!='2024')calUI(['2025','2027'].includes(SEA)?SEA:'2026');
  try{CR=await (await fetch('/f1/tracks/credits.json?v=20261021-f1x')).json();TR=Object.keys(CR)}catch(e){}
- document.getElementById('sw').innerHTML=['2023','2024','2025','2026','2027'].map(y=>(SEA||'2026')==y?`<b>${y}</b>`:`<a href="?s=${y}">${y}</a>`).join(' ');
+ const swY=y=>{document.getElementById('sw').innerHTML=['2023','2024','2025','2026','2027'].map(x=>(SEA||y)==x?`<b>${x}</b>`:`<a href="?s=${x}">${x}</a>`).join(' ')};swY('2026');
  if(OLD){try{races=(await (await fetch(`/f1/${SEA}.json?v=20261027-sz`)).json()).MRData.RaceTable.Races}catch(e){}
   if(!races||!races.length){races=(await get(`https://api.jolpi.ca/ergast/f1/${SEA}.json?limit=100`)).RaceTable.Races}
   let win={};try{(await (await fetch(`/f1/${SEA}-winners.json?v=20261027-sz`)).json()).MRData.RaceTable.Races.forEach(r=>{win[r.round]=r.Results[0].Driver;WL[r.season+'-'+r.round]=+r.Results[0].laps})}
@@ -32,11 +41,15 @@ async function load(){let races,src='live';if(SEA!='2023'&&SEA!='2024')calUI(['2
   if(!races||!races.length){document.getElementById('list').innerHTML='<p class=sub>'+L('Kalender 2027 nog niet bekend.','2027 calendar not yet published.')+'</p>';return}
   return render(races,{},src)}
  try{races=(await get('https://api.jolpi.ca/ergast/f1/current.json')).RaceTable.Races;
-  const last=races[races.length-1];if(new Date()>new Date(T(last).getTime()+864e5)){try{const n=(await get('https://api.jolpi.ca/ergast/f1/'+(+last.season+1)+'.json')).RaceTable.Races;if(n.length)races=n}catch(e){}}}
+  const last=races[races.length-1];if(!SEA&&new Date()>new Date(T(last).getTime()+864e5)){try{const n=(await get('https://api.jolpi.ca/ergast/f1/'+(+last.season+1)+'.json')).RaceTable.Races;if(n.length)races=n}catch(e){}
+   if(races[0].season===last.season){try{const f=(await (await fetch('/f1/'+(+last.season+1)+'.json?v=20261021-f1x')).json()).MRData.RaceTable.Races;if(f&&f.length){races=f;src=f.some(x=>x.provisional)?'prov':'live'}}catch(e){}}}}
  catch(e){races=(await (await fetch('/f1/fallback.json?v=20261021-f1x')).json()).MRData.RaceTable.Races;src='fb'}
  let win={};try{(await get('https://api.jolpi.ca/ergast/f1/'+races[0].season+'/results/1.json?limit=100')).RaceTable.Races.forEach(r=>{win[r.round]=r.Results[0].Driver;WL[r.season+'-'+r.round]=+r.Results[0].laps})}
  catch(e){try{(await (await fetch('/f1/winners.json?v=20261021-f1x')).json()).MRData.RaceTable.Races.forEach(r=>{win[r.round]=r.Results[0].Driver;WL[r.season+'-'+r.round]=+r.Results[0].laps})}catch(e){}}
- render(races,win,src)}
+ if(!SEA){swY(races[0].season);if(!['2023','2024'].includes(races[0].season))calUI(races[0].season)}
+ render(races,win,src);
+ if(!races.some(r=>T(r).getTime()+2*36e5>Date.now())){try{const y=races[0].season,k=y+'-r'+String(races.length).padStart(2,'0');const st=await (await fetch('/f1/standings/'+k+'.json?v=20261021-f1x')).json();const d=st.d&&st.d[0];
+   if(d&&+st.round===races.length)document.getElementById('subt').textContent=L('Seizoen ','Season ')+y+L(' afgelopen · Wereldkampioen: ',' complete · World Champion: ')+d[1]+' ('+d[3]+L(' punten)',' points)')}catch(e){}}}
 function provTimes(r,tz){const d0=new Date(r.start+'T12:00:00Z'),day=i=>new Date(d0.getTime()+i*864e5);
  const S=r.sprint?[['VT1','FP1',0],['Sprintkwalificatie','Sprint Qualifying',0],['Sprint','Sprint',1],['Kwalificatie','Qualifying',1],['Race','Race',2]]:[['VT1','FP1',0],['VT2','FP2',0],['VT3','FP3',1],['Kwalificatie','Qualifying',1],['Race','Race',2]];
  const ref=day(2),tbc=L('nog niet bekend','TBC');
@@ -89,26 +102,53 @@ document.addEventListener('toggle',async e=>{const d=e.target;if(!d.classList||!
  if(!rows){delete d.dataset.ok;b.innerHTML=`<p class=note>${L('Nog niet beschikbaar.','Not available yet.')}</p>`;return}
  b.innerHTML=`<table><tr><th>#</th><th>${L('Coureur','Driver')}</th><th>${L('Team','Team')}</th></tr>${rows.map(x=>`<tr${x.p=='1'?' class=race':''}><td>${x.p}</td><td>${x.n}</td><td>${x.tm}</td></tr>`).join('')}</table><p class=note>${L('Bron','Source')}: ${src}.${src!='Jolpica-F1'?' '+L('Voorlopig; straffen kunnen de grid nog wijzigen.','Provisional; penalties may still change the grid.'):''}</p>`},true);
 function lpInfo(r,id){const m=LAPS[id],sm=(r.Sprint||r.sprint)&&SLAPS[id],g=WL[r.season+'-'+r.round],R=L('ronden','laps');if(!m)return'';return`<p class=lpi><span>Race: ${m} ${R}${g&&g<m?` (${L('gereden','completed')}: ${g})`:''}</span>${sm?` · <span>Sprint: ${sm} ${R}</span>`:''}</p>`}
-function render(races,win,src){const now=Date.now();const el=document.getElementById('list');
+function dur(ms){let s=Math.max(0,ms/1e3|0);const d=s/86400|0,h=s%86400/3600|0,m=s%3600/60|0;return `${d}d ${h}${L('u','h')} ${m}m`}
+function heroHTML(races,next,now){
+  if(!next)return '';
+  const y=races[0].season,c=next.Circuit,tz=TZ[c.circuitId]||'UTC';
+  const test=y=='2027'&&dleft('2027-02-27',now)>=0;
+  const ics=r=>`/f1/ics/${r.season}-r${String(r.round).padStart(2,'0')}.ics?v=20261021-f1x`;
+  const D={weekday:'short',day:'numeric',month:'short'};
+  const sp=(next.Sprint||next.sprint)?' <span class=spr>Sprint</span>':'';
+  let k,id,title,meta,cd,href,cal,tzl='';
+  if(test){
+    k=L('Eerstvolgend','Up next');id='rT';title=L('Wintertest','Pre-season testing');
+    meta=`Bahrain International Circuit · Sakhir, Bahrain<br>${fmt(new Date('2027-02-24T12:00:00Z'),'UTC',D)} – ${fmt(new Date('2027-02-27T12:00:00Z'),'UTC',D)}`;
+    const n=dleft('2027-02-24',now);cd=n>0?L('Wintertest ','Testing ')+dtxt(n):L('Wintertest bezig','Testing under way');
+    href='/f1/ics/2027-test.ics?v=20261021-f1x';cal=L('Wintertest in agenda','Add testing to calendar');
+  }else{
+    k=L('Volgende race','Next race');id='r'+next.round;title=`${next.round}. ${next.raceName.replace('Grand Prix','GP')}`;
+    meta=`${c.circuitName} · ${c.Location.locality}, ${c.Location.country}<br>${next.provisional?pd(next):wr(next,tz)}`;
+    if(next.provisional)cd=L('Race ','Race ')+dtxt(dleft(next.date,now));
+    else{const ms=T(next)-now;cd=ms<=0?L('Race bezig','Race under way'):L('Race over ','Race in ')+dur(ms);
+      tzl=`<p class=note>${fmt(T(next),'Europe/Amsterdam',{weekday:'long',day:'numeric',month:'long'})} ${fmt(T(next),'Europe/Amsterdam',{hour:'2-digit',minute:'2-digit'})} ${L('Nederlandse tijd','Dutch time')}${XT?` · ${fmt(T(next),UTZ,{hour:'2-digit',minute:'2-digit'})} ${L('jouw tijd','your time')} (${XN})`:''}</p>`}
+    href=ics(next);cal=L('Deze race in agenda','Add this race to calendar');
+  }
+  const raceLine=test?`<p class=nxr>${L('Eerste race','First race')}: <b>${next.raceName.replace('Grand Prix','GP')}</b>${sp} · ${next.provisional?pd(next):wr(next,tz)} · ${L('race ','race ')}${dtxt(dleft(next.date,now))}</p>`:'';
+  return `<section class=nextup aria-labelledby=nxh><p class=nxk id=nxh>${k}</p><h2>${title}${test?'':sp}</h2><p class=nxm>${meta}</p><p class="cd nxcd"${!test&&!next.provisional?` data-t="${T(next).toISOString()}"`:''}>${cd}</p>${tzl}${raceLine}<p class=nxa><button type=button class=nxb data-j="${id}">${test?L('Bekijk wintertest','View testing'):L('Bekijk race','View race')}</button>${['2023','2024'].includes(y)?'':`<a class="nxb sec" href="${href}">${CAL}<span>${cal}</span></a>`}</p><p class=note>${TZC}</p></section>`;
+}
+
+async function render(races,win,src){const now=Date.now();const el=document.getElementById('list');
  document.getElementById('season').textContent=races[0].season;
  const next=races.find(r=>T(r).getTime()+2*36e5>now);
  {const lp=races.filter(x=>T(x).getTime()+2*36e5<now).pop();LASTPAST=lp?`${lp.season}-r${String(lp.round).padStart(2,'0')}`:null}
  const card=r=>{const c=r.Circuit,tz=TZ[c.circuitId]||'UTC',past=T(r).getTime()+2*36e5<now,isN=r===next;
   const rows=r.provisional?'':SES.map(([k,nl,en])=>{const s=k?r[k]:r;if(!s)return'';const d=T(s);
-   return `<tr${k?'':' class=race'}><td>${L(nl,en)}</td><td>${fmt(d,tz,{weekday:'short',day:'numeric',month:'short'})} ${fmt(d,tz,{hour:'2-digit',minute:'2-digit'})}</td><td><b>${fmt(d,'Europe/Amsterdam',{weekday:'short',day:'numeric',month:'short'})} ${fmt(d,'Europe/Amsterdam',{hour:'2-digit',minute:'2-digit'})}</b></td></tr>`}).join('');
+   const c=(z,b)=>{const v=`${fmt(d,z,{weekday:'short',day:'numeric',month:'short'})} ${fmt(d,z,{hour:'2-digit',minute:'2-digit'})}`;return `<td>${b?`<b>${v}</b>`:v}</td>`};return `<tr${k?'':' class=race'}><td>${L(nl,en)}</td>${c(tz)}${c('Europe/Amsterdam',1)}${XT?c(UTZ):''}</tr>`}).join('');
   const w=win[r.round];
-  return `<article class="${past?'past':''}${isN?' next':''}" id="r${r.round}"><div class=h><span class=rd>${r.round}</span>${["2023","2024"].includes(r.season)?"":`<a class=ical href="/f1/ics/${r.season}-r${String(r.round).padStart(2,'0')}.ics?v=20261021-f1x" aria-label="${L('In agenda','Add to calendar')}: ${r.raceName}" title="${L('In agenda','Add to calendar')}">${CAL}</a>`}<div><h2>${r.raceName.replace('Grand Prix','GP')}</h2><p>${c.circuitName} · ${c.Location.locality}, ${c.Location.country}</p>${r.provisional?'':`<p class=wk>${wr(r,tz)}</p>`}</div></div>
-  ${isN&&!r.provisional?`<p class=cd data-t="${T(r).toISOString()}"></p>`:''}${past&&w?`<p class=win>${L('Winnaar','Winner')}: ${w.givenName} ${w.familyName}</p>`:''}
-  ${r.provisional?`<p class=prov>${pd(r)} · ${r.sprint?'Sprint · ':''}${L('Voorlopig, sessietijden nog niet bekend','Provisional, session times not yet published')}</p>${provTimes(r,tz)}`:`<details${isN?' open':''}><summary>${L('Tijden','Times')}</summary><table><tr><th></th><th>${L('Lokaal','Local')} (${off(T(r),tz)})</th><th>NL</th></tr>${rows}</table>
+  return `<article class="${past?'past':''}${isN?' next':''}" id="r${r.round}"><div class=h><span class=rd>${r.round}</span>${["2023","2024"].includes(r.season)?"":`<a class=ical href="/f1/ics/${r.season}-r${String(r.round).padStart(2,'0')}.ics?v=20261021-f1x" aria-label="${L('In agenda','Add to calendar')}: ${r.raceName}" title="${L('In agenda','Add to calendar')}">${CAL}</a>`}<div><h2>${r.raceName.replace('Grand Prix','GP')}${(r.Sprint||r.sprint)?' <span class=spr>Sprint</span>':''}</h2><p>${c.circuitName} · ${c.Location.locality}, ${c.Location.country}</p>${r.provisional?'':`<p class=wk>${wr(r,tz)}</p>`}</div></div>
+  ${isN&&!r.provisional?`<p class=cd data-t="${T(r).toISOString()}"></p>`:''}${isN&&r.provisional?`<p class=cd data-d="${r.date}">${L('Race ','Race ')}${dtxt(dleft(r.date,now))}</p>`:''}${past&&w?`<p class=win>${L('Winnaar','Winner')}: ${w.givenName} ${w.familyName}</p>`:''}
+  ${r.provisional?`<p class=prov>${pd(r)} · ${r.sprint?'Sprint · ':''}${L('Voorlopig, sessietijden nog niet bekend','Provisional, session times not yet published')}</p>${provTimes(r,tz)}`:`<details${isN?' open':''}><summary>${L('Tijden','Times')}</summary><table><tr><th></th><th>${L('Lokaal','Local')} (${off(T(r),tz)})</th><th>NL</th>${XH}</tr>${rows}</table>
   </details>`}${resBlock(r,past)}${qBlock(r)}${qBlock(r,1)}${stdBlock(r,past,isN)}${ptsBlock(r)}${TR.includes(c.circuitId)?`<details class=trk data-c="${c.circuitId}"><summary>${L('Plattegrond','Circuit map')}</summary><div class=tb></div>${lpInfo(r,c.circuitId)}</details>`:''}</article>`};
  const isPast=r=>T(r).getTime()+2*36e5<now,pr=races.filter(isPast),up=races.filter(r=>!isPast(r));
- el.innerHTML=(races[0].season=='2027'?testCard():'')+(pr.length?`<details class=pastgrp${up.length?'':' open'}><summary>${L('Verreden races','Past races')} (${pr.length})</summary><div class=pastl>${pr.map(card).join('')}</div></details>`:'')+(up.length?card(up[0]):'')+(up.length>1?`<details class=pastgrp><summary>${L('Volgende races','Later races')} (${up.length-1})</summary><div class=pastl>${up.slice(1).map(card).join('')}</div></details>`:'');
+ el.innerHTML=(races[0].season=='2027'?testCard():'')+(pr.length?`<details class=pastgrp${up.length?'':' open'}><summary>${L('Verreden races','Past races')} (${pr.length})</summary><div class=pastl>${pr.map(card).join('')}</div></details>`:'')+(up.length?card(up[0]):'')+(up.length>1?`<details class=pastgrp><summary>${L('Latere races','Later races')} (${up.length-1})</summary><div class=pastl>${up.slice(1).map(card).join('')}</div></details>`:'');
+ {const mp=document.getElementById('nextslot')||document.getElementById('map'),hh=heroHTML(races,next,now);if(mp.id=='nextslot'){mp.innerHTML=hh}else{document.querySelectorAll('.nextup').forEach(x=>x.remove());if(hh)mp.insertAdjacentHTML('beforebegin',hh)}}
  if(src=='prov')document.getElementById('subt').textContent=L('Officiële racedatums; sessietijden volgen zodra ze bekend zijn.','Official race dates; session times will follow once published.');
  if(src=='prov')document.getElementById('note').textContent=L('Bron: officiële kalender 2027 (formula1.com / FIA, 16-09-2026). Voorlopig; tijden volgen later.','Source: official 2027 calendar (formula1.com / FIA, 16 Sep 2026). Provisional; times to follow.');
  if(src=='fb')document.getElementById('note').textContent=L('Live data niet bereikbaar – opgeslagen kalender getoond.','Live data unavailable – showing saved calendar.');
- const map=L_.map('map',{scrollWheelZoom:false,attributionControl:false}).setView([25,10],1);L_.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:''}).addTo(map);L_.control.attribution({prefix:false}).addAttribution('© OpenStreetMap').addTo(map);
- const mk={};races.forEach(r=>{const c=r.Circuit,n=r===next;mk[r.round]=L_.circleMarker([+c.Location.lat,+c.Location.long],{radius:n?8:5,color:n?'#d62828':'#111',fillColor:n?'#d62828':(T(r)<now?'#999':'#111'),fillOpacity:1,weight:n?3:1,className:(n?'mk nx':(T(r)<now?'mk ps':'mk up'))+' mk-r'+r.round}).addTo(map).bindPopup(`<div class=pj data-j="r${r.round}"><b>${r.round}. ${r.raceName}</b><br>${c.circuitName}<em>${L('Bekijk ›','View ›')}</em></div>${r.season=='2027'&&c.circuitId=='bahrain'?`<div class=pj data-j="rT"><b>${L('Wintertest','Pre-season testing')}</b><em>${L('Bekijk ›','View ›')}</em></div>`:''}`)});
- map.on('popupopen',e=>{e.popup.getElement().querySelectorAll('.pj').forEach(b=>b.onclick=()=>{map.closePopup();jump(b.dataset.j)})});
+
+ const cds=[...document.querySelectorAll('.cd[data-t]')];const tick=()=>{cds.forEach(cd=>{const ms=new Date(cd.dataset.t)-Date.now();cd.textContent=ms<=0&&cd.classList.contains('nxcd')?L('Race bezig','Race under way'):L('Race over ','Race in ')+dur(ms)})};tick();setInterval(tick,3e4);
+ document.querySelectorAll('.nxb[data-j]').forEach(b=>b.onclick=()=>jump(b.dataset.j))
  el.addEventListener('toggle',e=>{const d=e.target;if(d.classList&&d.classList.contains('std')&&d.open)openStd(d)},true);
  el.addEventListener('toggle',async e=>{const d=e.target;if(!(d.classList&&d.classList.contains('trk')&&d.open&&!d.dataset.l))return;d.dataset.l=1;const tb=d.querySelector('.tb'),id=d.dataset.c,cr=CR[id];
   const cap=`<small><a href="${cr.u}" target=_blank rel=noopener>${cr.a}</a>, ${cr.l}, Wikimedia Commons</small>`;
@@ -123,10 +163,19 @@ function render(races,win,src){const now=Date.now();const el=document.getElement
    sv.addEventListener('click',()=>tip.hidden=true);
    const ks=Object.keys(nm).filter(k=>seen.has(+k)).sort((a,b)=>a-b);if(ks.length)tb.insertAdjacentHTML('beforeend',`<div class=bl><b>${L('Bochten','Corners')}</b><ol>${ks.map(k=>`<li><span>${k}</span>${nm[k]}</li>`).join('')}</ol></div>`);
   }catch(x){tb.innerHTML=`<img src="/f1/tracks/${id}.svg?v=20261021-f1x" alt="">`+cap}},true);
- el.addEventListener('click',e=>{const a=e.target.closest('[data-r]');if(a){const m=mk[a.dataset.r];map.setView(m.getLatLng(),11);m.openPopup()}});
- const cd=document.querySelector('.cd');const tick=()=>{if(!cd)return;let s=Math.max(0,(new Date(cd.dataset.t)-Date.now())/1e3|0);const d=s/86400|0,h=s%86400/3600|0,m=s%3600/60|0;cd.textContent=L('Race over ','Race in ')+`${d}d ${h}u ${m}m`.replace('u',L('u','h'))};tick();setInterval(tick,3e4);
- if(next)setTimeout(()=>document.getElementById('r'+next.round).scrollIntoView({block:'start'}),50)}
-const L_=window.L;
+
+ (async()=>{try{ await loadMap();if(!L_)return;const map=L_.map('map',{scrollWheelZoom:false,attributionControl:false}).setView([25,10],1);L_.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:''}).addTo(map);L_.control.attribution({prefix:false}).addAttribution('© OpenStreetMap').addTo(map);
+ const mk={};races.forEach(r=>{const c=r.Circuit,n=r===next;mk[r.round]=L_.circleMarker([+c.Location.lat,+c.Location.long],{radius:n?8:5,color:n?'#d62828':'#111',fillColor:n?'#d62828':(T(r)<now?'#999':'#111'),fillOpacity:1,weight:n?3:1,className:(n?'mk nx':(T(r)<now?'mk ps':'mk up'))+' mk-r'+r.round}).addTo(map).bindPopup(`<div class=pj data-j="r${r.round}"><b>${r.round}. ${r.raceName}</b><br>${c.circuitName}<em>${L('Bekijk ›','View ›')}</em></div>${r.season=='2027'&&c.circuitId=='bahrain'?`<div class=pj data-j="rT"><b>${L('Wintertest','Pre-season testing')}</b><em>${L('Bekijk ›','View ›')}</em></div>`:''}`)});
+ map.on('popupopen',e=>{e.popup.getElement().querySelectorAll('.pj').forEach(b=>b.onclick=()=>{map.closePopup();jump(b.dataset.j)})});
+ el.addEventListener('click',e=>{const a=e.target.closest('[data-r]');if(a){const m=mk[a.dataset.r];map.setView(m.getLatLng(),11);m.openPopup()}});}catch(x){console.error(x)}})()
+}
+let L_;
+function loadMap(){if(L_)return Promise.resolve();
+  return new Promise(res=>{const go=()=>{if(window.L){L_=window.L;return res()}
+    if(!document.querySelector('link[href*="leaflet.css"]')){const l=document.createElement('link');l.rel='stylesheet';l.href='/foilassist/leaflet/leaflet.css?v=20261021-f1x';document.head.appendChild(l)}
+    const s=document.createElement('script');s.src='/foilassist/leaflet/leaflet.js?v=20261021-f1x';s.onload=()=>{L_=window.L;res()};s.onerror=()=>res();document.head.appendChild(s)};
+   const m=document.getElementById('map');
+   if('IntersectionObserver' in window&&m){const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){io.disconnect();go()}},{rootMargin:'300px'});io.observe(m)}else go()})} 
 load().catch(e=>{console.error(e);const el=document.getElementById('list');if(el)el.innerHTML='<p class=sub>'+L('Kalender kon niet laden. Probeer het later opnieuw.','Calendar could not load. Please try again later.')+'</p>'});
 
 })();
