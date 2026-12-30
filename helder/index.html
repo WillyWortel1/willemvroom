@@ -1,16 +1,47 @@
-<!doctype html>
-<html lang="nl"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="robots" content="noindex">
-<title>Helder – Willem Vroom</title>
-<link rel="icon" href="https://helder.grok.me/favicon.svg" type="image/svg+xml">
-<link rel="canonical" href="https://willemvroom.nl/helder/">
-<style>html,body{margin:0;height:100%;overflow:hidden;background:#fff}
-body{display:flex;flex-direction:column;height:100dvh;padding:env(safe-area-inset-top) env(safe-area-inset-right) 0 env(safe-area-inset-left);box-sizing:border-box}
-iframe{border:0;display:block;width:100%;flex:1 1 auto;min-height:0}
-.bar{flex:0 0 auto;height:28px;padding-bottom:env(safe-area-inset-bottom);display:flex;align-items:center;justify-content:center;border-top:1px solid #e5e5e5;background:#fafafa}
-.bar a{font:12px/1 system-ui,sans-serif;color:#666;text-decoration:none}.bar a:hover{text-decoration:underline}</style>
-</head><body>
-<iframe src="https://helder.grok.me/" title="Helder" allow="clipboard-read; clipboard-write"></iframe>
-<div class="bar"><a href="https://helder.grok.me/" target="_blank" rel="noopener">Open de app los</a></div>
-</body></html>
+<!DOCTYPE html>
+<html lang="nl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Helder 2.0 – Willem Vroom</title>
+    <meta
+      name="description"
+      content="Een minimalistische zoekmachine. Eén veld, geen advertenties. Helder is een rustige plek om te zoeken."
+    />
+    <link rel="canonical" href="https://willemvroom.nl/helder/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="nl_NL" />
+    <meta property="og:title" content="Helder 2.0 – Willem Vroom" />
+    <meta
+      property="og:description"
+      content="Een minimalistische zoekmachine. Eén veld, geen advertenties. Helder is een rustige plek om te zoeken."
+    />
+    <meta property="og:url" content="https://willemvroom.nl/helder/" />
+    <meta name="theme-color" content="#f6f6f6" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <script>
+      (function () {
+        try {
+          var t = localStorage.getItem("wv-theme");
+          if (
+            t === "dark" ||
+            (!t && matchMedia("(prefers-color-scheme: dark)").matches)
+          ) {
+            document.documentElement.classList.add("dark");
+            var m = document.querySelector('meta[name="theme-color"]');
+            if (m) m.setAttribute("content", "#0b0b0b");
+          }
+          var s = parseFloat(localStorage.getItem("wv-textsize"));
+          if ([87.5, 100, 112.5, 125, 137.5, 150].indexOf(s) > -1 && s !== 100) {
+            document.documentElement.style.fontSize = s + "%";
+          }
+        } catch (e) {}
+      })();
+    </script>
+    <script type="module" crossorigin src="/helder/assets/index-DczxEAbV.js"></script>
+    <link rel="stylesheet" crossorigin href="/helder/assets/index-CEuVfm9b.css">
+  </head>
+  <body>
+    <div id="root"></div>
+  </body>
+</html>
