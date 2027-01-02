@@ -110,4 +110,18 @@
   <xhtml:link rel="alternate" hreflang="en" href="https://willemvroom.nl/duinpark/en/"/>
   <xhtml:link rel="alternate" hreflang="x-default" href="https://willemvroom.nl/duinpark/"/>
 </url>
+<url>
+  <loc>https://willemvroom.nl/duinpark/auto/</loc>
+  <lastmod>2027-01-02</lastmod>
+  <xhtml:link rel="alternate" hreflang="nl" href="https://willemvroom.nl/duinpark/auto/"/>
+  <xhtml:link rel="alternate" hreflang="en" href="https://willemvroom.nl/duinpark/auto/en/"/>
+  <xhtml:link rel="alternate" hreflang="x-default" href="https://willemvroom.nl/duinpark/auto/"/>
+</url>
+<url>
+  <loc>https://willemvroom.nl/duinpark/auto/en/</loc>
+  <lastmod>2027-01-02</lastmod>
+  <xhtml:link rel="alternate" hreflang="nl" href="https://willemvroom.nl/duinpark/auto/"/>
+  <xhtml:link rel="alternate" hreflang="en" href="https://willemvroom.nl/duinpark/auto/en/"/>
+  <xhtml:link rel="alternate" hreflang="x-default" href="https://willemvroom.nl/duinpark/auto/"/>
+</url>
 </urlset>
